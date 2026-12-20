@@ -3,271 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WarrenBOTfett v2 — Autonomous Investor vs. S&P 500</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --panel: #131a27;
-      --border: #1f2a3d;
-      --text: #e6edf7;
-      --muted: #8b9bb4;
-      --accent: #38bdf8;
-      --sp500: #f59e0b;
-      --green: #22c55e;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .brand img { width: 54px; height: 54px; border-radius: 12px; object-fit: contain; background: var(--panel); border: 1px solid var(--border); }
-    .brand h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
-    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
-    .badge {
-      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
-    }
-    .grid-kpi {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px; margin-top: 22px;
-    }
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 18px;
-    }
-    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .kpi-val { font-size: 1.55rem; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .pos { color: var(--green); }
-    .neg { color: var(--red); }
-    .section-grid {
-      display: grid; grid-template-columns: 2fr 1fr; gap: 18px; margin-top: 20px;
-    }
-    @media (max-width: 920px) { .section-grid { grid-template-columns: 1fr; } }
-    h2 { font-size: 1.05rem; margin: 0 0 14px; display: flex; align-items: center; justify-content: space-between; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
-    .pill {
-      display: inline-block; padding: 2px 8px; border-radius: 6px;
-      font-size: 0.73rem; font-weight: 600; background: #1e293b; color: var(--accent);
-    }
-    .list-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
-    .list-item:last-child { border-bottom: none; }
-    .list-title { font-weight: 600; font-size: 0.92rem; }
-    .list-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .list-body { font-size: 0.85rem; color: #cbd5e1; margin-top: 5px; white-space: pre-line; }
-    .chart-wrap { position: relative; height: 320px; width: 100%; }
-  </style>
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch {}
+  </script>
+  <title>WarrenBOTfett v2 — Autonomous Equity Investor vs. S&amp;P 500</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" type="module"></script>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="shell">
+    <header class="topbar">
       <div class="brand">
-        <img src="./assets/logo.png" alt="WarrenBOTfett" onerror="this.style.display='none'" />
+        <img class="brand-emblem" src="./assets/logo.png" alt="WarrenBOTfett mascot" width="64" height="64" />
         <div>
-          <h1>WarrenBOTfett v2</h1>
-          <p>Stateful Autonomous Trading 212 Investor vs. S&amp;P 500 Total Return</p>
+          <h1 class="brand-title">WarrenBOTfett <span class="badge" data-variant="info">v2.0</span></h1>
+          <p class="brand-subtitle">Autonomous Stateful Value Investor on Trading 212 · Benchmarked vs. S&amp;P 500 Total Return</p>
         </div>
       </div>
-      <div class="badges" id="header-badges"></div>
+      <div class="topbar-controls">
+        <div id="topbar-chips" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+        <button type="button" id="theme-toggle" class="btn-icon">☾ Theme</button>
+      </div>
     </header>
 
-    <section class="grid-kpi" id="kpi-grid"></section>
+    <main>
+      <section class="kpi-strip" id="kpi-strip" aria-label="Portfolio key performance metrics"></section>
 
-    <div class="section-grid">
-      <div class="card">
-        <h2>Unitized Performance (Base = 100.00, Time-Weighted Return)</h2>
-        <div class="chart-wrap"><canvas id="navChart"></canvas></div>
-      </div>
-      <div class="card">
-        <h2>Active Strategic Mandate</h2>
-        <div id="strategy-box" class="list-body">Loading...</div>
-        <h2 style="margin-top:20px;">Self-Scheduled Wakeups &amp; Alerts</h2>
-        <div id="triggers-box"></div>
-      </div>
-    </div>
-
-    <div class="section-grid">
-      <div class="card">
-        <h2>Living Investment Theses</h2>
-        <div style="overflow-x:auto;">
-          <table id="theses-table">
-            <thead>
-              <tr><th>Symbol</th><th>Status</th><th>Conv</th><th>Target Wt</th><th>Fair Val</th><th>Thesis &amp; Invalidation</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+      <div class="tabs-bar">
+        <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Investor workspace views">
+          <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0" focusgroupstart>
+            <span>Overview &amp; Alpha</span>
+          </button>
+          <button type="button" role="tab" id="tab-holdings" aria-selected="false" tabindex="-1">
+            <span>Portfolio &amp; Holdings</span>
+            <span class="tab-count" id="count-holdings">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-theses" aria-selected="false" tabindex="-1">
+            <span>Thesis Lab &amp; Red-Team</span>
+            <span class="tab-count" id="count-theses">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-strategy" aria-selected="false" tabindex="-1">
+            <span>Mandate &amp; Research Plan</span>
+            <span class="tab-count" id="count-tasks">0</span>
+          </button>
+          <button type="button" role="tab" id="tab-autonomy" aria-selected="false" tabindex="-1">
+            <span>Wakeups, Memory &amp; Runs</span>
+            <span class="tab-count" id="count-autonomy">0</span>
+          </button>
         </div>
       </div>
-      <div class="card">
-        <h2>Long-Term Research Backlog</h2>
-        <div id="tasks-box"></div>
-      </div>
-    </div>
 
-    <div class="section-grid">
-      <div class="card">
-        <h2>Agent Run &amp; Decision Journal</h2>
-        <div id="runs-box"></div>
+      <div class="panels-stack">
+        <!-- Panel 1: Overview & Alpha -->
+        <section role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+          <div class="panel-inner">
+            <div class="grid-overview">
+              <div style="display:flex;flex-direction:column;gap:1.15rem;">
+                <article class="surface">
+                  <div class="section-head">
+                    <div>
+                      <h2 class="section-title">Cumulative Performance vs. S&amp;P 500 Total Return</h2>
+                      <p class="section-sub">Cash-flow-invariant Time-Weighted Return (Unitized Base = 100.00 in account currency)</p>
+                    </div>
+                  </div>
+                  <div id="inception-callout" class="inception-banner" hidden></div>
+                  <div class="chart-box"><canvas id="navChart"></canvas></div>
+                </article>
+
+                <article class="surface">
+                  <div class="section-head">
+                    <h2 class="section-title">Latest Portfolio Manager Briefing</h2>
+                  </div>
+                  <div id="latest-briefing"></div>
+                </article>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:1.15rem;">
+                <article class="surface">
+                  <div class="section-head">
+                    <div>
+                      <h2 class="section-title">Capital Allocation</h2>
+                      <p class="section-sub">Live exposure by strategy bucket</p>
+                    </div>
+                  </div>
+                  <div class="chart-box-sm"><canvas id="allocChart"></canvas></div>
+                  <div id="alloc-legend" class="legend-list"></div>
+                </article>
+
+                <article class="surface">
+                  <div class="section-head">
+                    <h2 class="section-title">Next Self-Scheduled Wakeup</h2>
+                  </div>
+                  <div id="next-wakeup-box"></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 2: Portfolio & Holdings -->
+        <section role="tabpanel" aria-labelledby="tab-holdings" hidden="until-found">
+          <div class="panel-inner">
+            <article class="surface">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title">Position Weights &amp; Profit / Loss Attribution</h2>
+                  <p class="section-sub">Green bars indicate unrealized gains; coral bars indicate unrealized drawdowns</p>
+                </div>
+              </div>
+              <div class="chart-box-sm"><canvas id="holdingsBarChart"></canvas></div>
+            </article>
+
+            <article class="surface">
+              <div class="section-head">
+                <div>
+                  <h2 class="section-title" id="holdings-heading">Open Trading 212 Positions</h2>
+                  <p class="section-sub">Click any column header to sort holdings</p>
+                </div>
+              </div>
+              <p id="table-sort-status" role="status" class="visually-hidden"></p>
+              <div tabindex="0" role="region" aria-labelledby="holdings-heading" class="table-wrapper">
+                <table class="data-table" id="holdings-table">
+                  <caption>Open equity and ETF holdings reconciled from Trading 212</caption>
+                  <thead id="holdings-thead"></thead>
+                  <tbody id="holdings-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="surface">
+              <div class="section-head">
+                <h2 class="section-title">Order Execution Ledger</h2>
+              </div>
+              <div id="orders-box" class="feed-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Panel 3: Thesis Lab & Red-Team -->
+        <section role="tabpanel" aria-labelledby="tab-theses" hidden="until-found">
+          <div class="panel-inner">
+            <div class="section-head" style="margin-block-end:0;">
+              <div>
+                <h2 class="section-title">Living Investment Theses &amp; Adversarial Red-Team Verdicts</h2>
+                <p class="section-sub">Every active equity purchase requires an APPROVED thesis with falsifiable invalidation rules</p>
+              </div>
+              <div class="filter-group" id="thesis-filters" role="group" aria-label="Filter theses by status"></div>
+            </div>
+            <div class="thesis-grid" id="theses-grid"></div>
+          </div>
+        </section>
+
+        <!-- Panel 4: Mandate & Research Backlog -->
+        <section role="tabpanel" aria-labelledby="tab-strategy" hidden="until-found">
+          <div class="panel-inner">
+            <div class="grid-two">
+              <article class="surface">
+                <div class="section-head">
+                  <h2 class="section-title">Constitutional Strategic Plan</h2>
+                </div>
+                <div id="strategy-mandate"></div>
+              </article>
+
+              <article class="surface">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-title">Multi-Day Research Backlog</h2>
+                    <p class="section-sub">Persistent long-term research plans across sessions</p>
+                  </div>
+                </div>
+                <div id="research-backlog" class="feed-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 5: Wakeups, Memory & Runs -->
+        <section role="tabpanel" aria-labelledby="tab-autonomy" hidden="until-found">
+          <div class="panel-inner">
+            <div class="grid-two">
+              <article class="surface">
+                <div class="section-head">
+                  <div>
+                    <h2 class="section-title">Armed Self-Wakeups &amp; Price Watchers</h2>
+                    <p class="section-sub">Checked every 60s by the Mac Mini pulse daemon (0 LLM tokens)</p>
+                  </div>
+                </div>
+                <div id="wakeups-feed" class="feed-list"></div>
+              </article>
+
+              <article class="surface">
+                <div class="section-head">
+                  <h2 class="section-title">Episodic Memory &amp; Lessons Vault</h2>
+                  <input type="search" id="memory-search" class="search-input" placeholder="Search memories &amp; lessons…" aria-label="Search episodic memories" />
+                </div>
+                <div id="memories-feed" class="feed-list"></div>
+              </article>
+            </div>
+
+            <article class="surface">
+              <div class="section-head">
+                <h2 class="section-title">GitHub Actions Cycle Audit Log</h2>
+              </div>
+              <div id="runs-feed" class="feed-list"></div>
+            </article>
+          </div>
+        </section>
       </div>
-      <div class="card">
-        <h2>Episodic Memories &amp; Lessons</h2>
-        <div id="memories-box"></div>
-      </div>
-    </div>
+    </main>
   </div>
 
-  <script>
-    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-
-    const fmtPct = (v) => (v === null || v === undefined) ? "—" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
-
-    async function boot() {
-      const resp = await fetch("./data/dashboard.json", { cache: "no-store" });
-      const data = await resp.json();
-      const a = data.analytics || {};
-
-      document.getElementById("header-badges").innerHTML = `
-        <span class="badge">Env: ${esc((data.broker_environment || "demo").toUpperCase())}</span>
-        <span class="badge">Reserve: ${esc(data.reserve_mode || "sp500_etf_parking")}</span>
-        <span class="badge">Updated: ${esc((data.generated_at_utc || "").slice(0, 16).replace("T", " "))} UTC</span>
-      `;
-
-      const alphaCls = (a.cumulative_alpha_pct || 0) >= 0 ? "pos" : "neg";
-      const botCls = (a.bot_cumulative_return_pct || 0) >= 0 ? "pos" : "neg";
-      document.getElementById("kpi-grid").innerHTML = `
-        <div class="card">
-          <div class="kpi-label">Net Alpha vs. S&amp;P 500 TR</div>
-          <div class="kpi-val ${alphaCls}">${fmtPct(a.cumulative_alpha_pct || 0)}</div>
-          <div class="kpi-sub">30d Alpha: ${fmtPct(a.rolling_30d_alpha_pct)}</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">WarrenBOTfett Unit NAV</div>
-          <div class="kpi-val ${botCls}">${Number(a.bot_unit_nav || 100).toFixed(2)}</div>
-          <div class="kpi-sub">Total Return: ${fmtPct(a.bot_cumulative_return_pct || 0)}</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">S&amp;P 500 TR Shadow NAV</div>
-          <div class="kpi-val">${Number(a.sp500_unit_nav || 100).toFixed(2)}</div>
-          <div class="kpi-sub">Benchmark Return: ${fmtPct(a.sp500_cumulative_return_pct || 0)}</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Sharpe / Info Ratio</div>
-          <div class="kpi-val">${a.bot_sharpe ?? "—"} <span style="font-size:1rem;color:var(--muted)">/ ${a.information_ratio ?? "—"}</span></div>
-          <div class="kpi-sub">S&amp;P Sharpe: ${a.sp500_sharpe ?? "—"} | Beta: ${a.beta_vs_sp500 ?? "—"}</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Max Drawdown</div>
-          <div class="kpi-val">${fmtPct(a.bot_max_drawdown_pct || 0)}</div>
-          <div class="kpi-sub">S&amp;P Max DD: ${fmtPct(a.sp500_max_drawdown_pct || 0)} | Cash: ${Number(a.cash_weight_pct || 0).toFixed(1)}%</div>
-        </div>
-      `;
-
-      const curve = data.equity_curve || [];
-      new Chart(document.getElementById("navChart"), {
-        type: "line",
-        data: {
-          labels: curve.map((p) => p.date),
-          datasets: [
-            {
-              label: "WarrenBOTfett (TWR)",
-              data: curve.map((p) => p.bot_unit_nav),
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56, 189, 248, 0.12)",
-              borderWidth: 2.4,
-              tension: 0.2,
-              fill: true,
-            },
-            {
-              label: "S&P 500 Total Return",
-              data: curve.map((p) => p.sp500_unit_nav),
-              borderColor: "#f59e0b",
-              borderDash: [5, 4],
-              borderWidth: 2,
-              tension: 0.2,
-              fill: false,
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: "#e6edf7" } } },
-          scales: {
-            x: { ticks: { color: "#8b9bb4" }, grid: { color: "#1f2a3d" } },
-            y: { ticks: { color: "#8b9bb4" }, grid: { color: "#1f2a3d" } }
-          }
-        }
-      });
-
-      const sp = data.strategic_plan;
-      document.getElementById("strategy-box").innerHTML = sp
-        ? `<strong>${esc(sp.period_label)}</strong><br/>${esc(sp.macro_regime_view)}<br/><span class="list-meta">Rules: ${esc(sp.active_rules_summary)}</span>`
-        : "No strategic plan recorded yet.";
-
-      const wakeups = data.upcoming_wakeups || [];
-      const alerts = data.armed_alerts || [];
-      const trigHtml = [
-        ...wakeups.map((w) => `<div class="list-item"><div class="list-title"><span class="pill">${esc(w.run_mode)}</span> ${esc(w.wake_at_utc)}</div><div class="list-body">${esc(w.objective)}</div></div>`),
-        ...alerts.map((al) => `<div class="list-item"><div class="list-title"><span class="pill">ALERT</span> ${esc(al.yf_symbol)} ${esc(al.metric)} ${esc(al.operator)} ${esc(al.threshold)}</div><div class="list-body">${esc(al.objective)}</div></div>`)
-      ];
-      document.getElementById("triggers-box").innerHTML = trigHtml.length ? trigHtml.join("") : `<div class="list-meta">No pending self-triggers armed.</div>`;
-
-      const tbody = document.querySelector("#theses-table tbody");
-      const theses = data.theses || [];
-      tbody.innerHTML = theses.length ? theses.map((t) => `
-        <tr>
-          <td><strong>${esc(t.yf_symbol)}</strong><div class="list-meta">${esc(t.sector)}</div></td>
-          <td><span class="pill">${esc(t.status)}</span></td>
-          <td>${esc(t.conviction)}/5</td>
-          <td>${Number(t.target_weight_pct || 0).toFixed(1)}%</td>
-          <td>${t.fair_value_estimate ? Number(t.fair_value_estimate).toFixed(2) : "—"}</td>
-          <td><div><strong>Bull:</strong> ${esc(t.bull_case)}</div><div class="list-meta"><strong>Invalidation:</strong> ${esc(t.invalidation_rules)}</div></td>
-        </tr>
-      `).join("") : `<tr><td colspan="6" class="list-meta">No theses recorded yet.</td></tr>`;
-
-      const tasks = data.research_tasks || [];
-      document.getElementById("tasks-box").innerHTML = tasks.length ? tasks.slice(0, 8).map((t) => `
-        <div class="list-item">
-          <div class="list-title"><span class="pill">P${esc(t.priority)} · ${esc(t.status)}</span> ${esc(t.title)}</div>
-          <div class="list-meta">${esc(t.category)} · ${(t.related_tickers || []).map(esc).join(", ") || "Portfolio-wide"}</div>
-        </div>
-      `).join("") : `<div class="list-meta">Backlog empty.</div>`;
-
-      const runs = data.recent_runs || [];
-      document.getElementById("runs-box").innerHTML = runs.length ? runs.slice(0, 10).map((r) => `
-        <div class="list-item">
-          <div class="list-title"><span class="pill">${esc(r.run_mode)}</span> ${esc((r.started_at || "").slice(0, 16).replace("T", " "))} UTC · ${esc(r.status)}</div>
-          <div class="list-meta">Trigger: ${esc(r.trigger_source)} · Tokens: ${esc(r.input_tokens + r.output_tokens)} ($${Number(r.cost_usd || 0).toFixed(4)})</div>
-          <div class="list-body">${esc(r.summary_markdown || "")}</div>
-        </div>
-      `).join("") : `<div class="list-meta">No runs logged yet.</div>`;
-
-      const mems = data.episodic_memories || [];
-      document.getElementById("memories-box").innerHTML = mems.length ? mems.slice(0, 10).map((m) => `
-        <div class="list-item">
-          <div class="list-title"><span class="pill">${esc(m.memory_type)}</span> ${esc(m.title)}</div>
-          <div class="list-meta">${esc((m.created_at || "").slice(0, 10))} · ${esc(m.related_tickers || "PORTFOLIO")}</div>
-          <div class="list-body">${esc(m.summary)}</div>
-        </div>
-      `).join("") : `<div class="list-meta">No episodic memories stored yet.</div>`;
-    }
-    boot().catch((e) => console.error("Dashboard load error:", e));
-  </script>
+  <dialog id="detail-dialog" class="detail-modal" closedby="any" aria-labelledby="dialog-title">
+    <form method="dialog" class="modal-head">
+      <h2 id="dialog-title" style="font-size:1.08rem;">Thesis Detail</h2>
+      <button type="submit" class="btn-icon">✕ Close</button>
+    </form>
+    <div id="dialog-content" class="modal-body"></div>
+  </dialog>
 </body>
 </html>
