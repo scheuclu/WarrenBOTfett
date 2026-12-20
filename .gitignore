@@ -1,8 +1,33 @@
+# Python & Packaging
+__pycache__/
+*.py[cod]
+*$py.class
 .venv/
+venv/
+build/
+dist/
+*.egg-info/
 
-.idea/
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.logfire/
 
+# Secrets & Local State
+.env
+.env.*
+!.env.example
 *.db
-.*env*
+*.db-wal
+*.db-shm
+*.lock
 
-**/__pycache__/
+# OS & Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Untracked local / legacy scratch
+.legacy_scratch/
+listen-human-simulation/

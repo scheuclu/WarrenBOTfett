@@ -1,0 +1,127 @@
+name: WarrenBOTfett Cycle
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: "Execution mode"
+        required: true
+        default: "MARKET_SESSION"
+        type: choice
+        options:
+          - MARKET_SESSION
+          - TACTICAL_CHECK
+          - DEEP_RESEARCH
+          - SNAPSHOT_ONLY
+      trigger_source:
+        description: "Trigger origin (manual, baseline_market_session, self_wakeup_N)"
+        required: false
+        default: "manual_dispatch"
+        type: string
+      wakeup_id:
+        description: "Optional SQLite scheduled_wakeups ID"
+        required: false
+        default: ""
+        type: string
+      custom_objective:
+        description: "Optional focused objective for this run"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Simulate trades without placing live broker orders"
+        required: false
+        default: false
+        type: boolean
+      publish_dashboard:
+        description: "Publish sanitized static dashboard to gh-pages branch"
+        required: false
+        default: true
+        type: boolean
+
+  # Safety net fallback schedule (primary 1-minute precision clock is the Mac Mini launchd pulse)
+  schedule:
+    - cron: "35 21 * * 1-5"
+
+# Never cancel an in-flight broker reconciliation/execution job; queue cleanly instead
+concurrency:
+  group: warrenbot-mac-mini-runner
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  execute-cycle:
+    # Security guard for public repos using a self-hosted Mac Mini runner:
+    # Only run on scheduled events or dispatches initiated by the repository owner.
+    if: github.event_name == 'schedule' || github.actor == github.repository_owner
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Copy mascot logo into dashboard assets
+        run: |
+          mkdir -p dashboard/assets dashboard/data
+          cp -f WarrenBOTfet_nobg.png dashboard/assets/logo.png
+
+      - name: Sync uv environment
+        run: |
+          export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+          uv sync --frozen || uv sync
+
+      - name: Ensure persistent Mac Mini state directory is initialized
+        run: |
+          export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+          uv run --no-sync warrenbot init
+
+      - name: Run WarrenBOTfett cycle
+        env:
+          WARRENBOT_DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+        run: |
+          export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
+          MODE="${{ inputs.run_mode || 'SNAPSHOT_ONLY' }}"
+          SOURCE="${{ inputs.trigger_source || github.event_name }}"
+          ARGS=(--mode "$MODE" --trigger-source "$SOURCE")
+
+          if [ -n "${{ inputs.wakeup_id }}" ]; then
+            ARGS+=(--wakeup-id "${{ inputs.wakeup_id }}")
+          fi
+          if [ -n "${{ inputs.custom_objective }}" ]; then
+            ARGS+=(--objective "${{ inputs.custom_objective }}")
+          fi
+
+          uv run --no-sync warrenbot run "${ARGS[@]}"
+
+      - name: Publish sanitized dashboard to GitHub Pages (gh-pages)
+        if: ${{ inputs.publish_dashboard != false }}
+        run: |
+          if [ ! -f dashboard/data/dashboard.json ]; then
+            exit 0
+          fi
+          WORKTREE_DIR="$(mktemp -d)"
+          trap 'git worktree remove --force "$WORKTREE_DIR" 2>/dev/null || rm -rf "$WORKTREE_DIR"' EXIT
+
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch origin gh-pages
+            git worktree add "$WORKTREE_DIR" origin/gh-pages
+            git -C "$WORKTREE_DIR" checkout -B gh-pages
+          else
+            git worktree add --detach "$WORKTREE_DIR"
+            git -C "$WORKTREE_DIR" checkout --orphan gh-pages
+            git -C "$WORKTREE_DIR" rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          cp -R dashboard/* "$WORKTREE_DIR"/
+          touch "$WORKTREE_DIR/.nojekyll"
+
+          git -C "$WORKTREE_DIR" config user.name "WarrenBOTfett Runner"
+          git -C "$WORKTREE_DIR" config user.email "warrenbotfett@users.noreply.github.com"
+          git -C "$WORKTREE_DIR" add -A
+          if ! git -C "$WORKTREE_DIR" diff --cached --quiet; then
+            git -C "$WORKTREE_DIR" commit -m "Update WarrenBOTfett dashboard telemetry [skip ci]"
+            git -C "$WORKTREE_DIR" push origin gh-pages
+          fi

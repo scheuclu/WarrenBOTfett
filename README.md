@@ -1,13 +1,63 @@
-[![Daily Agent Run](https://github.com/scheuclu/WarrenBOTfett/actions/workflows/run_main.yaml/badge.svg)](https://github.com/scheuclu/WarrenBOTfett/actions/workflows/run_main.yaml)
+# WarrenBOTfett v2
 
-## WarrenBOTfett
-The LLM powered value investor.  
-Let an agent built on pydantic-ai do some day trading.
+<img src="WarrenBOTfet.jpeg" alt="WarrenBOTfett" width="38%"/>
 
-Track the agents actions and performance [here](https://warrenbotfett.streamlit.app).
+**WarrenBOTfett v2** is a stateful, self-scheduling, long-horizon autonomous equity investor operating on **Trading 212** (`v0` Public API) and benchmarked rigorously against the **S&P 500 Total Return Index**.
 
-The agent currently does paper trading on [Trading212](https://www.trading212.com/invite/17teXFVIhh).
+It executes via **GitHub Actions on a self-hosted Mac Mini runner**, maintaining durable cognitive memory, living investment theses, multi-day research plans, and conditional price alerts in a local **SQLite (`WAL` + `FTS5` + `sqlite-vec`)** database outside the ephemeral runner workspace (`~/.warrenbotfett/`).
 
-You can see the agents news interpretation [here](https://warrenbotfett-stock-news.streamlit.app).
+---
 
-<img src="WarrenBOTfet.jpeg" alt="WarrenBOTfet" width="50%"/>
+## Key Capabilities
+
+- **4-Layer Persistent Memory & Long-Term Planning (SQLite)**:
+  1. **Strategic Plan**: Multi-month macro regime posture, cash buffer target, and sector tilts.
+  2. **Living Investment Theses**: Every stock purchase requires an active `APPROVED`/`HOLDING` thesis with explicit fair value, bull/bear cases, and falsifiable invalidation rules.
+  3. **Multi-Day Research Backlog**: Persistent prioritized task tree across runs (sector screens, SEC 10-K deep dives, post-mortems).
+  4. **Episodic Hybrid Recall**: SQLite `FTS5` BM25 + `sqlite-vec` vector similarity (Reciprocal Rank Fusion) over historical decisions, counterfactual passes, and lessons learned.
+- **Autonomous Self-Triggering & Zero-Token Price Watchers**:
+  - The agent schedules future GitHub Actions runs of itself (`schedule_self_wakeup`) for earnings prints, macro events, or limit-order checks, and arms zero-LLM-token conditional price/volatility alerts (`arm_conditional_price_alert`).
+  - A lightweight macOS `launchd` pulse (`warrenbot pulse`, every 60s, 0 LLM tokens) evaluates due wakeups, conditional quotes, and daily LLM run/USD budgets, triggering `.github/workflows/warrenbot.yml` via `workflow_dispatch`.
+- **Mathematically Honest S&P 500 Total Return Benchmark**:
+  - Cash-flow-matched **Shadow S&P 500 Total Return (`^SP500TR`)** ledger in account base currency with **Time-Weighted Return (TWR)** unitization (`base = 100.00`), tracking Net Alpha, Sharpe, Sortino, Information Ratio, Beta, and Max Drawdown.
+  - Optional **S&P 500 Reserve Parking** (`reserve_mode = "sp500_etf_parking"`) parks unallocated reserve capital in an accumulating S&P 500 ETF on Trading 212 to eliminate idle cash drag until high-conviction stock theses trigger.
+- **Adversarial Red-Team & Deterministic Python Risk Gatekeeper**:
+  - Proposed buys above 3% NAV face an independent **Devil's Advocate (`RedTeamReview`)** critic before reaching a hard Python `RiskGatekeeper` enforcing position/sector caps, market-hours checks, sell-before-buy settlement sequencing, and order idempotency.
+- **Zero-Cost Static Dashboard**:
+  - Auto-exports sanitized telemetry (`dashboard/data/dashboard.json`) and publishes a static Chart.js terminal dashboard (`dashboard/index.html`) to **GitHub Pages (`gh-pages`)**.
+
+---
+
+## Mac Mini Self-Hosted Runner Setup
+
+1. **Install & start the GitHub Actions self-hosted runner** on your Mac Mini with labels `self-hosted,macOS` (`./svc.sh install && ./svc.sh start`).
+2. **Run the one-command WarrenBOTfett setup script**:
+   ```bash
+   chmod +x deploy/setup_mac_mini.sh
+   ./deploy/setup_mac_mini.sh
+   ```
+3. **Configure credentials** in `~/.warrenbotfett/.env` (`chmod 600`):
+   - `TRADING212_API_KEY` & `TRADING212_API_SECRET` (Trading 212 App -> Settings -> API)
+   - `GEMINI_API_KEY`
+   - `WARRENBOT_GH_PAT` (fine-grained PAT with `Actions: Read & Write` on this repo, or run `gh auth login` on the Mac Mini)
+4. **Tune runtime settings** in `~/.warrenbotfett/config.toml` (`broker.environment = "demo"` or `"live"`, `strategy.reserve_mode`, `risk.*`, `scheduler.*`).
+5. **Prevent Mac Mini sleep during market hours**:
+   ```bash
+   sudo pmset -a sleep 0 disksleep 0 autorestart 1
+   ```
+
+---
+
+## CLI Reference
+
+```bash
+uv run warrenbot init                        # Initialize ~/.warrenbotfett, config.toml, and SQLite WAL DB
+uv run warrenbot status                      # Show NAV, Alpha vs. S&P 500, living theses, and armed wakeups
+uv run warrenbot snapshot                    # Reconcile broker & S&P 500 Total Return NAV (0 LLM tokens)
+uv run warrenbot run --mode MARKET_SESSION   # Run full portfolio evaluation & execution cycle
+uv run warrenbot run --mode DEEP_RESEARCH    # Work through multi-day research backlog & SEC filings
+uv run warrenbot run --dry-run               # Run full LLM + risk pipeline without placing broker orders
+uv run warrenbot pulse                       # Execute one 60s self-trigger & price-alert dispatcher tick
+uv run warrenbot export-dashboard            # Export sanitized dashboard/data/dashboard.json
+uv run warrenbot backup                      # Create online compressed SQLite backup
+```

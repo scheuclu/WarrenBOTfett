@@ -1,40 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
 [project]
 name = "warrenbotfett"
-version = "0.1.0"
-description = "Add your description here"
+version = "2.0.0"
+description = "Autonomous stateful AI value investor trading on Trading 212 and benchmarked against S&P 500 Total Return."
+readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "autoflake>=2.3.1",
-    "cloudscraper>=1.2.71",
-    "datamodel-code-generator>=0.31.2",
-    "diskcache>=5.6.3",
-    "dotenv>=0.9.9",
     "google-genai>=1.20.0",
-    "googlesearch-python>=1.3.0",
-    "isort>=6.0.1",
-    "langchain>=0.3.26",
-    "langchain-community>=0.3.26",
-    "langchain-google-genai>=2.1.5",
-    "langchain-google-vertexai>=2.0.26",
-    "langchain-openai>=0.3.27",
-    "langchain-tavily>=0.2.4",
-    "langgraph>=0.5.0",
-    "logfire[requests]>=3.21.2",
-    "newspaper3k>=0.2.8",
-    "playwright>=1.54.0",
-    "plotly>=6.2.0",
-    "pydantic-ai-slim[duckduckgo,tavily]>=0.3.4",
-    "pydantic-ai[logfire]>=1.0.1",
-    "pyright>=1.1.402",
-    "readability-lxml>=0.8.4.1",
-    "requests>=2.32.4",
-    "ruff>=0.12.1",
-    "streamlit>=1.46.1",
-    "supabase>=2.16.0",
-    "trafilatura>=2.0.0",
+    "httpx>=0.28.0",
+    "logfire[httpx]>=3.21.0",
+    "numpy>=2.1.0",
+    "pydantic>=2.10.0",
+    "pydantic-ai>=1.0.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "rich>=13.9.0",
+    "sqlite-vec>=0.1.6",
+    "tomli-w>=1.1.0",
+    "typer>=0.15.0",
     "yfinance>=0.2.65",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "respx>=0.22.0",
+    "ruff>=0.12.0",
+]
 
-[tool.setuptools]
-packages = ["compass"]
+[project.scripts]
+warrenbot = "warrenbot.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/warrenbot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

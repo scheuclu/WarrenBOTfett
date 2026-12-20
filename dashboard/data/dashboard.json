@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-20T15:00:00+00:00",
+  "version": "2.0.0",
+  "broker_environment": "demo",
+  "reserve_mode": "sp500_etf_parking",
+  "analytics": {
+    "inception_date": "2026-12-20",
+    "latest_date": "2026-12-20",
+    "days_tracked": 1,
+    "account_ccy": "EUR",
+    "total_nav": 0.0,
+    "free_cash": 0.0,
+    "cash_weight_pct": 0.0,
+    "bot_unit_nav": 100.0,
+    "sp500_unit_nav": 100.0,
+    "bot_cumulative_return_pct": 0.0,
+    "sp500_cumulative_return_pct": 0.0,
+    "cumulative_alpha_pct": 0.0
+  },
+  "equity_curve": [],
+  "latest_positions": [],
+  "strategic_plan": null,
+  "theses": [],
+  "research_tasks": [],
+  "upcoming_wakeups": [],
+  "armed_alerts": [],
+  "recent_runs": [],
+  "recent_orders": [],
+  "episodic_memories": []
+}
