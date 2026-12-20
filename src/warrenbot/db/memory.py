@@ -56,7 +56,7 @@ def local_hash_embed(text: str, dim: int = 256) -> np.ndarray:
 
 
 def make_gemini_embedder(
-    api_key: str | None, model_name: str = "gemini-embedding-001", dim: int = 256
+    api_key: str | None, model_name: str = "gemini-embedding-2", dim: int = 256
 ) -> Callable[[str], np.ndarray]:
     """Create an embedding callable using google-genai with seamless local fallback."""
     if not api_key:

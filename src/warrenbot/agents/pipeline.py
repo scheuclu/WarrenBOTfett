@@ -10,6 +10,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, RunContext
+from pydantic_ai.models.fallback import FallbackModel
 
 from warrenbot.agents.red_team import run_red_team_review
 from warrenbot.benchmark.sp500 import (
@@ -621,8 +622,38 @@ async def run_cycle(
                     benchmark_summary=analytics.model_dump(),
                 )
 
-                active_model = model_override or chosen_model_name
-                rt_model = red_team_model_override or model_override or config.llm.primary_model
+                if model_override is not None:
+                    active_model: Any = model_override
+                elif run_mode == "TACTICAL_CHECK":
+                    dedup_fast = [
+                        m for m in config.llm.fast_fallbacks if m != config.llm.fast_model
+                    ]
+                    active_model = (
+                        FallbackModel(config.llm.fast_model, *dedup_fast)
+                        if dedup_fast
+                        else config.llm.fast_model
+                    )
+                else:
+                    dedup_pri = [
+                        m for m in config.llm.primary_fallbacks if m != config.llm.primary_model
+                    ]
+                    active_model = (
+                        FallbackModel(config.llm.primary_model, *dedup_pri)
+                        if dedup_pri
+                        else config.llm.primary_model
+                    )
+
+                if red_team_model_override is not None or model_override is not None:
+                    rt_model: Any = red_team_model_override or model_override
+                else:
+                    dedup_rt = [
+                        m for m in config.llm.primary_fallbacks if m != config.llm.primary_model
+                    ]
+                    rt_model = (
+                        FallbackModel(config.llm.primary_model, *dedup_rt)
+                        if dedup_rt
+                        else config.llm.primary_model
+                    )
                 deps = AgentDeps(
                     config=config,
                     repo=repo,
