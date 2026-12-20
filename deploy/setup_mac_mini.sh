@@ -11,11 +11,12 @@ echo "==> Setting up WarrenBOTfett v2 on Mac Mini (SOPS + age secrets)"
 echo "    Repo: $REPO_DIR"
 echo "    Persistent State Home: $WB_HOME"
 
-for pkg in uv sops age; do
+for pkg in uv sops age git-lfs; do
   if ! command -v "$pkg" >/dev/null 2>&1; then
     brew install "$pkg"
   fi
 done
+git lfs install
 
 mkdir -p "$WB_HOME" "$WB_HOME/logs" "$LAUNCH_AGENTS_DIR"
 chmod 700 "$WB_HOME"

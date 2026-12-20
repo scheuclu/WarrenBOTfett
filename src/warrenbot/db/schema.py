@@ -331,7 +331,20 @@ def init_db(db_path: Path, embedding_dim: int = 256) -> bool:
                 "INSERT OR IGNORE INTO schema_migrations(version, applied_at) VALUES (?, ?)",
                 (SCHEMA_VERSION, now_iso),
             )
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
         return vec_loaded
+    finally:
+        conn.close()
+
+
+def checkpoint_db(db_path: Path) -> None:
+    """Flush all WAL frames into `db_path` and truncate `.db-wal` before Git LFS staging."""
+    if not db_path.exists():
+        return
+    conn = sqlite3.connect(str(db_path), timeout=15.0)
+    try:
+        conn.execute("PRAGMA busy_timeout = 10000;")
+        conn.execute("PRAGMA wal_checkpoint(TRUNCATE);")
     finally:
         conn.close()
 

@@ -14,14 +14,15 @@ dist/
 .mypy_cache/
 .logfire/
 
-# SOPS / age Private Keys & Local State (never commit private keys or plaintext .env)
+# SOPS / age Private Keys & Transient SQLite WAL Sidecars
+# Note: data/warrenbot.db IS tracked under Git LFS (see .gitattributes)
 age-key.txt
 *.agekey
 .env
 .env.*
-*.db
 *.db-wal
 *.db-shm
+*.db-journal
 *.lock
 
 # OS & Editor

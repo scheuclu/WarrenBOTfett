@@ -157,6 +157,11 @@ class SecretsConfig(BaseModel):
 
 class AppConfig(BaseModel):
     home_dir: Path = Field(default_factory=default_home_dir)
+    db_file: Path | None = Field(
+        default=None,
+        exclude=True,
+        description="Explicit path to SQLite DB (defaults to repo `data/warrenbot.db` under Git LFS).",
+    )
     broker: BrokerConfig = Field(default_factory=BrokerConfig)
     strategy: StrategyConfig = Field(default_factory=StrategyConfig)
     risk: RiskConfig = Field(default_factory=RiskConfig)
@@ -167,10 +172,14 @@ class AppConfig(BaseModel):
 
     @property
     def data_dir(self) -> Path:
+        if self.db_file is not None:
+            return self.db_file.parent
         return self.home_dir / "data"
 
     @property
     def db_path(self) -> Path:
+        if self.db_file is not None:
+            return self.db_file
         return self.data_dir / "warrenbot.db"
 
     @property
@@ -371,6 +380,7 @@ def load_config(
     strict_sops: bool = False,
 ) -> AppConfig:
     resolved_home = (home_dir or default_home_dir()).expanduser().resolve()
+    resolved_ws = (workspace_dir or Path.cwd()).expanduser().resolve()
     config_file = resolved_home / "config.toml"
     raw: dict = {}
     if config_file.exists():
@@ -378,9 +388,23 @@ def load_config(
             raw = tomllib.load(fh)
 
     secrets = load_secrets(
-        resolved_home, workspace_dir=workspace_dir or Path.cwd(), strict_sops=strict_sops
+        resolved_home, workspace_dir=resolved_ws, strict_sops=strict_sops
     )
-    cfg = AppConfig(home_dir=resolved_home, secrets=secrets, **raw)
+
+    # When home_dir is NOT overridden (normal repo/runner execution), use the
+    # Git-LFS-tracked `<repo>/data/warrenbot.db` inside the repository.
+    default_db: Path | None = None
+    if env_db := os.environ.get("WARRENBOT_DB_PATH"):
+        default_db = Path(env_db).expanduser().resolve()
+    elif home_dir is None and not os.environ.get("WARRENBOT_HOME"):
+        repo_root = (
+            resolved_ws
+            if (resolved_ws / "pyproject.toml").exists()
+            else _repo_root_fallback()
+        )
+        default_db = (repo_root / "data" / "warrenbot.db").resolve()
+
+    cfg = AppConfig(home_dir=resolved_home, db_file=default_db, secrets=secrets, **raw)
 
     if os.environ.get("WARRENBOT_DRY_RUN", "").lower() in {"1", "true", "yes"}:
         cfg.risk.dry_run = True

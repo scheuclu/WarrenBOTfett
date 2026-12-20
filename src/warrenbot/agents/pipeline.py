@@ -31,7 +31,7 @@ from warrenbot.db.repository import (
     StrategicPlanRecord,
     ThesisRecord,
 )
-from warrenbot.db.schema import RunLock
+from warrenbot.db.schema import RunLock, checkpoint_db
 from warrenbot.execution.executor import ExecutionReport, OrderExecutor
 from warrenbot.execution.risk_gate import (
     RiskEvaluationBatch,
@@ -523,6 +523,7 @@ async def run_cycle(
     run_mode: RunModeLiteral = "MARKET_SESSION",
     trigger_source: str = "manual",
     wakeup_id: int | None = None,
+    alert_id: int | None = None,
     custom_objective: str = "",
     model_override: Any | None = None,
     red_team_model_override: Any | None = None,
@@ -556,6 +557,13 @@ async def run_cycle(
         if wk:
             objective = objective or wk.objective
             focus_tickers = wk.context_tickers
+    if alert_id is not None:
+        for al in repo.list_conditional_alerts(statuses=["ARMED"]):
+            if al.id == alert_id:
+                objective = objective or f"Conditional alert #{al.id}: {al.objective}"
+                focus_tickers = list(dict.fromkeys([*focus_tickers, al.yf_symbol]))
+                repo.update_alert_check(al.id, al.threshold, status="TRIGGERED")
+                break
 
     chosen_model_name = (
         "none"
@@ -841,3 +849,5 @@ async def run_cycle(
         except Exception as exc:
             repo.finish_agent_run(run_id, "FAILED", error_message=str(exc)[:1000])
             raise
+        finally:
+            checkpoint_db(config.db_path)
