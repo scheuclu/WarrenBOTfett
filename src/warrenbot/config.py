@@ -75,9 +75,23 @@ class RiskConfig(BaseModel):
 
 
 class LLMConfig(BaseModel):
-    primary_model: str = "google-gla:gemini-2.5-pro"
-    fast_model: str = "google-gla:gemini-2.5-flash"
-    embedding_model: str = "gemini-embedding-001"
+    primary_model: str = "google:gemini-4-carbon"
+    primary_fallbacks: list[str] = Field(
+        default_factory=lambda: [
+            "google:gemini-4-neon",
+            "google:gemini-4-helium",
+            "google:gemini-3.8-flash",
+            "google:gemini-3.5-flash-lite",
+        ]
+    )
+    fast_model: str = "google:gemini-4-helium"
+    fast_fallbacks: list[str] = Field(
+        default_factory=lambda: [
+            "google:gemini-3.8-flash",
+            "google:gemini-3.5-flash-lite",
+        ]
+    )
+    embedding_model: str = "gemini-embedding-2"
     embedding_dim: int = 256
     enable_red_team: bool = True
     red_team_min_buy_weight_pct: float = 3.0
