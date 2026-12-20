@@ -18,7 +18,7 @@ from warrenbot.db.repository import (
     StrategicPlanRecord,
     ThesisRecord,
 )
-from warrenbot.db.schema import RunLock, RunLockError, backup_database
+from warrenbot.db.schema import RunLock, RunLockError, backup_database, checkpoint_db
 
 
 def test_trading212_basic_auth_header_encoding() -> None:
@@ -140,6 +140,11 @@ def test_sqlite_layers_hybrid_memory_and_backup(tmp_path: Path) -> None:
     # Online compressed backup
     gz = backup_database(cfg.db_path, cfg.backups_dir)
     assert gz.exists() and gz.stat().st_size > 100
+
+    # WAL checkpoint flushes all frames into single .db file for Git LFS staging
+    checkpoint_db(cfg.db_path)
+    wal_file = Path(f"{cfg.db_path}-wal")
+    assert not wal_file.exists() or wal_file.stat().st_size == 0
 
 
 def test_posix_run_lock_prevents_concurrent_runs(tmp_path: Path) -> None:

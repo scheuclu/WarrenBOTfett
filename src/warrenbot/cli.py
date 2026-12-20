@@ -26,9 +26,9 @@ from warrenbot.db.repository import (
     StateRepository,
     StrategicPlanRecord,
 )
-from warrenbot.db.schema import backup_database
+from warrenbot.db.schema import backup_database, checkpoint_db
 from warrenbot.reporting.dashboard_export import export_dashboard_bundle
-from warrenbot.scheduler.pulse import PulseDispatcher
+from warrenbot.scheduler.pulse import PulseDispatcher, sync_repo_for_pulse
 
 app = typer.Typer(
     name="warrenbot",
@@ -92,6 +92,7 @@ def cmd_init(
                 ],
             )
         )
+    checkpoint_db(cfg.db_path)
 
     console.print(
         Panel.fit(
@@ -112,6 +113,7 @@ def cmd_run(
     ] = "MARKET_SESSION",
     trigger_source: Annotated[str, typer.Option("--trigger-source")] = "manual",
     wakeup_id: Annotated[int | None, typer.Option("--wakeup-id")] = None,
+    alert_id: Annotated[int | None, typer.Option("--alert-id")] = None,
     objective: Annotated[str, typer.Option("--objective")] = "",
     dry_run: Annotated[bool, typer.Option("--dry-run", help="Simulate order placement without calling POST /orders")] = False,
     home: Annotated[Path | None, typer.Option("--home")] = None,
@@ -135,6 +137,7 @@ def cmd_run(
             run_mode=norm_mode,  # type: ignore[arg-type]
             trigger_source=trigger_source,
             wakeup_id=wakeup_id,
+            alert_id=alert_id,
             custom_objective=objective,
         )
     )
@@ -165,10 +168,14 @@ def cmd_pulse(
     home: Annotated[Path | None, typer.Option("--home")] = None,
 ) -> None:
     """Run one 60-second self-trigger & conditional price-alert check (invoked by macOS launchd)."""
+    if home is None:
+        sync_repo_for_pulse(Path.cwd())
     cfg = load_config(home_dir=home)
     cfg.ensure_directories()
+    if not cfg.db_path.exists():
+        return
     repo = StateRepository(cfg.db_path, embedding_dim=cfg.llm.embedding_dim)
-    dispatcher = PulseDispatcher(cfg, repo)
+    dispatcher = PulseDispatcher(cfg, repo, read_only_db=(home is None))
     res = dispatcher.tick()
     if res.dispatched:
         console.print(

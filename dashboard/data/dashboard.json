@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T15:00:00+00:00",
+  "generated_at_utc": "2026-12-20T16:41:11.716461+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
@@ -8,23 +8,635 @@
     "latest_date": "2026-12-20",
     "days_tracked": 1,
     "account_ccy": "EUR",
-    "total_nav": 0.0,
-    "free_cash": 0.0,
-    "cash_weight_pct": 0.0,
+    "total_nav": 2735.45,
+    "free_cash": 1403.48,
+    "cash_weight_pct": 51.31,
     "bot_unit_nav": 100.0,
     "sp500_unit_nav": 100.0,
     "bot_cumulative_return_pct": 0.0,
     "sp500_cumulative_return_pct": 0.0,
-    "cumulative_alpha_pct": 0.0
+    "cumulative_alpha_pct": 0.0,
+    "rolling_30d_alpha_pct": null,
+    "rolling_90d_alpha_pct": null,
+    "bot_sharpe": null,
+    "sp500_sharpe": null,
+    "bot_sortino": null,
+    "beta_vs_sp500": null,
+    "information_ratio": null,
+    "bot_max_drawdown_pct": 0.0,
+    "sp500_max_drawdown_pct": 0.0,
+    "avg_cash_weight_pct": 51.31,
+    "today_bot_return_pct": 0.0
   },
-  "equity_curve": [],
-  "latest_positions": [],
-  "strategic_plan": null,
-  "theses": [],
-  "research_tasks": [],
-  "upcoming_wakeups": [],
-  "armed_alerts": [],
-  "recent_runs": [],
+  "equity_curve": [
+    {
+      "date": "2026-12-20",
+      "bot_unit_nav": 100.0,
+      "sp500_unit_nav": 100.0,
+      "alpha_pct": 0.0,
+      "total_nav": 2735.45,
+      "free_cash": 1403.48
+    }
+  ],
+  "latest_positions": [
+    {
+      "ticker": "SXR8d_EQ",
+      "quantity": 0.01,
+      "averagePrice": 618.0,
+      "currentPrice": 738.6,
+      "ppl": 1.21
+    },
+    {
+      "ticker": "3DELl_EQ",
+      "quantity": 1.0,
+      "averagePrice": 25.55,
+      "currentPrice": 25.34,
+      "ppl": -0.21
+    },
+    {
+      "ticker": "VUAAm_EQ",
+      "quantity": 1.0,
+      "averagePrice": 122.8,
+      "currentPrice": 132.445,
+      "ppl": 9.65
+    },
+    {
+      "ticker": "US5Ld_EQ",
+      "quantity": 1.0,
+      "averagePrice": 46.16,
+      "currentPrice": 33.33,
+      "ppl": -12.83
+    },
+    {
+      "ticker": "3GLEl_EQ",
+      "quantity": 1.0,
+      "averagePrice": 43.48,
+      "currentPrice": 20.0,
+      "ppl": -23.48
+    },
+    {
+      "ticker": "VUAGl_EQ",
+      "quantity": 0.1,
+      "averagePrice": 97.8,
+      "currentPrice": 110.68,
+      "ppl": 2.15
+    },
+    {
+      "ticker": "DBXWd_EQ",
+      "quantity": 1.0,
+      "averagePrice": 129.54,
+      "currentPrice": 139.28,
+      "ppl": 9.74
+    },
+    {
+      "ticker": "4GLDd_EQ",
+      "quantity": 1.0,
+      "averagePrice": 125.5,
+      "currentPrice": 109.8,
+      "ppl": -15.7
+    },
+    {
+      "ticker": "CSX5l_EQ",
+      "quantity": 1.0,
+      "averagePrice": 231.25,
+      "currentPrice": 239.6,
+      "ppl": 8.35
+    },
+    {
+      "ticker": "QQQ3m_EQ",
+      "quantity": 1.0,
+      "averagePrice": 380.74,
+      "currentPrice": 288.05,
+      "ppl": -92.69
+    },
+    {
+      "ticker": "6AQQd_EQ",
+      "quantity": 60.0,
+      "averagePrice": 4.80816667,
+      "currentPrice": 4.9575,
+      "ppl": 8.96
+    },
+    {
+      "ticker": "3EULl_EQ",
+      "quantity": 1.0,
+      "averagePrice": 25.52,
+      "currentPrice": 26.035,
+      "ppl": 0.52
+    }
+  ],
+  "strategic_plan": {
+    "id": 2,
+    "period_label": "Q1 2027 (Dec 2026 Launch)",
+    "macro_regime_view": "BEAR_BELOW_200DMA (cautious late-2026 transition): SPY $727.39 (-0.57% vs 200-DMA), VIX 17.39, US 10Y yield 4.98%, US 3M 4.29% (+69 bps curve), EUR/USD 1.067. High long yields pressure duration while Technology (XLK -13.6% 3M, +2.7% 1M) rebounds from AI CapEx & SaaSpocalypse selloff. Favor clean FCF yield, balance-sheet durability, and disciplined starter sizing over leveraged ETPs or crowded high-multiple stocks.",
+    "target_cash_buffer_pct": 2.0,
+    "sector_tilts": {
+      "Health_Care": "Neutral/Selective (UNH WATCHING post-Jan 12 earnings)",
+      "Consumer_Staples": "Neutral (defensive 3M leader XLP +8.8%, wait on COST valuation)",
+      "Information_Technology": "Selective Neutral (favor MSFT <=4%; avoid ADBE; watch NVDA/CRM)",
+      "Communication_Services": "Neutral/Selective (GOOGL pullback, Anthropic stake)",
+      "Leveraged_ETPs": "ZERO TARGET (exit all 3x/5x daily decaying products)",
+      "Financials": "Selective Overweight on pullback (SPGI/V wide-moat toll booths)"
+    },
+    "active_rules_summary": "1) Unwind legacy daily leveraged ETPs (QQQ3m_EQ, US5Ld_EQ, 3DELl_EQ, 3GLEl_EQ, 3EULl_EQ) and verify 6AQQd_EQ during open EU/US hours; 2) Eliminate 51% cash drag by anchoring reserve capital in EUR-denominated S&P 500 UCITS ETF (VUAAm_EQ / SXR8d_EQ) to avoid GBP/USD FX fees; 3) Respect red-team caps on CapEx-heavy hyperscalers (MSFT <=4%, GOOGL <=3%) and avoid pre-earnings binary risk (UNH Jan 12); 4) Shun value-trap per-seat SaaS (ADBE) until ARR stabilizes.",
+    "is_active": true,
+    "created_at": "2026-12-20T16:17:04.828764+00:00",
+    "updated_at": "2026-12-20T16:17:04.828764+00:00"
+  },
+  "theses": [
+    {
+      "id": 5,
+      "t212_ticker": "MSFT_US_EQ",
+      "yf_symbol": "MSFT",
+      "company_name": "Microsoft",
+      "sector": "Information Technology",
+      "status": "APPROVED",
+      "conviction": 4,
+      "target_weight_pct": 3.5,
+      "entry_price_target": 440.0,
+      "fair_value_estimate": 540.0,
+      "currency": "USD",
+      "time_horizon_months": 24,
+      "bull_case": "Down 18.5% off 52w highs to $452.15 (right on 200-DMA, RSI 38.4), compressing forward P/E to 18.6x despite +18.8% YoY revenue growth, +48% Azure growth, 47.1% operating margin, and 34.2% ROE. Enterprise platform switching costs across M365, Azure, and GitHub position MSFT to collect on AI IT-budget expansion regardless of which LLM wins.",
+      "bear_case": "AI infrastructure CapEx severely depressed FCF from $74.1B (FY24) to $67.0B (FY26; ~50% conversion) and flipped MSFT from net cash to $69.4B net debt. On true cash flow it trades ~50x FCF. Enterprise Copilot paid-seat adoption remains in single digits, creating risk that depreciation collides with slowing software growth.",
+      "catalysts": [
+        "FY27 Q2 earnings (2027-01-27): Azure constant-currency growth & CapEx guidance",
+        "Enterprise AI/Copilot seat conversion acceleration in FY27",
+        "Stabilization at 200-DMA ($447.95) and FCF margin inflection"
+      ],
+      "invalidation_rules": "Exit if MSFT records a weekly close below 200-DMA ($447.95) accompanied by Azure constant-currency growth decelerating below 28% YoY, or if FY27 FCF conversion falls below 45% with no CapEx moderation guidance.",
+      "red_team_verdict": "CAUTION_REDUCE_SIZE (max 4.0%): Accrual P/E (18.6x) masks FCF collapse from AI CapEx and $69.4B net debt shift; cap starter weight at 3.5%-4.0%.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.737721+00:00",
+      "updated_at": "2026-12-20T16:16:51.737721+00:00"
+    },
+    {
+      "id": 7,
+      "t212_ticker": "GOOGL_US_EQ",
+      "yf_symbol": "GOOGL",
+      "company_name": "Alphabet (Class A)",
+      "sector": "Communication Services",
+      "status": "APPROVED",
+      "conviction": 3,
+      "target_weight_pct": 2.5,
+      "entry_price_target": 270.0,
+      "fair_value_estimate": 345.0,
+      "currency": "USD",
+      "time_horizon_months": 24,
+      "bull_case": "Down 29.7% off 52w highs to $282.49 (18.3x forward P/E, +24.7% YoY revenue growth, 33.3% op margin, 44.3% ROE). Fortress balance sheet ($265.1B cash vs $150.3B debt) plus major Anthropic equity stake joining Nasdaq-100 Monday. Proprietary TPUs materially lower AI inference cost per query vs GPU-reliant peers.",
+      "bear_case": "Headline 14.6x trailing P/E is distorted by unrealized Anthropic investment marks (50% net margin vs 33.3% operating margin). Heavy hyperscaler CapEx keeps FCF stalled (~$73B FY25; TTM near flat/negative), while DOJ antitrust remedies and LLM search economics threaten Search margins. Stock sits in a downtrend -15.4% below 200-DMA.",
+      "catalysts": [
+        "Anthropic Nasdaq-100 inclusion & valuation transparency (2026-12-21)",
+        "FY26 Q4 earnings (2027-02-03): Cloud profitability, Search growth, CapEx trajectory",
+        "DOJ antitrust remedy resolution clarity"
+      ],
+      "invalidation_rules": "Exit if Google Services (Search + YouTube) revenue growth decelerates below 7.0% YoY, consolidated operating margin drops below 29.0% on depreciation/AI serving drag, or stock registers a weekly close below $250.00.",
+      "red_team_verdict": "CAUTION_REDUCE_SIZE (max 3.0%): Trailing P/E distorted by Anthropic marks; heavy CapEx & antitrust overhang warrant conservative 2.5% starter size.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.735391+00:00",
+      "updated_at": "2026-12-20T16:16:51.735391+00:00"
+    },
+    {
+      "id": 1,
+      "t212_ticker": "SPGI_US_EQ",
+      "yf_symbol": "SPGI",
+      "company_name": "S&P Global",
+      "sector": "Financials",
+      "status": "WATCHING",
+      "conviction": 3,
+      "target_weight_pct": 2.0,
+      "entry_price_target": 430.0,
+      "fair_value_estimate": 525.0,
+      "currency": "USD",
+      "time_horizon_months": 36,
+      "bull_case": "Asset-light financial data and credit ratings toll-booth insulated from per-seat SaaS disruption, generating 44.1% op margins and growing private markets data workflows via Snowflake integration. Clean compounding without hyperscaler AI CapEx drag.",
+      "bear_case": "Ratings issuance is cyclical (2022-23 FCF dipped from $3.56B to $2.51B); post-IHS Markit margins dipped from 50.9% (FY21) to 42.2% (FY25). Stock already rallied +14.3% over 3 months (+10.1% above 200-DMA) with crowded strong_buy consensus, leaving only ~3.8% EV/FCF yield and thin alpha spread vs S&P 500 net of FX.",
+      "catalysts": [
+        "Pullback toward 200-DMA (~$419-$430) for improved margin of safety",
+        "FY26 Q4 earnings (2027-02-09): debt issuance pipeline & private markets growth"
+      ],
+      "invalidation_rules": "Invalidate if trailing YoY revenue growth drops below 4% or op margin falls below 40% for two consecutive quarters, or forward P/E exceeds 28x without >10% revenue acceleration.",
+      "red_team_verdict": "CAUTION_REDUCE_SIZE (max 2.0%): High-quality franchise but crowded after 3M rally; wait for ~$420-$430 pullback before initiating.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.734970+00:00",
+      "updated_at": "2026-12-20T16:16:51.734970+00:00"
+    },
+    {
+      "id": 3,
+      "t212_ticker": "NVDA_US_EQ",
+      "yf_symbol": "NVDA",
+      "company_name": "Nvidia",
+      "sector": "Information Technology",
+      "status": "WATCHING",
+      "conviction": 3,
+      "target_weight_pct": 2.0,
+      "entry_price_target": 125.0,
+      "fair_value_estimate": 195.0,
+      "currency": "USD",
+      "time_horizon_months": 24,
+      "bull_case": "FY26 revenue $215.9B, net income $120.1B, FCF $96.7B, trading at 8.5x forward P/E and 0.15 PEG after a -40.9% drawdown off 52w highs. Unmatched CUDA ecosystem moat and full-stack networking/software lock-in.",
+      "bear_case": "Custom ASIC competition is accelerating (Broadcom AI semi rev +245% YoY), threatening Nvidia's 66% operating margins. US-China export control headlines create binary policy risk, and 86.5% annualized volatility + technical downtrend (-28.8% vs 200-DMA) warn against premature catching.",
+      "catalysts": [
+        "FY27 Q4 earnings (2027-02-24): gross margin defense vs custom ASICs",
+        "US export control policy clarification"
+      ],
+      "invalidation_rules": "Invalidate if gross margins break sustainably below 60% due to custom ASIC displacement or hyperscaler CapEx contraction drives negative YoY data center revenue growth.",
+      "red_team_verdict": "Not yet red-teamed (WATCHING only); run red-team critique before any buy >= 3%.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.735931+00:00",
+      "updated_at": "2026-12-20T16:16:51.735931+00:00"
+    },
+    {
+      "id": 6,
+      "t212_ticker": "UNH_US_EQ",
+      "yf_symbol": "UNH",
+      "company_name": "UnitedHealth",
+      "sector": "Health Care",
+      "status": "WATCHING",
+      "conviction": 3,
+      "target_weight_pct": 2.0,
+      "entry_price_target": 325.0,
+      "fair_value_estimate": 420.0,
+      "currency": "USD",
+      "time_horizon_months": 24,
+      "bull_case": "Managed-care leader trading 19.4% off 52w highs at $347.28 (14.7x forward P/E on >$23.50 FY27 adj EPS guide, 2.66% dividend yield). Realigning Optum specialty pharmacy into care delivery and shrinking low-margin membership aims to restore margins through 2027-2028.",
+      "bear_case": "Operating income fell -41.4% from FY23 peak ($32.4B to $19.0B), FY25 FCF fell -37.4% ($16.1B; 5.2% yield, not the distorted TTM 8.5%), revenue growth is -0.4% YoY, and net debt is $45.8B. Binary Jan 12, 2027 earnings risk and high 35.6% volatility make pre-earnings entry suboptimal.",
+      "catalysts": [
+        "FY26 Q4 / FY27 guidance update (2027-01-12)",
+        "Optum margin stabilization & medical loss ratio (MLR) normalization"
+      ],
+      "invalidation_rules": "Invalidate if on/after Jan 12, 2027 earnings UNH cuts FY27 adj EPS guidance below $22.00, consolidated op margin stays below 5.0%, annual FCF drops below $15.0B, or shares close decisively below $315.00.",
+      "red_team_verdict": "CAUTION_REDUCE_SIZE (max 2.0%): Wait for Jan 12 earnings confirmation; margin collapse and working-capital FCF distortion reduce margin of safety.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.741062+00:00",
+      "updated_at": "2026-12-20T16:16:51.741062+00:00"
+    },
+    {
+      "id": 2,
+      "t212_ticker": "CRM_US_EQ",
+      "yf_symbol": "CRM",
+      "company_name": "Salesforce",
+      "sector": "Information Technology",
+      "status": "WATCHING",
+      "conviction": 2,
+      "target_weight_pct": 0.0,
+      "entry_price_target": 140.0,
+      "fair_value_estimate": 210.0,
+      "currency": "USD",
+      "time_horizon_months": 18,
+      "bull_case": "Extreme capitulation at 9.8x forward P/E and 13.7% FCF yield ($14.4B FY25 FCF) with ~9% projected revenue growth and record adjusted operating margins. Unlike ADBE, enterprise CRM data systems of record are harder to displace overnight.",
+      "bear_case": "Market fears agentic AI will erode per-seat enterprise software pricing; KeyBanc downgraded CRM to Sell. $42.3B total debt vs $7.3B cash elevates balance sheet risk. Extremely weak momentum (-40.2% off highs, RSI 14.18).",
+      "catalysts": [
+        "FY27 Q4 earnings (2027-02-24): Agentforce monetization & cRPO growth",
+        "Technical base formation above $140-$150"
+      ],
+      "invalidation_rules": "Invalidate if cRPO/revenue growth decelerates below 5% YoY or free cash flow margin compresses sharply alongside seat attrition.",
+      "red_team_verdict": "WATCHING only \u2014 no capital allocation approved.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.740392+00:00",
+      "updated_at": "2026-12-20T16:16:51.740392+00:00"
+    },
+    {
+      "id": 4,
+      "t212_ticker": "ADBE_US_EQ",
+      "yf_symbol": "ADBE",
+      "company_name": "Adobe",
+      "sector": "Information Technology",
+      "status": "INVALIDATED",
+      "conviction": 1,
+      "target_weight_pct": 0.0,
+      "entry_price_target": null,
+      "fair_value_estimate": 210.0,
+      "currency": "USD",
+      "time_horizon_months": 12,
+      "bull_case": "Trades at 6.7x forward P/E, 7.8x EV/EBITDA, and ~12.3% FY25 FCF yield ($9.85B FCF) with 35.4% operating margins; AI-first revenue expected to scale from $450M toward $850M in FY27.",
+      "bear_case": "FY27 underlying revenue growth guided down to ~3% with flagship Creativity segment flat ('SaaSpocalypse'). Executive Chair/former CEO just sold 41% of his shares near 52w lows. Structural AI disruption outweighs headline 6.7x forward P/E.",
+      "catalysts": [
+        "Re-acceleration of net-new Creative Cloud ARR above 7% YoY (would reopen thesis)"
+      ],
+      "invalidation_rules": "Already invalidated on FY27 ~3% underlying revenue guidance and insider selling; only reconsider if underlying ARR growth re-accelerates >7% YoY.",
+      "red_team_verdict": "Passed as classic value trap \u2014 cheap multiple masks decelerating core moat.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.736166+00:00",
+      "updated_at": "2026-12-20T16:16:51.736166+00:00"
+    }
+  ],
+  "research_tasks": [
+    {
+      "id": 5,
+      "title": "Audit Legacy EU/UK ETFs & Execute Leveraged-ETP Unwind Plan",
+      "category": "PORTFOLIO_REVIEW",
+      "status": "PENDING",
+      "priority": 5,
+      "related_tickers": [
+        "QQQ3m_EQ",
+        "6AQQd_EQ",
+        "US5Ld_EQ",
+        "3DELl_EQ",
+        "3GLEl_EQ",
+        "3EULl_EQ",
+        "VUAAm_EQ",
+        "SXR8d_EQ"
+      ],
+      "checklist": [
+        "Confirm exact instrument structure & TER of 6AQQd_EQ, CSX5l_EQ, DBXWd_EQ, 4GLDd_EQ before trimming/consolidating",
+        "Plan orderly exit of daily leveraged ETPs (QQQ3m_EQ, US5Ld_EQ, 3DELl_EQ, 3GLEl_EQ, 3EULl_EQ) during Monday EU/US overlap",
+        "Deploy freed EUR cash + 51% idle cash into EUR S&P 500 core (VUAAm_EQ/SXR8d_EQ) and red-team-capped MSFT/GOOGL starter tranches"
+      ],
+      "findings_markdown": "",
+      "due_at": null,
+      "created_at": "2026-12-20T16:17:04.829366+00:00",
+      "updated_at": "2026-12-20T16:17:04.829366+00:00"
+    },
+    {
+      "id": 1,
+      "title": "Establish Q1 Macro & Sector Rotation Baseline",
+      "category": "MACRO",
+      "status": "DONE",
+      "priority": 5,
+      "related_tickers": [],
+      "checklist": [
+        "Inspect VIX, Treasury curve, and 11 GICS sector momentum rankings",
+        "Update Strategic Plan with current regime assessment"
+      ],
+      "findings_markdown": "Macro baseline logged: SPY $727.39 (-0.57% vs 200-DMA, BEAR_BELOW_200DMA), VIX 17.39, US 10Y 4.979%, US 3M 4.29%, curve +68.9 bps, EUR/USD 1.0669. Sector rotation: 1M leaders XLC (+7.97%), XLK (+2.72% bouncing off -13.64% 3M drawdown), XLRE (+1.56%), XLI (+0.80%); 3M defensive leaders XLP (+8.81%), XLU (+5.68%), XLV (+5.34%).",
+      "due_at": null,
+      "created_at": "2026-12-20T14:49:32.399090+00:00",
+      "updated_at": "2026-12-20T16:17:04.828987+00:00"
+    },
+    {
+      "id": 4,
+      "title": "Deep-Dive NVDA vs Broadcom Custom ASIC Margin Threat",
+      "category": "DEEP_DIVE",
+      "status": "PENDING",
+      "priority": 4,
+      "related_tickers": [
+        "NVDA",
+        "AVGO"
+      ],
+      "checklist": [
+        "Compare AVGO AI custom-ASIC growth (+245% YoY) vs NVDA data center gross margins",
+        "Evaluate US-China AI export control scenarios on NVDA FY28 revenue",
+        "Run Red-Team critique before approving any NVDA starter position"
+      ],
+      "findings_markdown": "",
+      "due_at": null,
+      "created_at": "2026-12-20T16:17:04.829528+00:00",
+      "updated_at": "2026-12-20T16:17:04.829528+00:00"
+    },
+    {
+      "id": 2,
+      "title": "Screen High-ROIC S&P 500 Compounders Trading at Pullbacks",
+      "category": "SCREENING",
+      "status": "DONE",
+      "priority": 4,
+      "related_tickers": [],
+      "checklist": [
+        "Screen Information Technology, Health Care, and Financials leaders",
+        "Inspect SEC 10-K FCF history & valuation multiples on top 5 candidates",
+        "Draft WATCHING/APPROVED theses and arm conditional entry price alerts"
+      ],
+      "findings_markdown": "Screened IT, Financials, Health Care, Industrials, Comm Services, Consumer Staples/Discretionary. Shortlisted MSFT (APPROVED 3.5% max), GOOGL (APPROVED 2.5% max), UNH (WATCHING pre-Jan 12 earnings), SPGI (WATCHING for $430 pullback), NVDA (WATCHING pending ASIC margin review), CRM (WATCHING RSI 14.2 capitulation). Rejected ADBE as INVALIDATED value trap (FY27 ~3% underlying growth guide, Exec Chair 41% sale).",
+      "due_at": null,
+      "created_at": "2026-12-20T14:49:32.399413+00:00",
+      "updated_at": "2026-12-20T16:17:04.829134+00:00"
+    },
+    {
+      "id": 3,
+      "title": "Q1 2027 Key Earnings Calendar Prep (UNH, MSFT, GOOGL)",
+      "category": "DEEP_DIVE",
+      "status": "PENDING",
+      "priority": 3,
+      "related_tickers": [
+        "UNH",
+        "MSFT",
+        "GOOGL"
+      ],
+      "checklist": [
+        "Review UNH Q4 FY26 earnings on Jan 12, 2027 (MLR, FY27 adj EPS guide vs $23.50, Op margin >5%)",
+        "Review MSFT Q2 FY27 earnings on Jan 27, 2027 (Azure growth vs 28% floor, CapEx/FCF conversion)",
+        "Review GOOGL Q4 FY26 earnings on Feb 3, 2027 (Search growth vs 7% floor, Anthropic mark clarity, CapEx)"
+      ],
+      "findings_markdown": "",
+      "due_at": null,
+      "created_at": "2026-12-20T16:17:04.829670+00:00",
+      "updated_at": "2026-12-20T16:17:04.829670+00:00"
+    }
+  ],
+  "upcoming_wakeups": [
+    {
+      "id": 2,
+      "created_by_run_id": 3,
+      "wake_at_utc": "2026-12-21T14:45:00Z",
+      "run_mode": "MARKET_SESSION",
+      "priority": 5,
+      "objective": "Monday EU/US market overlap (09:45 ET): unwind daily leveraged ETPs (QQQ3m_EQ, US5Ld_EQ, 3DELl_EQ, 3GLEl_EQ, 3EULl_EQ), verify 6AQQd_EQ structure, deploy 51% idle cash + freed proceeds into EUR S&P 500 core (VUAAm_EQ/SXR8d_EQ) to kill cash drag, and assess disciplined limit/starter entries for red-team-approved MSFT (<=3.5%) and GOOGL (<=2.5%).",
+      "context_tickers": [
+        "QQQ3m_EQ",
+        "US5Ld_EQ",
+        "3DELl_EQ",
+        "3GLEl_EQ",
+        "3EULl_EQ",
+        "6AQQd_EQ",
+        "VUAAm_EQ",
+        "SXR8d_EQ",
+        "MSFT",
+        "GOOGL"
+      ],
+      "status": "PENDING",
+      "dispatched_at": null,
+      "created_at": "2026-12-20T16:17:52.088765+00:00"
+    },
+    {
+      "id": 1,
+      "created_by_run_id": 3,
+      "wake_at_utc": "2027-01-13T14:45:00Z",
+      "run_mode": "TACTICAL_CHECK",
+      "priority": 4,
+      "objective": "Post-earnings review for UNH Q4 FY26 release (Jan 12): verify FY27 adj EPS guide (>= $23.50 vs $22.00 invalidation), consolidated operating margin (>5.0%), and FCF trajectory before clearing WATCHING status.",
+      "context_tickers": [
+        "UNH"
+      ],
+      "status": "PENDING",
+      "dispatched_at": null,
+      "created_at": "2026-12-20T16:17:52.089100+00:00"
+    }
+  ],
+  "armed_alerts": [
+    {
+      "id": 1,
+      "created_by_run_id": 3,
+      "yf_symbol": "MSFT",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 440.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "MSFT broke below 200-DMA pullback entry zone ($440): evaluate starter tranche up to 3.5% NAV (red-team capped at 4.0%).",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-03T16:17:52Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-20T16:17:52.196023+00:00"
+    },
+    {
+      "id": 2,
+      "created_by_run_id": 3,
+      "yf_symbol": "SPGI",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 430.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "SPGI pulled back near 200-DMA ($430): re-evaluate clean asset-light compounder starter position up to 2.0% NAV.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-03T16:17:52Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-20T16:17:52.199200+00:00"
+    },
+    {
+      "id": 3,
+      "created_by_run_id": 3,
+      "yf_symbol": "GOOGL",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 270.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "GOOGL reached disciplined margin-of-safety entry ($270): evaluate starter tranche up to 2.5% NAV (red-team capped at 3.0%).",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-03T16:17:52Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-20T16:17:52.200420+00:00"
+    },
+    {
+      "id": 4,
+      "created_by_run_id": 3,
+      "yf_symbol": "NVDA",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 125.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "NVDA capitulated to $125: run ASIC gross-margin deep-dive & red-team critique before considering starter buy.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-03T16:17:52Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-20T16:17:52.200989+00:00"
+    },
+    {
+      "id": 5,
+      "created_by_run_id": 3,
+      "yf_symbol": "UNH",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 325.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "UNH dropped to $325 support (near $315 invalidation): check news/MLR update ahead of Jan 12 earnings.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-03T16:17:52Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-20T16:17:52.201775+00:00"
+    },
+    {
+      "id": 6,
+      "created_by_run_id": 3,
+      "yf_symbol": "CRM",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 140.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "CRM dropped to $140 support: check stabilization & Agentforce news (do not catch blindly).",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-03T16:17:52Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-20T16:17:52.202775+00:00"
+    }
+  ],
+  "recent_runs": [
+    {
+      "id": 3,
+      "run_uid": "20261220T161233Z-1ad0309a",
+      "run_mode": "DEEP_RESEARCH",
+      "trigger_source": "sunday_deep_research_launch",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 445276,
+      "output_tokens": 31064,
+      "cost_usd": 0.188627,
+      "summary_markdown": "Completed WarrenBOTfett v2's inaugural DEEP_RESEARCH launch session on Sunday, Dec 20, 2026 (all EU/US regular equity markets closed \u2014 zero trades submitted today, strictly adhering to Market Hours Discipline). Established our Q1 2027 Strategic Plan, completed Backlog Tasks #1 (Macro & Sector Baseline) and #2 (High-ROIC S&P 500 Pullback Screen), executed independent Devil's Advocate Red-Team reviews on MSFT, GOOGL, UNH, and SPGI, persisted 7 living investment theses, recorded 2 durable episodic memories, armed 6 zero-token conditional price alerts, and scheduled a high-priority MARKET_SESSION wakeup for Monday Dec 21 at 14:45 UTC (09:45 ET) to unwind legacy daily leveraged ETPs (~14.4% NAV) and eliminate the 51.3% idle cash drag into our EUR-denominated S&P 500 core plus red-team-capped starter positions.",
+      "started_at": "2026-12-20T16:12:33.116682+00:00",
+      "finished_at": "2026-12-20T16:18:02.869011+00:00"
+    },
+    {
+      "id": 2,
+      "run_uid": "20261220T160949Z-f2cd1534",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "initial_launch_verify",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=2735.45 EUR, Bot Unit NAV=100.00 vs S&P 500=100.00 (Alpha=+0.00%).",
+      "started_at": "2026-12-20T16:09:49.952354+00:00",
+      "finished_at": "2026-12-20T16:09:51.775876+00:00"
+    },
+    {
+      "id": 1,
+      "run_uid": "20261220T160015Z-01a5892a",
+      "run_mode": "DEEP_RESEARCH",
+      "trigger_source": "baseline_weekly_research",
+      "status": "FAILED",
+      "model_used": "google-gla:gemini-2.5-pro",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-20T16:00:15.976887+00:00",
+      "finished_at": "2026-12-20T16:00:19.051474+00:00"
+    }
+  ],
   "recent_orders": [],
-  "episodic_memories": []
+  "episodic_memories": [
+    {
+      "id": 3,
+      "run_id": 3,
+      "memory_type": "DECISION",
+      "related_tickers": "3DEL.L,3GLE.L,SXR8.DE,US5L.DE,VUAA.MI",
+      "title": "DEEP_RESEARCH cycle: No trades (patient hold)",
+      "summary": "Completed WarrenBOTfett v2's inaugural DEEP_RESEARCH launch session on Sunday, Dec 20, 2026 (all EU/US regular equity markets closed \u2014 zero trades submitted today, strictly adhering to Market Hours Discipline). Established our Q1 2027 Strategic Plan, completed Backlog Tasks #1 (Macro & Sector Baseline) and #2 (High-ROIC S&P 500 Pullback Screen), executed independent Devil's Advocate Red-Team reviews on MSFT, GOOGL, UNH, and SPGI, persisted 7 living investment theses, recorded 2 durable episodic memories, armed 6 zero-token conditional price alerts, and scheduled a high-priority MARKET_SESSION wakeup for Monday Dec 21 at 14:45 UTC (09:45 ET) to unwind legacy daily leveraged ETPs (~14.4% NAV) and eliminate the 51.3% idle cash drag into our EUR-denominated S&P 500 core plus red-team-capped starter positions.\nNext focus: Primary execution focus (Wakeup #2, 2026-12-21T14:45:00Z, EU/US overlap): (1) orderly exit of daily leveraged ETPs and audit of 6AQQd_EQ / fragmented EU/UK ETFs (Backlog Task #3); (2) deploy idle EUR cash + freed proceeds into EUR-denominated S&P 500 core (VUAAm_EQ / SXR8d_EQ) to eliminate cash drag and GBP/USD FX friction; (3) consider disciplined starter tranches strictly within red-team caps in MSFT (<=3.5% NAV) and GOOGL (<=2.5% NAV). Follow-up backlog tasks track NVDA vs. AVGO custom-ASIC margin risk (#4) and Q1 earnings prep for UNH/MSFT/GOOGL (#5). Armed 6 zero-token Mac Mini price alerts (MSFT <= $440, GOOGL <= $270, SPGI <= $430, UNH <= $325, NVDA <= $125, CRM <= $140) and scheduled Wakeup #1 (2027-01-13T14:45:00Z) for UNH post-earnings review.",
+      "importance_score": 0.45,
+      "created_at": "2026-12-20T16:18:02.110113+00:00",
+      "score": 0.0
+    },
+    {
+      "id": 2,
+      "run_id": 3,
+      "memory_type": "MACRO_OBSERVATION",
+      "related_tickers": "ADBE,GOOGL,MSFT,SPY",
+      "title": "Dec 2026 Launch Macro Baseline: 4.98% 10Y Yield, AI CapEx FCF Squeeze & SaaSpocalypse",
+      "summary": "At launch (2026-12-20), SPY ($727.39) sits -0.57% below its 200-DMA with VIX 17.39, US 10Y yield 4.98%, curve +68.9 bps, and EUR/USD 1.067. High long yields punish low-FCF multiples. Two distinct themes dominate late-2026 tech: (1) hyperscaler AI CapEx compressing FCF despite strong revenue growth (MSFT FCF $67B vs $134B net income, GOOGL trailing P/E distorted by Anthropic marks), and (2) 'SaaSpocalypse' per-seat disruption fears crushing ADBE/CRM/NOW. Portfolio starts with 51.3% cash drag and ~14.4% in daily 3x/5x leveraged ETPs to be unwound on Monday.",
+      "importance_score": 0.85,
+      "created_at": "2026-12-20T16:17:04.830048+00:00",
+      "score": 0.0
+    },
+    {
+      "id": 1,
+      "run_id": 3,
+      "memory_type": "COUNTERFACTUAL",
+      "related_tickers": "ADBE,CRM,GOOGL,MSFT",
+      "title": "Lesson: Avoid Headline Low-P/E Traps (ADBE) & Accrual/Mark Distortions (MSFT/GOOGL/UNH)",
+      "summary": "Passed on ADBE despite optically cheap 6.7x forward P/E and ~12.3% FY25 FCF yield because news revealed FY27 underlying revenue guidance decelerated to ~3% (Creativity flat) and the Executive Chair/former CEO sold 41% of his shares near lows. Also applied Red-Team discipline to halve initial proposed sizes for MSFT (8% -> 3.5%), GOOGL (7% -> 2.5%), UNH (6% -> WATCH pre-earnings), and SPGI (4% -> WATCH for $430 pullback) after exposing CapEx/FCF compression and non-operating mark distortions.",
+      "importance_score": 0.8,
+      "created_at": "2026-12-20T16:17:04.830312+00:00",
+      "score": 0.0
+    }
+  ]
 }

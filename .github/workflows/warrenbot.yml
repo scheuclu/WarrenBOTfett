@@ -23,6 +23,11 @@ on:
         required: false
         default: ""
         type: string
+      alert_id:
+        description: "Optional SQLite conditional_alerts ID"
+        required: false
+        default: ""
+        type: string
       custom_objective:
         description: "Optional focused objective for this run"
         required: false
@@ -43,7 +48,7 @@ on:
   schedule:
     - cron: "35 21 * * 1-5"
 
-# Never cancel an in-flight broker reconciliation/execution job; queue cleanly instead
+# Serialize runs so SQLite Git-LFS commits on `main` never overlap or race
 concurrency:
   group: warrenbot-mac-mini-runner
   cancel-in-progress: false
@@ -62,12 +67,18 @@ jobs:
       SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
 
     steps:
-      - name: Checkout repository
+      - name: Checkout repository (with Git LFS SQLite database)
         uses: actions/checkout@v4
+        with:
+          lfs: true
 
-      - name: Ensure sops binary is available
+      - name: Ensure sops and git-lfs are available
         run: |
           export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          git lfs install --local
+          git lfs pull
+
           if command -v sops >/dev/null 2>&1; then
             echo "$(dirname "$(command -v sops)")" >> "$GITHUB_PATH"
             exit 0
@@ -86,7 +97,7 @@ jobs:
 
       - name: Copy mascot logo into dashboard assets
         run: |
-          mkdir -p dashboard/assets dashboard/data
+          mkdir -p dashboard/assets dashboard/data data
           cp -f WarrenBOTfet_nobg.png dashboard/assets/logo.png
 
       - name: Sync uv environment
@@ -95,7 +106,7 @@ jobs:
           uv sync --frozen || uv sync
           echo "SSL_CERT_FILE=$(uv run --no-sync python -c 'import certifi; print(certifi.where())')" >> "$GITHUB_ENV"
 
-      - name: Ensure persistent Mac Mini state directory is initialized
+      - name: Ensure SQLite state database is initialized
         run: |
           export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
           uv run --no-sync warrenbot init
@@ -112,11 +123,35 @@ jobs:
           if [ -n "${{ inputs.wakeup_id }}" ]; then
             ARGS+=(--wakeup-id "${{ inputs.wakeup_id }}")
           fi
+          if [ -n "${{ inputs.alert_id }}" ]; then
+            ARGS+=(--alert-id "${{ inputs.alert_id }}")
+          fi
           if [ -n "${{ inputs.custom_objective }}" ]; then
             ARGS+=(--objective "${{ inputs.custom_objective }}")
           fi
 
           uv run --no-sync warrenbot run "${ARGS[@]}"
+
+      - name: Commit and push SQLite state (Git LFS) to main
+        if: always()
+        run: |
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          if [ ! -f data/warrenbot.db ]; then
+            exit 0
+          fi
+          git config user.name "WarrenBOTfett Runner"
+          git config user.email "warrenbotfett@users.noreply.github.com"
+
+          git add data/warrenbot.db dashboard/data/dashboard.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+
+          MODE="${{ inputs.run_mode || 'SNAPSHOT_ONLY' }}"
+          git commit -m "chore(state): update warrenbot.db after ${MODE} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - name: Publish sanitized dashboard to GitHub Pages (gh-pages)
         if: ${{ inputs.publish_dashboard != false }}

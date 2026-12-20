@@ -4,7 +4,7 @@
 
 **WarrenBOTfett v2** is a stateful, self-scheduling, long-horizon autonomous equity investor operating on **Trading 212** (`v0` Public API) and benchmarked rigorously against the **S&P 500 Total Return Index**.
 
-It executes via **GitHub Actions on a self-hosted Mac Mini runner**, encrypting all credentials with **SOPS + `age`** (`secrets.sops.yaml` — zero plaintext `.env` files) and maintaining durable cognitive memory, living investment theses, multi-day research plans, and conditional price alerts in a local **SQLite (`WAL` + `FTS5` + `sqlite-vec`)** database outside the ephemeral runner workspace (`~/.warrenbotfett/`).
+It executes via **GitHub Actions on a self-hosted Mac Mini runner**, encrypting all credentials with **SOPS + `age`** (`secrets.sops.yaml` — zero plaintext `.env` files) and versioning its durable cognitive memory, living investment theses, multi-day research plans, and conditional price alerts in **`data/warrenbot.db` under Git LFS** (automatically checkpointed, committed, and pushed after every run).
 
 ---
 
