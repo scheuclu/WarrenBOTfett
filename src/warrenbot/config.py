@@ -1,19 +1,22 @@
-"""Typed configuration and secret management for WarrenBOTfett v2.
+"""Typed configuration and SOPS + age secret management for WarrenBOTfett v2.
 
-Persistent state lives outside ephemeral GitHub Actions runner checkouts
-under ``~/.warrenbotfett`` (or ``$WARRENBOT_HOME``).
+Secrets are stored exclusively in SOPS-encrypted `secrets.sops.yaml` and
+decrypted strictly in memory via `sops` (using `SOPS_AGE_KEY`, `SOPS_AGE_KEY_FILE`,
+`./age-key.txt`, or `~/.warrenbotfett/age-key.txt`). No plaintext `.env` files are used.
 """
 
 from __future__ import annotations
 
 import base64
+import json
 import os
+import shutil
+import subprocess
 import tomllib
 from pathlib import Path
 from typing import Literal
 
 import tomli_w
-from dotenv import load_dotenv
 from pydantic import BaseModel, Field, SecretStr
 
 
@@ -22,6 +25,10 @@ def default_home_dir() -> Path:
     if env_home:
         return Path(env_home).expanduser().resolve()
     return (Path.home() / ".warrenbotfett").resolve()
+
+
+def _repo_root_fallback() -> Path:
+    return Path(__file__).resolve().parents[2]
 
 
 class BrokerConfig(BaseModel):
@@ -85,7 +92,9 @@ class SchedulerConfig(BaseModel):
     max_daily_llm_cost_usd: float = 5.0
     daily_market_session_utc: str = "15:00"
     daily_snapshot_utc: str = "21:20"
-    weekly_deep_research_weekday: int = Field(default=6, ge=0, le=6, description="0=Monday .. 6=Sunday")
+    weekly_deep_research_weekday: int = Field(
+        default=6, ge=0, le=6, description="0=Monday .. 6=Sunday"
+    )
     weekly_deep_research_utc: str = "16:00"
 
 
@@ -117,7 +126,7 @@ class SecretsConfig(BaseModel):
         if not self.trading212_api_key:
             raise ValueError(
                 "Missing TRADING212_API_KEY (and TRADING212_API_SECRET). "
-                "Configure them in ~/.warrenbotfett/.env or environment variables."
+                "Add them to SOPS-encrypted `secrets.sops.yaml` via `warrenbot secrets edit`."
             )
         raw_key = self.trading212_api_key.get_secret_value().strip()
         if raw_key.lower().startswith("basic "):
@@ -127,9 +136,8 @@ class SecretsConfig(BaseModel):
             token = base64.b64encode(f"{raw_key}:{raw_secret}".encode()).decode("ascii")
             return f"Basic {token}"
         if ":" in raw_key:
-            token = base64.b64encode(raw_key.encode("utf-8")).decode("ascii")
+            token = base64.b64encode(raw_key.encode()).decode("ascii")
             return f"Basic {token}"
-        # Legacy single-token fallback
         return raw_key
 
 
@@ -171,6 +179,10 @@ class AppConfig(BaseModel):
     def lock_path(self) -> Path:
         return self.home_dir / "run.lock"
 
+    @property
+    def age_key_path(self) -> Path:
+        return self.home_dir / "age-key.txt"
+
     def ensure_directories(self) -> None:
         self.home_dir.mkdir(parents=True, exist_ok=True)
         for sub in (self.data_dir, self.backups_dir, self.cache_dir, self.logs_dir):
@@ -189,47 +201,160 @@ class AppConfig(BaseModel):
 def _secret(val: str | None) -> SecretStr | None:
     if val is None:
         return None
-    stripped = val.strip()
+    stripped = str(val).strip()
     return SecretStr(stripped) if stripped else None
 
 
-def load_secrets(home_dir: Path, workspace_dir: Path | None = None) -> SecretsConfig:
-    """Load secrets with precedence: explicit OS env > ~/.warrenbotfett/.env > workspace .env."""
+def find_sops_binary() -> str | None:
+    found = shutil.which("sops")
+    if found:
+        return found
+    for candidate in ("/opt/homebrew/bin/sops", "/usr/local/bin/sops"):
+        if Path(candidate).is_file():
+            return candidate
+    return None
+
+
+def resolve_sops_secrets_file(
+    home_dir: Path, workspace_dir: Path | None = None
+) -> Path | None:
+    if explicit := os.environ.get("WARRENBOT_SECRETS_FILE"):
+        p = Path(explicit).expanduser().resolve()
+        return p if p.is_file() else None
+    candidates: list[Path] = []
     if workspace_dir is not None:
-        ws_env = workspace_dir / ".env"
-        if ws_env.exists():
-            load_dotenv(ws_env, override=False)
-    home_env = home_dir / ".env"
-    if home_env.exists():
-        load_dotenv(home_env, override=False)
+        candidates.append(workspace_dir / "secrets.sops.yaml")
+    candidates.append(Path.cwd() / "secrets.sops.yaml")
+    candidates.append(_repo_root_fallback() / "secrets.sops.yaml")
+    candidates.append(home_dir / "secrets.sops.yaml")
+    for c in candidates:
+        if c.is_file():
+            return c.resolve()
+    return None
 
-    env = os.environ
-    t212_key = env.get("TRADING212_API_KEY") or env.get("TRADING212_KEY")
-    t212_secret = env.get("TRADING212_API_SECRET")
-    gemini_key = env.get("GEMINI_API_KEY") or env.get("GOOGLE_API_KEY")
 
-    # Ensure google-genai / pydantic-ai sees GEMINI_API_KEY if provided
-    if gemini_key and not env.get("GEMINI_API_KEY"):
+def resolve_age_key_env(
+    home_dir: Path,
+    workspace_dir: Path | None = None,
+    sops_file: Path | None = None,
+) -> dict[str, str]:
+    """Build subprocess environment with SOPS age key located automatically if not already set."""
+    sub_env = dict(os.environ)
+    if sub_env.get("SOPS_AGE_KEY") or sub_env.get("SOPS_AGE_KEY_FILE"):
+        return sub_env
+
+    key_candidates: list[Path] = []
+    if sops_file is not None:
+        key_candidates.append(sops_file.parent / "age-key.txt")
+    if workspace_dir is not None:
+        key_candidates.append(workspace_dir / "age-key.txt")
+    key_candidates.append(home_dir / "age-key.txt")
+    if workspace_dir is None:
+        key_candidates.append(Path.cwd() / "age-key.txt")
+    key_candidates.append(_repo_root_fallback() / "age-key.txt")
+    key_candidates.append(Path.home() / "Library/Application Support/sops/age/keys.txt")
+    key_candidates.append(Path.home() / ".config/sops/age/keys.txt")
+
+    for kp in key_candidates:
+        if kp.is_file():
+            sub_env["SOPS_AGE_KEY_FILE"] = str(kp.resolve())
+            break
+    return sub_env
+
+
+def decrypt_sops_secrets(
+    sops_file: Path,
+    *,
+    home_dir: Path,
+    workspace_dir: Path | None = None,
+) -> dict[str, str]:
+    """Decrypt a SOPS-encrypted YAML/JSON secrets file strictly in memory via `sops -d`."""
+    sops_bin = find_sops_binary()
+    if not sops_bin:
+        raise RuntimeError(
+            f"Found encrypted secrets file {sops_file}, but `sops` binary is not installed."
+        )
+    sub_env = resolve_age_key_env(
+        home_dir, workspace_dir=workspace_dir, sops_file=sops_file
+    )
+    proc = subprocess.run(
+        [sops_bin, "--decrypt", "--output-type", "json", str(sops_file)],
+        env=sub_env,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    if proc.returncode != 0:
+        err = proc.stderr.strip().splitlines()[-1] if proc.stderr.strip() else "unknown error"
+        raise RuntimeError(
+            f"SOPS failed to decrypt {sops_file}: {err}. "
+            "Set SOPS_AGE_KEY or place your private key at ~/.warrenbotfett/age-key.txt (chmod 600)."
+        )
+    parsed = json.loads(proc.stdout)
+    if not isinstance(parsed, dict):
+        raise ValueError(f"Expected flat key/value mapping in {sops_file}")
+    return {str(k): str(v) for k, v in parsed.items() if v is not None}
+
+
+def load_secrets(
+    home_dir: Path,
+    workspace_dir: Path | None = None,
+    *,
+    strict_sops: bool = False,
+) -> SecretsConfig:
+    """Load secrets strictly from in-memory SOPS decryption + process environment (no .env files)."""
+    sops_values: dict[str, str] = {}
+    sops_file = resolve_sops_secrets_file(home_dir, workspace_dir=workspace_dir)
+    if sops_file is not None:
+        try:
+            sops_values = decrypt_sops_secrets(
+                sops_file, home_dir=home_dir, workspace_dir=workspace_dir
+            )
+        except Exception:
+            if strict_sops:
+                raise
+            # Allow offline unit tests / status checks without local age key if env vars suffice
+            sops_values = {}
+
+    def _pick(*names: str) -> str | None:
+        for n in names:
+            env_val = os.environ.get(n)
+            if env_val and env_val.strip():
+                return env_val.strip()
+        for n in names:
+            s_val = sops_values.get(n)
+            if s_val and str(s_val).strip():
+                return str(s_val).strip()
+        return None
+
+    t212_key = _pick("TRADING212_API_KEY", "TRADING212_KEY")
+    t212_secret = _pick("TRADING212_API_SECRET")
+    gemini_key = _pick("GEMINI_API_KEY", "GOOGLE_API_KEY")
+
+    # Expose GEMINI_API_KEY in process memory for pydantic-ai / google-genai SDKs
+    if gemini_key and not os.environ.get("GEMINI_API_KEY"):
         os.environ["GEMINI_API_KEY"] = gemini_key
 
     return SecretsConfig(
         trading212_api_key=_secret(t212_key),
         trading212_api_secret=_secret(t212_secret),
         gemini_api_key=_secret(gemini_key),
-        openai_api_key=_secret(env.get("OPENAI_API_KEY")),
-        anthropic_api_key=_secret(env.get("ANTHROPIC_API_KEY")),
-        finnhub_api_key=_secret(env.get("FINNHUB_API_KEY")),
-        logfire_token=_secret(env.get("LOGFIRE_TOKEN")),
-        telegram_bot_token=_secret(env.get("TELEGRAM_BOT_TOKEN")),
-        telegram_chat_id=env.get("TELEGRAM_CHAT_ID", "").strip() or None,
-        discord_webhook_url=_secret(env.get("DISCORD_WEBHOOK_URL")),
-        github_pat=_secret(env.get("WARRENBOT_GH_PAT") or env.get("GH_TOKEN") or env.get("GITHUB_TOKEN")),
+        openai_api_key=_secret(_pick("OPENAI_API_KEY")),
+        anthropic_api_key=_secret(_pick("ANTHROPIC_API_KEY")),
+        finnhub_api_key=_secret(_pick("FINNHUB_API_KEY")),
+        logfire_token=_secret(_pick("LOGFIRE_TOKEN")),
+        telegram_bot_token=_secret(_pick("TELEGRAM_BOT_TOKEN")),
+        telegram_chat_id=_pick("TELEGRAM_CHAT_ID"),
+        discord_webhook_url=_secret(_pick("DISCORD_WEBHOOK_URL")),
+        github_pat=_secret(_pick("WARRENBOT_GH_PAT", "GH_TOKEN", "GITHUB_TOKEN")),
     )
 
 
 def load_config(
     home_dir: Path | None = None,
     workspace_dir: Path | None = None,
+    *,
+    strict_sops: bool = False,
 ) -> AppConfig:
     resolved_home = (home_dir or default_home_dir()).expanduser().resolve()
     config_file = resolved_home / "config.toml"
@@ -238,10 +363,11 @@ def load_config(
         with config_file.open("rb") as fh:
             raw = tomllib.load(fh)
 
-    secrets = load_secrets(resolved_home, workspace_dir=workspace_dir or Path.cwd())
+    secrets = load_secrets(
+        resolved_home, workspace_dir=workspace_dir or Path.cwd(), strict_sops=strict_sops
+    )
     cfg = AppConfig(home_dir=resolved_home, secrets=secrets, **raw)
 
-    # Allow environment overrides for CI/workflow inputs
     if os.environ.get("WARRENBOT_DRY_RUN", "").lower() in {"1", "true", "yes"}:
         cfg.risk.dry_run = True
     if env_mode := os.environ.get("WARRENBOT_BROKER_ENV"):

@@ -58,10 +58,31 @@ jobs:
     if: github.event_name == 'schedule' || github.actor == github.repository_owner
     runs-on: [self-hosted, macOS]
     timeout-minutes: 25
+    env:
+      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Ensure sops binary is available
+        run: |
+          export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+          if command -v sops >/dev/null 2>&1; then
+            echo "$(dirname "$(command -v sops)")" >> "$GITHUB_PATH"
+            exit 0
+          fi
+          os=$(uname -s | tr '[:upper:]' '[:lower:]')
+          case "$(uname -m)" in
+            x86_64) arch=amd64 ;;
+            arm64|aarch64) arch=arm64 ;;
+            *) echo "unsupported arch $(uname -m)"; exit 1 ;;
+          esac
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSLo "$RUNNER_TEMP/bin/sops" \
+            "https://github.com/getsops/sops/releases/download/v3.11.0/sops-v3.11.0.$os.$arch"
+          chmod +x "$RUNNER_TEMP/bin/sops"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
       - name: Copy mascot logo into dashboard assets
         run: |
@@ -72,6 +93,7 @@ jobs:
         run: |
           export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
           uv sync --frozen || uv sync
+          echo "SSL_CERT_FILE=$(uv run --no-sync python -c 'import certifi; print(certifi.where())')" >> "$GITHUB_ENV"
 
       - name: Ensure persistent Mac Mini state directory is initialized
         run: |
