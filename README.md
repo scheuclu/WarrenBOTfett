@@ -4,7 +4,7 @@
 
 **WarrenBOTfett v2** is a stateful, self-scheduling, long-horizon autonomous equity investor operating on **Trading 212** (`v0` Public API) and benchmarked rigorously against the **S&P 500 Total Return Index**.
 
-It executes via **GitHub Actions on a self-hosted Mac Mini runner**, maintaining durable cognitive memory, living investment theses, multi-day research plans, and conditional price alerts in a local **SQLite (`WAL` + `FTS5` + `sqlite-vec`)** database outside the ephemeral runner workspace (`~/.warrenbotfett/`).
+It executes via **GitHub Actions on a self-hosted Mac Mini runner**, encrypting all credentials with **SOPS + `age`** (`secrets.sops.yaml` — zero plaintext `.env` files) and maintaining durable cognitive memory, living investment theses, multi-day research plans, and conditional price alerts in a local **SQLite (`WAL` + `FTS5` + `sqlite-vec`)** database outside the ephemeral runner workspace (`~/.warrenbotfett/`).
 
 ---
 
@@ -15,6 +15,9 @@ It executes via **GitHub Actions on a self-hosted Mac Mini runner**, maintaining
   2. **Living Investment Theses**: Every stock purchase requires an active `APPROVED`/`HOLDING` thesis with explicit fair value, bull/bear cases, and falsifiable invalidation rules.
   3. **Multi-Day Research Backlog**: Persistent prioritized task tree across runs (sector screens, SEC 10-K deep dives, post-mortems).
   4. **Episodic Hybrid Recall**: SQLite `FTS5` BM25 + `sqlite-vec` vector similarity (Reciprocal Rank Fusion) over historical decisions, counterfactual passes, and lessons learned.
+- **SOPS + `age` Secret Management (Zero `.env` Files)**:
+  - All API keys live encrypted inside `secrets.sops.yaml` governed by `.sops.yaml`.
+  - Decrypted strictly in memory at runtime via `sops` using `SOPS_AGE_KEY` (in GitHub Actions) or `~/.warrenbotfett/age-key.txt` / `./age-key.txt` (`chmod 600`) locally.
 - **Autonomous Self-Triggering & Zero-Token Price Watchers**:
   - The agent schedules future GitHub Actions runs of itself (`schedule_self_wakeup`) for earnings prints, macro events, or limit-order checks, and arms zero-LLM-token conditional price/volatility alerts (`arm_conditional_price_alert`).
   - A lightweight macOS `launchd` pulse (`warrenbot pulse`, every 60s, 0 LLM tokens) evaluates due wakeups, conditional quotes, and daily LLM run/USD budgets, triggering `.github/workflows/warrenbot.yml` via `workflow_dispatch`.
@@ -28,23 +31,17 @@ It executes via **GitHub Actions on a self-hosted Mac Mini runner**, maintaining
 
 ---
 
-## Mac Mini Self-Hosted Runner Setup
+## Managing Secrets with SOPS
 
-1. **Install & start the GitHub Actions self-hosted runner** on your Mac Mini with labels `self-hosted,macOS` (`./svc.sh install && ./svc.sh start`).
-2. **Run the one-command WarrenBOTfett setup script**:
-   ```bash
-   chmod +x deploy/setup_mac_mini.sh
-   ./deploy/setup_mac_mini.sh
-   ```
-3. **Configure credentials** in `~/.warrenbotfett/.env` (`chmod 600`):
-   - `TRADING212_API_KEY` & `TRADING212_API_SECRET` (Trading 212 App -> Settings -> API)
-   - `GEMINI_API_KEY`
-   - `WARRENBOT_GH_PAT` (fine-grained PAT with `Actions: Read & Write` on this repo, or run `gh auth login` on the Mac Mini)
-4. **Tune runtime settings** in `~/.warrenbotfett/config.toml` (`broker.environment = "demo"` or `"live"`, `strategy.reserve_mode`, `risk.*`, `scheduler.*`).
-5. **Prevent Mac Mini sleep during market hours**:
-   ```bash
-   sudo pmset -a sleep 0 disksleep 0 autorestart 1
-   ```
+```bash
+# Edit encrypted secrets in $EDITOR (decrypts & re-encrypts automatically via SOPS + age)
+uv run warrenbot secrets edit
+
+# Verify in-memory SOPS decryption without printing secret values
+uv run warrenbot secrets check
+```
+
+In GitHub Actions, only a single repository secret is needed: **`SOPS_AGE_KEY`** (contents of `age-key.txt`).
 
 ---
 
@@ -52,6 +49,8 @@ It executes via **GitHub Actions on a self-hosted Mac Mini runner**, maintaining
 
 ```bash
 uv run warrenbot init                        # Initialize ~/.warrenbotfett, config.toml, and SQLite WAL DB
+uv run warrenbot secrets check               # Verify SOPS in-memory decryption of secrets.sops.yaml
+uv run warrenbot secrets edit                # Open secrets.sops.yaml in SOPS editor
 uv run warrenbot status                      # Show NAV, Alpha vs. S&P 500, living theses, and armed wakeups
 uv run warrenbot snapshot                    # Reconcile broker & S&P 500 Total Return NAV (0 LLM tokens)
 uv run warrenbot run --mode MARKET_SESSION   # Run full portfolio evaluation & execution cycle

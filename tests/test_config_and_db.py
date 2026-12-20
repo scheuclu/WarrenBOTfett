@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import base64
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
 from pydantic import SecretStr
 
-from warrenbot.config import AppConfig, SecretsConfig
+from warrenbot.config import AppConfig, SecretsConfig, load_config
 from warrenbot.db.memory import MemoryStore, build_cognitive_briefing
 from warrenbot.db.repository import (
     ResearchTaskRecord,
@@ -149,3 +151,53 @@ def test_posix_run_lock_prevents_concurrent_runs(tmp_path: Path) -> None:
     # Lock released cleanly after context exit
     with RunLock(lock_file):
         pass
+
+
+@pytest.mark.skipif(
+    shutil.which("sops") is None or shutil.which("age-keygen") is None,
+    reason="sops and age-keygen required",
+)
+def test_sops_in_memory_decryption_without_dotenv(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("TRADING212_API_KEY", raising=False)
+    monkeypatch.delenv("TRADING212_KEY", raising=False)
+    monkeypatch.delenv("TRADING212_API_SECRET", raising=False)
+
+    wb_home = tmp_path / "wb_home"
+    ws_dir = tmp_path / "repo"
+    wb_home.mkdir()
+    ws_dir.mkdir()
+
+    age_key_file = wb_home / "age-key.txt"
+    subprocess.run(["age-keygen", "-o", str(age_key_file)], check=True, capture_output=True)
+    pub_key = next(
+        line.split(":", 1)[1].strip()
+        for line in age_key_file.read_text(encoding="utf-8").splitlines()
+        if "public key:" in line
+    )
+
+    (ws_dir / ".sops.yaml").write_text(
+        f"creation_rules:\n  - path_regex: secrets\\.sops\\.ya?ml$\n    age: {pub_key}\n",
+        encoding="utf-8",
+    )
+    sops_file = ws_dir / "secrets.sops.yaml"
+    sops_file.write_text(
+        "TRADING212_API_KEY: sops_t212_key\nTRADING212_API_SECRET: sops_t212_secret\n",
+        encoding="utf-8",
+    )
+    subprocess.run(
+        ["sops", "--encrypt", "--in-place", str(sops_file)],
+        cwd=str(ws_dir),
+        check=True,
+        capture_output=True,
+    )
+    assert "ENC[AES256_GCM," in sops_file.read_text(encoding="utf-8")
+    assert "sops_t212_secret" not in sops_file.read_text(encoding="utf-8")
+
+    cfg = load_config(home_dir=wb_home, workspace_dir=ws_dir, strict_sops=True)
+    assert cfg.secrets.trading212_api_key is not None
+    assert cfg.secrets.trading212_api_key.get_secret_value() == "sops_t212_key"
+    assert cfg.secrets.trading212_api_secret is not None
+    assert cfg.secrets.trading212_api_secret.get_secret_value() == "sops_t212_secret"
+

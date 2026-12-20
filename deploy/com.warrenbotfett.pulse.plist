@@ -5,6 +5,9 @@
     <key>Label</key>
     <string>com.warrenbotfett.pulse</string>
 
+    <key>LimitLoadToSessionType</key>
+    <string>Background</string>
+
     <key>ProgramArguments</key>
     <array>
         <string>__REPO_DIR__/.venv/bin/warrenbot</string>
@@ -17,7 +20,7 @@
     <key>EnvironmentVariables</key>
     <dict>
         <key>PATH</key>
-        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <string>/opt/homebrew/bin:/Users/lukas/.local/bin:/usr/local/bin:/usr/sbin:/sbin:/usr/bin:/bin</string>
         <key>HOME</key>
         <string>__USER_HOME__</string>
     </dict>

@@ -1,0 +1,5 @@
+creation_rules:
+  - path_regex: secrets\.sops\.ya?ml$
+    age: >-
+      age1rskkg4cgkkr4eh9r3u4pgtyu5uldk3gw5mjl49aqz8zs44pv53fswncrj2,
+      age1lk0pem2fva7u2n03e7avkv57dv0xtn6wwq4hsanqs9py539jwgzq92rvpy

@@ -14,10 +14,11 @@ dist/
 .mypy_cache/
 .logfire/
 
-# Secrets & Local State
+# SOPS / age Private Keys & Local State (never commit private keys or plaintext .env)
+age-key.txt
+*.agekey
 .env
 .env.*
-!.env.example
 *.db
 *.db-wal
 *.db-shm

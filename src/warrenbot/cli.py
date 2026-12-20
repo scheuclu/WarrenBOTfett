@@ -14,7 +14,12 @@ from rich.table import Table
 
 from warrenbot.agents.pipeline import run_cycle
 from warrenbot.benchmark.sp500 import compute_performance_analytics
-from warrenbot.config import load_config
+from warrenbot.config import (
+    find_sops_binary,
+    load_config,
+    resolve_age_key_env,
+    resolve_sops_secrets_file,
+)
 from warrenbot.db.memory import MemoryStore, make_gemini_embedder
 from warrenbot.db.repository import (
     ResearchTaskRecord,
@@ -117,7 +122,7 @@ def cmd_run(
     if norm_mode not in valid_modes:
         raise typer.BadParameter(f"Invalid mode '{mode}'. Choose from {sorted(valid_modes)}")
 
-    cfg = load_config(home_dir=home)
+    cfg = load_config(home_dir=home, strict_sops=True)
     if dry_run:
         cfg.risk.dry_run = True
     _configure_observability(
@@ -264,6 +269,54 @@ def cmd_backup(
     cfg = load_config(home_dir=home)
     target = backup_database(cfg.db_path, cfg.backups_dir)
     console.print(f"Database backup written to [green]{target}[/green]")
+
+
+@app.command("secrets")
+def cmd_secrets(
+    action: Annotated[str, typer.Argument(help="check | edit")] = "check",
+    home: Annotated[Path | None, typer.Option("--home")] = None,
+) -> None:
+    """Verify in-memory SOPS decryption (`check`) or edit `secrets.sops.yaml` (`edit`)."""
+    import subprocess
+
+    resolved_home = (home or load_config().home_dir).expanduser().resolve()
+    sops_file = resolve_sops_secrets_file(resolved_home, workspace_dir=Path.cwd())
+    if sops_file is None:
+        console.print("[red]No `secrets.sops.yaml` found.[/red]")
+        raise typer.Exit(code=1)
+
+    act = action.strip().lower()
+    if act == "edit":
+        sops_bin = find_sops_binary()
+        if not sops_bin:
+            console.print("[red]`sops` binary not found on PATH.[/red]")
+            raise typer.Exit(code=1)
+        sub_env = resolve_age_key_env(resolved_home, workspace_dir=Path.cwd())
+        raise typer.Exit(code=subprocess.call([sops_bin, str(sops_file)], env=sub_env))
+
+    if act != "check":
+        raise typer.BadParameter("Action must be 'check' or 'edit'.")
+
+    cfg = load_config(home_dir=resolved_home, strict_sops=True)
+    sec = cfg.secrets
+    tbl = Table(title=f"SOPS Secrets Check ({sops_file.name})")
+    tbl.add_column("Secret Key", style="cyan")
+    tbl.add_column("Status")
+    fields = [
+        ("TRADING212_API_KEY", sec.trading212_api_key is not None),
+        ("TRADING212_API_SECRET", sec.trading212_api_secret is not None),
+        ("GEMINI_API_KEY", sec.gemini_api_key is not None),
+        ("OPENAI_API_KEY", sec.openai_api_key is not None),
+        ("ANTHROPIC_API_KEY", sec.anthropic_api_key is not None),
+        ("FINNHUB_API_KEY", sec.finnhub_api_key is not None),
+        ("LOGFIRE_TOKEN", sec.logfire_token is not None),
+        ("TELEGRAM_BOT_TOKEN", sec.telegram_bot_token is not None),
+        ("DISCORD_WEBHOOK_URL", sec.discord_webhook_url is not None),
+        ("WARRENBOT_GH_PAT", sec.github_pat is not None),
+    ]
+    for name, present in fields:
+        tbl.add_row(name, "[bold green]✓ decrypted[/]" if present else "[dim]— empty[/]")
+    console.print(tbl)
 
 
 if __name__ == "__main__":
