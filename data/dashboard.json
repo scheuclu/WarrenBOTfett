@@ -1,0 +1,211 @@
+{
+  "generated_at_utc": "2026-12-20T16:09:51.784071+00:00",
+  "version": "2.0.0",
+  "broker_environment": "demo",
+  "reserve_mode": "sp500_etf_parking",
+  "analytics": {
+    "inception_date": "2026-12-20",
+    "latest_date": "2026-12-20",
+    "days_tracked": 1,
+    "account_ccy": "EUR",
+    "total_nav": 2735.45,
+    "free_cash": 1403.48,
+    "cash_weight_pct": 51.31,
+    "bot_unit_nav": 100.0,
+    "sp500_unit_nav": 100.0,
+    "bot_cumulative_return_pct": 0.0,
+    "sp500_cumulative_return_pct": 0.0,
+    "cumulative_alpha_pct": 0.0,
+    "rolling_30d_alpha_pct": null,
+    "rolling_90d_alpha_pct": null,
+    "bot_sharpe": null,
+    "sp500_sharpe": null,
+    "bot_sortino": null,
+    "beta_vs_sp500": null,
+    "information_ratio": null,
+    "bot_max_drawdown_pct": 0.0,
+    "sp500_max_drawdown_pct": 0.0,
+    "avg_cash_weight_pct": 51.31,
+    "today_bot_return_pct": 0.0
+  },
+  "equity_curve": [
+    {
+      "date": "2026-12-20",
+      "bot_unit_nav": 100.0,
+      "sp500_unit_nav": 100.0,
+      "alpha_pct": 0.0,
+      "total_nav": 2735.45,
+      "free_cash": 1403.48
+    }
+  ],
+  "latest_positions": [
+    {
+      "ticker": "SXR8d_EQ",
+      "quantity": 0.01,
+      "averagePrice": 618.0,
+      "currentPrice": 738.6,
+      "ppl": 1.21
+    },
+    {
+      "ticker": "3DELl_EQ",
+      "quantity": 1.0,
+      "averagePrice": 25.55,
+      "currentPrice": 25.34,
+      "ppl": -0.21
+    },
+    {
+      "ticker": "VUAAm_EQ",
+      "quantity": 1.0,
+      "averagePrice": 122.8,
+      "currentPrice": 132.445,
+      "ppl": 9.65
+    },
+    {
+      "ticker": "US5Ld_EQ",
+      "quantity": 1.0,
+      "averagePrice": 46.16,
+      "currentPrice": 33.33,
+      "ppl": -12.83
+    },
+    {
+      "ticker": "3GLEl_EQ",
+      "quantity": 1.0,
+      "averagePrice": 43.48,
+      "currentPrice": 20.0,
+      "ppl": -23.48
+    },
+    {
+      "ticker": "VUAGl_EQ",
+      "quantity": 0.1,
+      "averagePrice": 97.8,
+      "currentPrice": 110.68,
+      "ppl": 2.15
+    },
+    {
+      "ticker": "DBXWd_EQ",
+      "quantity": 1.0,
+      "averagePrice": 129.54,
+      "currentPrice": 139.28,
+      "ppl": 9.74
+    },
+    {
+      "ticker": "4GLDd_EQ",
+      "quantity": 1.0,
+      "averagePrice": 125.5,
+      "currentPrice": 109.8,
+      "ppl": -15.7
+    },
+    {
+      "ticker": "CSX5l_EQ",
+      "quantity": 1.0,
+      "averagePrice": 231.25,
+      "currentPrice": 239.6,
+      "ppl": 8.35
+    },
+    {
+      "ticker": "QQQ3m_EQ",
+      "quantity": 1.0,
+      "averagePrice": 380.74,
+      "currentPrice": 288.05,
+      "ppl": -92.69
+    },
+    {
+      "ticker": "6AQQd_EQ",
+      "quantity": 60.0,
+      "averagePrice": 4.80816667,
+      "currentPrice": 4.9575,
+      "ppl": 8.96
+    },
+    {
+      "ticker": "3EULl_EQ",
+      "quantity": 1.0,
+      "averagePrice": 25.52,
+      "currentPrice": 26.035,
+      "ppl": 0.52
+    }
+  ],
+  "strategic_plan": {
+    "id": 1,
+    "period_label": "Initial Launch Mandate",
+    "macro_regime_view": "Neutral initialization \u2014 awaiting first DEEP_RESEARCH macro & sector scan.",
+    "target_cash_buffer_pct": 2.0,
+    "sector_tilts": {
+      "Quality Compounders": "Overweight",
+      "High-Leverage Cyclicals": "Underweight"
+    },
+    "active_rules_summary": "Hold 6-15 high-conviction S&P 500 businesses with durable FCF margins and margin of safety; park unallocated reserve in S&P 500 ETF to eliminate cash drag; enforce red-team review on buys >= 3%.",
+    "is_active": true,
+    "created_at": "2026-12-20T14:49:32.398333+00:00",
+    "updated_at": "2026-12-20T14:49:32.398333+00:00"
+  },
+  "theses": [],
+  "research_tasks": [
+    {
+      "id": 1,
+      "title": "Establish Q1 Macro & Sector Rotation Baseline",
+      "category": "MACRO",
+      "status": "PENDING",
+      "priority": 5,
+      "related_tickers": [],
+      "checklist": [
+        "Inspect VIX, Treasury curve, and 11 GICS sector momentum rankings",
+        "Update Strategic Plan with current regime assessment"
+      ],
+      "findings_markdown": "",
+      "due_at": null,
+      "created_at": "2026-12-20T14:49:32.399090+00:00",
+      "updated_at": "2026-12-20T14:49:32.399090+00:00"
+    },
+    {
+      "id": 2,
+      "title": "Screen High-ROIC S&P 500 Compounders Trading at Pullbacks",
+      "category": "SCREENING",
+      "status": "PENDING",
+      "priority": 4,
+      "related_tickers": [],
+      "checklist": [
+        "Screen Information Technology, Health Care, and Financials leaders",
+        "Inspect SEC 10-K FCF history & valuation multiples on top 5 candidates",
+        "Draft WATCHING/APPROVED theses and arm conditional entry price alerts"
+      ],
+      "findings_markdown": "",
+      "due_at": null,
+      "created_at": "2026-12-20T14:49:32.399413+00:00",
+      "updated_at": "2026-12-20T14:49:32.399413+00:00"
+    }
+  ],
+  "upcoming_wakeups": [],
+  "armed_alerts": [],
+  "recent_runs": [
+    {
+      "id": 2,
+      "run_uid": "20261220T160949Z-f2cd1534",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "initial_launch_verify",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=2735.45 EUR, Bot Unit NAV=100.00 vs S&P 500=100.00 (Alpha=+0.00%).",
+      "started_at": "2026-12-20T16:09:49.952354+00:00",
+      "finished_at": "2026-12-20T16:09:51.775876+00:00"
+    },
+    {
+      "id": 1,
+      "run_uid": "20261220T160015Z-01a5892a",
+      "run_mode": "DEEP_RESEARCH",
+      "trigger_source": "baseline_weekly_research",
+      "status": "FAILED",
+      "model_used": "google-gla:gemini-2.5-pro",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-20T16:00:15.976887+00:00",
+      "finished_at": "2026-12-20T16:00:19.051474+00:00"
+    }
+  ],
+  "recent_orders": [],
+  "episodic_memories": []
+}
