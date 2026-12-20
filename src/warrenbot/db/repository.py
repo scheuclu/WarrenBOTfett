@@ -657,14 +657,20 @@ class StateRepository:
             return cur.rowcount > 0
 
     def get_cash_flows_for_date(self, date_str: str) -> float:
-        """Return net external cash flow (DEPOSIT positive, WITHDRAW negative) on YYYY-MM-DD."""
+        """Return net external cash flow (DEPOSIT positive, WITHDRAW negative) on YYYY-MM-DD after INITIAL_SEED."""
         with self._conn() as conn:
+            seed = conn.execute(
+                "SELECT occurred_at FROM cash_flows WHERE flow_type = 'INITIAL_SEED' ORDER BY occurred_at DESC LIMIT 1"
+            ).fetchone()
+            seed_ts = seed["occurred_at"] if seed else ""
             rows = conn.execute(
-                "SELECT flow_type, amount_account_ccy FROM cash_flows WHERE occurred_at LIKE ?",
+                "SELECT flow_type, amount_account_ccy, occurred_at FROM cash_flows WHERE occurred_at LIKE ?",
                 (f"{date_str}%",),
             ).fetchall()
         net = 0.0
         for r in rows:
+            if seed_ts and r["occurred_at"] <= seed_ts:
+                continue
             if r["flow_type"] == "DEPOSIT":
                 net += abs(float(r["amount_account_ccy"]))
             elif r["flow_type"] == "WITHDRAW":
