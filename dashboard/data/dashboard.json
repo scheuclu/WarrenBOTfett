@@ -1,16 +1,22 @@
 {
-  "generated_at_utc": "2026-12-20T16:41:11.716461+00:00",
+  "generated_at_utc": "2026-12-20T17:57:38.573515+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
+  "primary_model": "google:gemini-4-carbon",
+  "portfolio_totals": {
+    "invested_market_value_ccy": 0,
+    "total_unrealized_pnl_ccy": 0,
+    "position_count": 0
+  },
   "analytics": {
     "inception_date": "2026-12-20",
     "latest_date": "2026-12-20",
     "days_tracked": 1,
     "account_ccy": "EUR",
-    "total_nav": 2735.45,
-    "free_cash": 1403.48,
-    "cash_weight_pct": 51.31,
+    "total_nav": 30000.0,
+    "free_cash": 30000.0,
+    "cash_weight_pct": 100.0,
     "bot_unit_nav": 100.0,
     "sp500_unit_nav": 100.0,
     "bot_cumulative_return_pct": 0.0,
@@ -25,7 +31,7 @@
     "information_ratio": null,
     "bot_max_drawdown_pct": 0.0,
     "sp500_max_drawdown_pct": 0.0,
-    "avg_cash_weight_pct": 51.31,
+    "avg_cash_weight_pct": 100.0,
     "today_bot_return_pct": 0.0
   },
   "equity_curve": [
@@ -34,96 +40,11 @@
       "bot_unit_nav": 100.0,
       "sp500_unit_nav": 100.0,
       "alpha_pct": 0.0,
-      "total_nav": 2735.45,
-      "free_cash": 1403.48
+      "total_nav": 30000.0,
+      "free_cash": 30000.0
     }
   ],
-  "latest_positions": [
-    {
-      "ticker": "SXR8d_EQ",
-      "quantity": 0.01,
-      "averagePrice": 618.0,
-      "currentPrice": 738.6,
-      "ppl": 1.21
-    },
-    {
-      "ticker": "3DELl_EQ",
-      "quantity": 1.0,
-      "averagePrice": 25.55,
-      "currentPrice": 25.34,
-      "ppl": -0.21
-    },
-    {
-      "ticker": "VUAAm_EQ",
-      "quantity": 1.0,
-      "averagePrice": 122.8,
-      "currentPrice": 132.445,
-      "ppl": 9.65
-    },
-    {
-      "ticker": "US5Ld_EQ",
-      "quantity": 1.0,
-      "averagePrice": 46.16,
-      "currentPrice": 33.33,
-      "ppl": -12.83
-    },
-    {
-      "ticker": "3GLEl_EQ",
-      "quantity": 1.0,
-      "averagePrice": 43.48,
-      "currentPrice": 20.0,
-      "ppl": -23.48
-    },
-    {
-      "ticker": "VUAGl_EQ",
-      "quantity": 0.1,
-      "averagePrice": 97.8,
-      "currentPrice": 110.68,
-      "ppl": 2.15
-    },
-    {
-      "ticker": "DBXWd_EQ",
-      "quantity": 1.0,
-      "averagePrice": 129.54,
-      "currentPrice": 139.28,
-      "ppl": 9.74
-    },
-    {
-      "ticker": "4GLDd_EQ",
-      "quantity": 1.0,
-      "averagePrice": 125.5,
-      "currentPrice": 109.8,
-      "ppl": -15.7
-    },
-    {
-      "ticker": "CSX5l_EQ",
-      "quantity": 1.0,
-      "averagePrice": 231.25,
-      "currentPrice": 239.6,
-      "ppl": 8.35
-    },
-    {
-      "ticker": "QQQ3m_EQ",
-      "quantity": 1.0,
-      "averagePrice": 380.74,
-      "currentPrice": 288.05,
-      "ppl": -92.69
-    },
-    {
-      "ticker": "6AQQd_EQ",
-      "quantity": 60.0,
-      "averagePrice": 4.80816667,
-      "currentPrice": 4.9575,
-      "ppl": 8.96
-    },
-    {
-      "ticker": "3EULl_EQ",
-      "quantity": 1.0,
-      "averagePrice": 25.52,
-      "currentPrice": 26.035,
-      "ppl": 0.52
-    }
-  ],
+  "latest_positions": [],
   "strategic_plan": {
     "id": 2,
     "period_label": "Q1 2027 (Dec 2026 Launch)",
@@ -134,10 +55,9 @@
       "Consumer_Staples": "Neutral (defensive 3M leader XLP +8.8%, wait on COST valuation)",
       "Information_Technology": "Selective Neutral (favor MSFT <=4%; avoid ADBE; watch NVDA/CRM)",
       "Communication_Services": "Neutral/Selective (GOOGL pullback, Anthropic stake)",
-      "Leveraged_ETPs": "ZERO TARGET (exit all 3x/5x daily decaying products)",
       "Financials": "Selective Overweight on pullback (SPGI/V wide-moat toll booths)"
     },
-    "active_rules_summary": "1) Unwind legacy daily leveraged ETPs (QQQ3m_EQ, US5Ld_EQ, 3DELl_EQ, 3GLEl_EQ, 3EULl_EQ) and verify 6AQQd_EQ during open EU/US hours; 2) Eliminate 51% cash drag by anchoring reserve capital in EUR-denominated S&P 500 UCITS ETF (VUAAm_EQ / SXR8d_EQ) to avoid GBP/USD FX fees; 3) Respect red-team caps on CapEx-heavy hyperscalers (MSFT <=4%, GOOGL <=3%) and avoid pre-earnings binary risk (UNH Jan 12); 4) Shun value-trap per-seat SaaS (ADBE) until ARR stabilizes.",
+    "active_rules_summary": "1) Deploy clean 30,000 EUR starting capital decisively without legacy drag: anchor unallocated reserve capital in EUR-denominated S&P 500 UCITS ETF (VUAA / SXR8) during open EU cash hours to eliminate cash drag and FX friction; 2) Carve out active single-stock positions strictly within Red-Team caps (MSFT <= 3.5-4.0%, GOOGL <= 2.5-3.0%) on disciplined price execution; 3) Avoid pre-earnings binary risk (UNH Jan 12) and per-seat SaaS value traps (ADBE).",
     "is_active": true,
     "created_at": "2026-12-20T16:17:04.828764+00:00",
     "updated_at": "2026-12-20T16:17:04.828764+00:00"
@@ -322,32 +242,6 @@
   ],
   "research_tasks": [
     {
-      "id": 5,
-      "title": "Audit Legacy EU/UK ETFs & Execute Leveraged-ETP Unwind Plan",
-      "category": "PORTFOLIO_REVIEW",
-      "status": "PENDING",
-      "priority": 5,
-      "related_tickers": [
-        "QQQ3m_EQ",
-        "6AQQd_EQ",
-        "US5Ld_EQ",
-        "3DELl_EQ",
-        "3GLEl_EQ",
-        "3EULl_EQ",
-        "VUAAm_EQ",
-        "SXR8d_EQ"
-      ],
-      "checklist": [
-        "Confirm exact instrument structure & TER of 6AQQd_EQ, CSX5l_EQ, DBXWd_EQ, 4GLDd_EQ before trimming/consolidating",
-        "Plan orderly exit of daily leveraged ETPs (QQQ3m_EQ, US5Ld_EQ, 3DELl_EQ, 3GLEl_EQ, 3EULl_EQ) during Monday EU/US overlap",
-        "Deploy freed EUR cash + 51% idle cash into EUR S&P 500 core (VUAAm_EQ/SXR8d_EQ) and red-team-capped MSFT/GOOGL starter tranches"
-      ],
-      "findings_markdown": "",
-      "due_at": null,
-      "created_at": "2026-12-20T16:17:04.829366+00:00",
-      "updated_at": "2026-12-20T16:17:04.829366+00:00"
-    },
-    {
       "id": 1,
       "title": "Establish Q1 Macro & Sector Rotation Baseline",
       "category": "MACRO",
@@ -423,29 +317,6 @@
     }
   ],
   "upcoming_wakeups": [
-    {
-      "id": 2,
-      "created_by_run_id": 3,
-      "wake_at_utc": "2026-12-21T14:45:00Z",
-      "run_mode": "MARKET_SESSION",
-      "priority": 5,
-      "objective": "Monday EU/US market overlap (09:45 ET): unwind daily leveraged ETPs (QQQ3m_EQ, US5Ld_EQ, 3DELl_EQ, 3GLEl_EQ, 3EULl_EQ), verify 6AQQd_EQ structure, deploy 51% idle cash + freed proceeds into EUR S&P 500 core (VUAAm_EQ/SXR8d_EQ) to kill cash drag, and assess disciplined limit/starter entries for red-team-approved MSFT (<=3.5%) and GOOGL (<=2.5%).",
-      "context_tickers": [
-        "QQQ3m_EQ",
-        "US5Ld_EQ",
-        "3DELl_EQ",
-        "3GLEl_EQ",
-        "3EULl_EQ",
-        "6AQQd_EQ",
-        "VUAAm_EQ",
-        "SXR8d_EQ",
-        "MSFT",
-        "GOOGL"
-      ],
-      "status": "PENDING",
-      "dispatched_at": null,
-      "created_at": "2026-12-20T16:17:52.088765+00:00"
-    },
     {
       "id": 1,
       "created_by_run_id": 3,
@@ -561,6 +432,20 @@
   ],
   "recent_runs": [
     {
+      "id": 4,
+      "run_uid": "20261220T175736Z-ccb2aeb3",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "cli_snapshot",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=30000.00 EUR, Bot Unit NAV=100.00 vs S&P 500=100.00 (Alpha=+0.00%).",
+      "started_at": "2026-12-20T17:57:36.474882+00:00",
+      "finished_at": "2026-12-20T17:57:38.567913+00:00"
+    },
+    {
       "id": 3,
       "run_uid": "20261220T161233Z-1ad0309a",
       "run_mode": "DEEP_RESEARCH",
@@ -570,59 +455,20 @@
       "input_tokens": 445276,
       "output_tokens": 31064,
       "cost_usd": 0.188627,
-      "summary_markdown": "Completed WarrenBOTfett v2's inaugural DEEP_RESEARCH launch session on Sunday, Dec 20, 2026 (all EU/US regular equity markets closed \u2014 zero trades submitted today, strictly adhering to Market Hours Discipline). Established our Q1 2027 Strategic Plan, completed Backlog Tasks #1 (Macro & Sector Baseline) and #2 (High-ROIC S&P 500 Pullback Screen), executed independent Devil's Advocate Red-Team reviews on MSFT, GOOGL, UNH, and SPGI, persisted 7 living investment theses, recorded 2 durable episodic memories, armed 6 zero-token conditional price alerts, and scheduled a high-priority MARKET_SESSION wakeup for Monday Dec 21 at 14:45 UTC (09:45 ET) to unwind legacy daily leveraged ETPs (~14.4% NAV) and eliminate the 51.3% idle cash drag into our EUR-denominated S&P 500 core plus red-team-capped starter positions.",
+      "summary_markdown": "Completed inaugural Sunday DEEP_RESEARCH session (Dec 20, 2026). Established Q1 2027 Strategic Plan, completed Macro & Sector Baseline and High-ROIC S&P 500 Pullback Screen, ran Devil's Advocate Red-Team reviews on MSFT, GOOGL, UNH, and SPGI, persisted 7 living investment theses, and armed 6 zero-token conditional price alerts plus UNH post-earnings review wakeup. Account subsequently reset to a clean 30,000.00 EUR cash baseline (0 legacy positions).",
       "started_at": "2026-12-20T16:12:33.116682+00:00",
       "finished_at": "2026-12-20T16:18:02.869011+00:00"
-    },
-    {
-      "id": 2,
-      "run_uid": "20261220T160949Z-f2cd1534",
-      "run_mode": "SNAPSHOT_ONLY",
-      "trigger_source": "initial_launch_verify",
-      "status": "COMPLETED",
-      "model_used": "none",
-      "input_tokens": 0,
-      "output_tokens": 0,
-      "cost_usd": 0.0,
-      "summary_markdown": "Snapshot completed: NAV=2735.45 EUR, Bot Unit NAV=100.00 vs S&P 500=100.00 (Alpha=+0.00%).",
-      "started_at": "2026-12-20T16:09:49.952354+00:00",
-      "finished_at": "2026-12-20T16:09:51.775876+00:00"
-    },
-    {
-      "id": 1,
-      "run_uid": "20261220T160015Z-01a5892a",
-      "run_mode": "DEEP_RESEARCH",
-      "trigger_source": "baseline_weekly_research",
-      "status": "FAILED",
-      "model_used": "google-gla:gemini-2.5-pro",
-      "input_tokens": 0,
-      "output_tokens": 0,
-      "cost_usd": 0.0,
-      "summary_markdown": "",
-      "started_at": "2026-12-20T16:00:15.976887+00:00",
-      "finished_at": "2026-12-20T16:00:19.051474+00:00"
     }
   ],
   "recent_orders": [],
   "episodic_memories": [
-    {
-      "id": 3,
-      "run_id": 3,
-      "memory_type": "DECISION",
-      "related_tickers": "3DEL.L,3GLE.L,SXR8.DE,US5L.DE,VUAA.MI",
-      "title": "DEEP_RESEARCH cycle: No trades (patient hold)",
-      "summary": "Completed WarrenBOTfett v2's inaugural DEEP_RESEARCH launch session on Sunday, Dec 20, 2026 (all EU/US regular equity markets closed \u2014 zero trades submitted today, strictly adhering to Market Hours Discipline). Established our Q1 2027 Strategic Plan, completed Backlog Tasks #1 (Macro & Sector Baseline) and #2 (High-ROIC S&P 500 Pullback Screen), executed independent Devil's Advocate Red-Team reviews on MSFT, GOOGL, UNH, and SPGI, persisted 7 living investment theses, recorded 2 durable episodic memories, armed 6 zero-token conditional price alerts, and scheduled a high-priority MARKET_SESSION wakeup for Monday Dec 21 at 14:45 UTC (09:45 ET) to unwind legacy daily leveraged ETPs (~14.4% NAV) and eliminate the 51.3% idle cash drag into our EUR-denominated S&P 500 core plus red-team-capped starter positions.\nNext focus: Primary execution focus (Wakeup #2, 2026-12-21T14:45:00Z, EU/US overlap): (1) orderly exit of daily leveraged ETPs and audit of 6AQQd_EQ / fragmented EU/UK ETFs (Backlog Task #3); (2) deploy idle EUR cash + freed proceeds into EUR-denominated S&P 500 core (VUAAm_EQ / SXR8d_EQ) to eliminate cash drag and GBP/USD FX friction; (3) consider disciplined starter tranches strictly within red-team caps in MSFT (<=3.5% NAV) and GOOGL (<=2.5% NAV). Follow-up backlog tasks track NVDA vs. AVGO custom-ASIC margin risk (#4) and Q1 earnings prep for UNH/MSFT/GOOGL (#5). Armed 6 zero-token Mac Mini price alerts (MSFT <= $440, GOOGL <= $270, SPGI <= $430, UNH <= $325, NVDA <= $125, CRM <= $140) and scheduled Wakeup #1 (2027-01-13T14:45:00Z) for UNH post-earnings review.",
-      "importance_score": 0.45,
-      "created_at": "2026-12-20T16:18:02.110113+00:00",
-      "score": 0.0
-    },
     {
       "id": 2,
       "run_id": 3,
       "memory_type": "MACRO_OBSERVATION",
       "related_tickers": "ADBE,GOOGL,MSFT,SPY",
       "title": "Dec 2026 Launch Macro Baseline: 4.98% 10Y Yield, AI CapEx FCF Squeeze & SaaSpocalypse",
-      "summary": "At launch (2026-12-20), SPY ($727.39) sits -0.57% below its 200-DMA with VIX 17.39, US 10Y yield 4.98%, curve +68.9 bps, and EUR/USD 1.067. High long yields punish low-FCF multiples. Two distinct themes dominate late-2026 tech: (1) hyperscaler AI CapEx compressing FCF despite strong revenue growth (MSFT FCF $67B vs $134B net income, GOOGL trailing P/E distorted by Anthropic marks), and (2) 'SaaSpocalypse' per-seat disruption fears crushing ADBE/CRM/NOW. Portfolio starts with 51.3% cash drag and ~14.4% in daily 3x/5x leveraged ETPs to be unwound on Monday.",
+      "summary": "At launch (2026-12-20), SPY ($727.39) sits -0.57% below its 200-DMA with VIX 17.39, US 10Y yield 4.98%, curve +68.9 bps, and EUR/USD 1.067. High long yields punish low-FCF multiples. Two distinct themes dominate late-2026 tech: (1) hyperscaler AI CapEx compressing FCF despite strong revenue growth (MSFT FCF $67B vs $134B net income, GOOGL trailing P/E distorted by Anthropic marks), and (2) 'SaaSpocalypse' per-seat disruption fears crushing ADBE/CRM/NOW. Portfolio launches from a clean 30,000.00 EUR cash baseline.",
       "importance_score": 0.85,
       "created_at": "2026-12-20T16:17:04.830048+00:00",
       "score": 0.0

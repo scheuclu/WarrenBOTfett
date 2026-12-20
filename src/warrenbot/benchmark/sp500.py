@@ -287,11 +287,16 @@ class ShadowSP500Engine:
             # Day-0 Inception anchor (or re-snapshot on inception day)
             same_day = next((s for s in all_snaps if s.snapshot_date == date_str), None)
             if same_day is None:
+                seed_ts = (
+                    now_utc.isoformat()
+                    if date_str == now_utc.strftime("%Y-%m-%d")
+                    else f"{date_str}T00:00:00+00:00"
+                )
                 self.repo.record_cash_flow(
                     reference=f"INITIAL_SEED_{date_str}",
                     flow_type="INITIAL_SEED",
                     amount_account_ccy=account.total_equity,
-                    occurred_at=now_utc.isoformat(),
+                    occurred_at=seed_ts,
                 )
                 bot_unit_nav = 100.0
                 sp500_unit_nav = 100.0
