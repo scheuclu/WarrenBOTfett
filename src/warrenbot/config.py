@@ -1,0 +1,251 @@
+"""Typed configuration and secret management for WarrenBOTfett v2.
+
+Persistent state lives outside ephemeral GitHub Actions runner checkouts
+under ``~/.warrenbotfett`` (or ``$WARRENBOT_HOME``).
+"""
+
+from __future__ import annotations
+
+import base64
+import os
+import tomllib
+from pathlib import Path
+from typing import Literal
+
+import tomli_w
+from dotenv import load_dotenv
+from pydantic import BaseModel, Field, SecretStr
+
+
+def default_home_dir() -> Path:
+    env_home = os.environ.get("WARRENBOT_HOME")
+    if env_home:
+        return Path(env_home).expanduser().resolve()
+    return (Path.home() / ".warrenbotfett").resolve()
+
+
+class BrokerConfig(BaseModel):
+    environment: Literal["demo", "live"] = "demo"
+    account_currency: str = "EUR"
+    fx_fee_bps: float = Field(
+        default=15.0,
+        description="Cross-currency FX fee in basis points (Trading 212 charges 15 bps on live cross-currency trades).",
+    )
+    allow_extended_hours: bool = False
+    request_timeout_sec: float = 20.0
+    instrument_cache_ttl_hours: int = 24
+
+    @property
+    def base_url(self) -> str:
+        host = "live.trading212.com" if self.environment == "live" else "demo.trading212.com"
+        return f"https://{host}/api/v0"
+
+
+class StrategyConfig(BaseModel):
+    reserve_mode: Literal["sp500_etf_parking", "pure_cash"] = "sp500_etf_parking"
+    parking_etf_t212_ticker: str = Field(
+        default="5SPYl_EQ",
+        description="Accumulating S&P 500 UCITS ETF ticker on Trading 212 used when reserve_mode == 'sp500_etf_parking'.",
+    )
+    benchmark_yf_total_return_ticker: str = "^SP500TR"
+    benchmark_yf_etf_ticker: str = "SPY"
+    min_cash_buffer_pct: float = 2.0
+    target_position_count_min: int = 6
+    target_position_count_max: int = 15
+
+
+class RiskConfig(BaseModel):
+    max_single_position_pct: float = 15.0
+    max_sector_weight_pct: float = 35.0
+    max_single_order_pct: float = 10.0
+    min_trade_notional_eur: float = 25.0
+    min_rebalance_delta_pct: float = 1.5
+    max_daily_turnover_pct: float = 25.0
+    max_daily_loss_circuit_breaker_pct: float = 4.0
+    require_active_thesis_for_buys: bool = True
+    require_exchange_open_for_market_orders: bool = True
+    dry_run: bool = False
+
+
+class LLMConfig(BaseModel):
+    primary_model: str = "google-gla:gemini-2.5-pro"
+    fast_model: str = "google-gla:gemini-2.5-flash"
+    embedding_model: str = "gemini-embedding-001"
+    embedding_dim: int = 256
+    enable_red_team: bool = True
+    red_team_min_buy_weight_pct: float = 3.0
+
+
+class SchedulerConfig(BaseModel):
+    github_repo: str = "scheuclu/WarrenBOTfett"
+    workflow_file: str = "warrenbot.yml"
+    git_branch: str = "main"
+    max_llm_runs_per_day: int = 6
+    min_cooldown_minutes: int = 15
+    max_daily_llm_cost_usd: float = 5.0
+    daily_market_session_utc: str = "15:00"
+    daily_snapshot_utc: str = "21:20"
+    weekly_deep_research_weekday: int = Field(default=6, ge=0, le=6, description="0=Monday .. 6=Sunday")
+    weekly_deep_research_utc: str = "16:00"
+
+
+class ReportingConfig(BaseModel):
+    auto_export_dashboard: bool = True
+    dashboard_data_relpath: str = "dashboard/data/dashboard.json"
+    sec_user_agent: str = "WarrenBOTfett/2.0 (autonomous-research@warrenbotfett.local)"
+
+
+class SecretsConfig(BaseModel):
+    trading212_api_key: SecretStr | None = None
+    trading212_api_secret: SecretStr | None = None
+    gemini_api_key: SecretStr | None = None
+    openai_api_key: SecretStr | None = None
+    anthropic_api_key: SecretStr | None = None
+    finnhub_api_key: SecretStr | None = None
+    logfire_token: SecretStr | None = None
+    telegram_bot_token: SecretStr | None = None
+    telegram_chat_id: str | None = None
+    discord_webhook_url: SecretStr | None = None
+    github_pat: SecretStr | None = None
+
+    def trading212_auth_header(self) -> str:
+        """Build Trading 212 HTTP Authorization header.
+
+        Prefers v0 HTTP Basic Auth (`Basic base64(API_KEY:API_SECRET)`).
+        Falls back gracefully if a pre-formatted `Basic ...` header or legacy token was provided.
+        """
+        if not self.trading212_api_key:
+            raise ValueError(
+                "Missing TRADING212_API_KEY (and TRADING212_API_SECRET). "
+                "Configure them in ~/.warrenbotfett/.env or environment variables."
+            )
+        raw_key = self.trading212_api_key.get_secret_value().strip()
+        if raw_key.lower().startswith("basic "):
+            return raw_key
+        if self.trading212_api_secret:
+            raw_secret = self.trading212_api_secret.get_secret_value().strip()
+            token = base64.b64encode(f"{raw_key}:{raw_secret}".encode()).decode("ascii")
+            return f"Basic {token}"
+        if ":" in raw_key:
+            token = base64.b64encode(raw_key.encode("utf-8")).decode("ascii")
+            return f"Basic {token}"
+        # Legacy single-token fallback
+        return raw_key
+
+
+class AppConfig(BaseModel):
+    home_dir: Path = Field(default_factory=default_home_dir)
+    broker: BrokerConfig = Field(default_factory=BrokerConfig)
+    strategy: StrategyConfig = Field(default_factory=StrategyConfig)
+    risk: RiskConfig = Field(default_factory=RiskConfig)
+    llm: LLMConfig = Field(default_factory=LLMConfig)
+    scheduler: SchedulerConfig = Field(default_factory=SchedulerConfig)
+    reporting: ReportingConfig = Field(default_factory=ReportingConfig)
+    secrets: SecretsConfig = Field(default_factory=SecretsConfig, exclude=True)
+
+    @property
+    def data_dir(self) -> Path:
+        return self.home_dir / "data"
+
+    @property
+    def db_path(self) -> Path:
+        return self.data_dir / "warrenbot.db"
+
+    @property
+    def backups_dir(self) -> Path:
+        return self.home_dir / "backups"
+
+    @property
+    def cache_dir(self) -> Path:
+        return self.home_dir / "cache"
+
+    @property
+    def logs_dir(self) -> Path:
+        return self.home_dir / "logs"
+
+    @property
+    def config_path(self) -> Path:
+        return self.home_dir / "config.toml"
+
+    @property
+    def lock_path(self) -> Path:
+        return self.home_dir / "run.lock"
+
+    def ensure_directories(self) -> None:
+        self.home_dir.mkdir(parents=True, exist_ok=True)
+        for sub in (self.data_dir, self.backups_dir, self.cache_dir, self.logs_dir):
+            sub.mkdir(parents=True, exist_ok=True)
+
+    def write_default_toml(self, overwrite: bool = False) -> Path:
+        self.ensure_directories()
+        if self.config_path.exists() and not overwrite:
+            return self.config_path
+        payload = self.model_dump(mode="json", exclude={"home_dir", "secrets"})
+        with self.config_path.open("wb") as fh:
+            tomli_w.dump(payload, fh)
+        return self.config_path
+
+
+def _secret(val: str | None) -> SecretStr | None:
+    if val is None:
+        return None
+    stripped = val.strip()
+    return SecretStr(stripped) if stripped else None
+
+
+def load_secrets(home_dir: Path, workspace_dir: Path | None = None) -> SecretsConfig:
+    """Load secrets with precedence: explicit OS env > ~/.warrenbotfett/.env > workspace .env."""
+    if workspace_dir is not None:
+        ws_env = workspace_dir / ".env"
+        if ws_env.exists():
+            load_dotenv(ws_env, override=False)
+    home_env = home_dir / ".env"
+    if home_env.exists():
+        load_dotenv(home_env, override=False)
+
+    env = os.environ
+    t212_key = env.get("TRADING212_API_KEY") or env.get("TRADING212_KEY")
+    t212_secret = env.get("TRADING212_API_SECRET")
+    gemini_key = env.get("GEMINI_API_KEY") or env.get("GOOGLE_API_KEY")
+
+    # Ensure google-genai / pydantic-ai sees GEMINI_API_KEY if provided
+    if gemini_key and not env.get("GEMINI_API_KEY"):
+        os.environ["GEMINI_API_KEY"] = gemini_key
+
+    return SecretsConfig(
+        trading212_api_key=_secret(t212_key),
+        trading212_api_secret=_secret(t212_secret),
+        gemini_api_key=_secret(gemini_key),
+        openai_api_key=_secret(env.get("OPENAI_API_KEY")),
+        anthropic_api_key=_secret(env.get("ANTHROPIC_API_KEY")),
+        finnhub_api_key=_secret(env.get("FINNHUB_API_KEY")),
+        logfire_token=_secret(env.get("LOGFIRE_TOKEN")),
+        telegram_bot_token=_secret(env.get("TELEGRAM_BOT_TOKEN")),
+        telegram_chat_id=env.get("TELEGRAM_CHAT_ID", "").strip() or None,
+        discord_webhook_url=_secret(env.get("DISCORD_WEBHOOK_URL")),
+        github_pat=_secret(env.get("WARRENBOT_GH_PAT") or env.get("GH_TOKEN") or env.get("GITHUB_TOKEN")),
+    )
+
+
+def load_config(
+    home_dir: Path | None = None,
+    workspace_dir: Path | None = None,
+) -> AppConfig:
+    resolved_home = (home_dir or default_home_dir()).expanduser().resolve()
+    config_file = resolved_home / "config.toml"
+    raw: dict = {}
+    if config_file.exists():
+        with config_file.open("rb") as fh:
+            raw = tomllib.load(fh)
+
+    secrets = load_secrets(resolved_home, workspace_dir=workspace_dir or Path.cwd())
+    cfg = AppConfig(home_dir=resolved_home, secrets=secrets, **raw)
+
+    # Allow environment overrides for CI/workflow inputs
+    if os.environ.get("WARRENBOT_DRY_RUN", "").lower() in {"1", "true", "yes"}:
+        cfg.risk.dry_run = True
+    if env_mode := os.environ.get("WARRENBOT_BROKER_ENV"):
+        if env_mode in {"demo", "live"}:
+            cfg.broker.environment = env_mode  # type: ignore[assignment]
+
+    return cfg
