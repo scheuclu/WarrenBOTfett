@@ -20,7 +20,8 @@ def test_t212_to_yfinance_symbol_translations() -> None:
     assert t212_to_yfinance_symbol("AAPL_US_EQ") == "AAPL"
     assert t212_to_yfinance_symbol("BRK_B_US_EQ") == "BRK-B"
     assert t212_to_yfinance_symbol("FB_US_EQ") == "META"
-    assert t212_to_yfinance_symbol("5SPYl_EQ") == "SPY"
+    assert t212_to_yfinance_symbol("SXR8d_EQ") == "SXR8.DE"
+    assert t212_to_yfinance_symbol("5SPYl_EQ") == "5SPY.L"
     assert t212_to_yfinance_symbol("SAPd_EQ", "SAP") == "SAP.DE"
 
 

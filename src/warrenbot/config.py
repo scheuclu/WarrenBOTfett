@@ -51,8 +51,8 @@ class BrokerConfig(BaseModel):
 class StrategyConfig(BaseModel):
     reserve_mode: Literal["sp500_etf_parking", "pure_cash"] = "sp500_etf_parking"
     parking_etf_t212_ticker: str = Field(
-        default="5SPYl_EQ",
-        description="Accumulating S&P 500 UCITS ETF ticker on Trading 212 used when reserve_mode == 'sp500_etf_parking'.",
+        default="SXR8d_EQ",
+        description="Accumulating EUR S&P 500 UCITS ETF ticker on Trading 212 (iShares Core S&P 500 Acc, SXR8.DE) used when reserve_mode == 'sp500_etf_parking'.",
     )
     benchmark_yf_total_return_ticker: str = "^SP500TR"
     benchmark_yf_etf_ticker: str = "SPY"

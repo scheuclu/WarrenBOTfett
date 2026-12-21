@@ -159,7 +159,7 @@ jobs:
 
           git reset --hard HEAD
           git fetch origin main
-          git checkout -B main origin/main
+          git checkout --detach origin/main
           git lfs pull
 
           cp -f "$STATE_STAGE/warrenbot.db" data/warrenbot.db

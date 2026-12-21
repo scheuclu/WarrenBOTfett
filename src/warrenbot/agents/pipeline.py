@@ -120,7 +120,7 @@ You are **WarrenBOTfett v2**, a stateful, long-horizon autonomous equity investo
 2. **No Single-Stock Buy Without a Living Thesis & Red-Team Survival**:
    - Before proposing any `BUY` / `SET_TARGET_WEIGHT` increase on an individual company stock, you MUST ensure an `APPROVED` or `HOLDING` thesis exists via `upsert_investment_thesis` with concrete fair value, bull/bear cases, and **falsifiable invalidation rules**.
    - For any new individual company position or target weight >= 3%, call `run_red_team_critique` first so the Devil's Advocate challenges your assumptions. (Parking idle reserve cash into the configured S&P 500 reserve ETF does NOT require single-stock 10-K fundamentals or `run_red_team_critique`.)
-3. **Eliminate Cash Drag Intelligently**: Understand whether `reserve_mode` is parking idle reserve capital in the S&P 500 ETF or cash. Only carve capital out of the S&P 500 into an individual company when expected risk-adjusted return clearly exceeds the S&P 500.
+3. **Eliminate Cash Drag Intelligently**: Understand whether `reserve_mode` is parking idle reserve capital in the 1x physical EUR accumulating S&P 500 UCITS ETF (`SXR8d_EQ` / `SXR8.DE`, zero FX fee on EUR accounts — NEVER leveraged ETPs like `5SPYl_EQ` / `3SPYl_EQ`) or cash. Only carve capital out of the S&P 500 into an individual company when expected risk-adjusted return clearly exceeds the S&P 500.
 4. **Cumulative Institutional Memory & Multi-Day Planning**:
    - Use `manage_research_task` to maintain a multi-day research backlog (sector screens, 10-K deep dives, post-mortems) and record concrete findings as you complete steps.
    - Use `record_episodic_memory` (`LESSON_LEARNED`, `EARNINGS_NOTE`, `COUNTERFACTUAL`, `POST_MORTEM`) whenever you learn something reusable for future runs.
@@ -210,11 +210,12 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
         ctx: RunContext[AgentDeps],
         query: str = "",
         sector: str = "",
+        sp500_only: bool = True,
         limit: int = 25,
     ) -> list[dict[str, Any]]:
-        """Search tradeable S&P 500 instruments in Trading 212 by name, symbol, or GICS sector."""
+        """Search tradeable S&P 500 stocks (or all Trading 212 instruments/ETFs if `sp500_only=False`) by name, symbol, or GICS sector."""
         items = ctx.deps.universe.search_universe(
-            query=query, sector=sector, sp500_only=True, limit=min(limit, 50)
+            query=query, sector=sector, sp500_only=sp500_only, limit=min(limit, 50)
         )
         return [i.model_dump() for i in items]
 
@@ -225,15 +226,18 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
         """Fetch valuation multiples, margins, FCF yield, earnings date, and multi-year SEC 10-K GAAP history."""
         inst = ctx.deps.universe.resolve(symbol)
         yf_sym = inst.yf_symbol if inst else symbol
-        fund = await asyncio.to_thread(
-            fetch_company_fundamentals,
-            yf_sym,
-            ctx.deps.config.cache_dir,
-            ctx.deps.config.reporting.sec_user_agent,
-        )
-        if fund.current_price and fund.current_price > 0:
-            ctx.deps.observed_prices[fund.symbol.upper()] = fund.current_price
-        return fund.model_dump()
+        try:
+            fund = await asyncio.to_thread(
+                fetch_company_fundamentals,
+                yf_sym,
+                ctx.deps.config.cache_dir,
+                ctx.deps.config.reporting.sec_user_agent,
+            )
+            if fund.current_price and fund.current_price > 0:
+                ctx.deps.observed_prices[fund.symbol.upper()] = fund.current_price
+            return fund.model_dump()
+        except Exception as exc:
+            return {"symbol": symbol, "resolved_yf_symbol": yf_sym, "error": str(exc)}
 
     @agent.tool
     async def inspect_price_and_technical_regime(
@@ -242,12 +246,22 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
         """Fetch 1d/1m/3m/1y returns, relative strength vs SPY, 50/200-DMA distance, RSI-14, and 52w drawdown."""
         inst = ctx.deps.universe.resolve(symbol)
         yf_sym = inst.yf_symbol if inst else symbol
-        tech = await asyncio.to_thread(fetch_technical_regime, yf_sym)
+        try:
+            tech = await asyncio.to_thread(fetch_technical_regime, yf_sym)
+        except Exception as exc:
+            return {
+                "symbol": symbol,
+                "resolved_yf_symbol": yf_sym,
+                "error": f"{exc}. Verify the Trading 212 ticker via `screen_sp500_universe(query=..., sp500_only=False)` (e.g. `SXR8d_EQ` -> `SXR8.DE`).",
+            }
         ctx.deps.observed_prices[tech.symbol.upper()] = tech.last_price
         is_open, sched_note = ctx.deps.universe.is_regular_market_open(
             inst.t212_ticker if inst else f"{yf_sym}_US_EQ"
         )
         payload = tech.model_dump()
+        if inst is not None:
+            payload["t212_ticker"] = inst.t212_ticker
+            payload["instrument_currency"] = inst.currency_code
         payload["exchange_regular_session_open"] = is_open
         payload["exchange_schedule_note"] = sched_note
         return payload
@@ -255,8 +269,11 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
     @agent.tool
     async def inspect_macro_and_sector_rotation(ctx: RunContext[AgentDeps]) -> dict[str, Any]:
         """Fetch VIX, US 10Y/3M Treasury curve, EUR/USD, SPY vs 200-DMA, and 11 GICS sector momentum rankings."""
-        snap = await asyncio.to_thread(fetch_macro_and_sector_snapshot)
-        return snap.model_dump()
+        try:
+            snap = await asyncio.to_thread(fetch_macro_and_sector_snapshot)
+            return snap.model_dump()
+        except Exception as exc:
+            return {"error": str(exc)}
 
     @agent.tool
     async def fetch_company_news(ctx: RunContext[AgentDeps], symbol: str) -> dict[str, Any]:
@@ -268,10 +285,13 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
             if ctx.deps.config.secrets.finnhub_api_key
             else None
         )
-        digest = await asyncio.to_thread(
-            fetch_incremental_news, ctx.deps.repo, yf_sym, fh_key
-        )
-        return digest.model_dump()
+        try:
+            digest = await asyncio.to_thread(
+                fetch_incremental_news, ctx.deps.repo, yf_sym, fh_key
+            )
+            return digest.model_dump()
+        except Exception as exc:
+            return {"symbol": symbol, "resolved_yf_symbol": yf_sym, "error": str(exc)}
 
     @agent.tool
     def search_episodic_memory(

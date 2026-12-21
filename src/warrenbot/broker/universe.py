@@ -22,7 +22,7 @@ T212_TO_YF_OVERRIDES: dict[str, str] = {
     "FB_US_EQ": "META",
     "BRK_B_US_EQ": "BRK-B",
     "BF_B_US_EQ": "BF-B",
-    "5SPYl_EQ": "SPY",
+    "SXR8d_EQ": "SXR8.DE",
 }
 
 # Core S&P 500 leaders & sector metadata (11 GICS sectors) used for tagging, screening, and offline fallback
@@ -205,15 +205,15 @@ class UniverseManager:
                         now,
                     )
                 )
-            # Also seed benchmark parking ETF
+            # Also seed EUR accumulating S&P 500 UCITS benchmark parking ETF
             rows.append(
                 (
-                    "5SPYl_EQ",
+                    "SXR8d_EQ",
+                    "IE00B5BMR087",
+                    "SXR8.DE",
                     "",
-                    "SPY",
-                    "",
-                    "SPDR S&P 500 UCITS ETF",
-                    "5SPY",
+                    "iShares Core S&P 500 (Acc)",
+                    "SXR8",
                     "ETF",
                     "EUR",
                     "Index ETF",
@@ -346,14 +346,16 @@ class UniverseManager:
                 """
                 SELECT * FROM instruments_cache
                 WHERE UPPER(t212_ticker) = ?
-                   OR (UPPER(yf_symbol) = ? AND t212_ticker LIKE '%_US_EQ')
-                   OR UPPER(yf_symbol) = ?
+                   OR (UPPER(yf_symbol) IN (?, ?) AND t212_ticker LIKE '%_US_EQ')
+                   OR UPPER(yf_symbol) IN (?, ?)
+                   OR UPPER(short_name) = ?
                 ORDER BY CASE WHEN UPPER(t212_ticker) = ? THEN 0
-                              WHEN t212_ticker LIKE '%_US_EQ' THEN 1
-                              ELSE 2 END
+                              WHEN UPPER(yf_symbol) IN (?, ?) AND t212_ticker LIKE '%_US_EQ' THEN 1
+                              WHEN UPPER(yf_symbol) IN (?, ?) THEN 2
+                              ELSE 3 END
                 LIMIT 1
                 """,
-                (q, q_norm, q_norm, q),
+                (q, q, q_norm, q, q_norm, q, q, q, q_norm, q, q_norm),
             ).fetchone()
             if not row:
                 return None
