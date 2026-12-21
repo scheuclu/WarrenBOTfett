@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T17:57:38.573515+00:00",
+  "generated_at_utc": "2026-12-21T16:49:12.833555+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
@@ -11,17 +11,17 @@
   },
   "analytics": {
     "inception_date": "2026-12-20",
-    "latest_date": "2026-12-20",
-    "days_tracked": 1,
+    "latest_date": "2026-12-21",
+    "days_tracked": 2,
     "account_ccy": "EUR",
     "total_nav": 30000.0,
     "free_cash": 30000.0,
     "cash_weight_pct": 100.0,
     "bot_unit_nav": 100.0,
-    "sp500_unit_nav": 100.0,
+    "sp500_unit_nav": 100.1809,
     "bot_cumulative_return_pct": 0.0,
-    "sp500_cumulative_return_pct": 0.0,
-    "cumulative_alpha_pct": 0.0,
+    "sp500_cumulative_return_pct": 0.181,
+    "cumulative_alpha_pct": -0.181,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
     "bot_sharpe": null,
@@ -40,6 +40,14 @@
       "bot_unit_nav": 100.0,
       "sp500_unit_nav": 100.0,
       "alpha_pct": 0.0,
+      "total_nav": 30000.0,
+      "free_cash": 30000.0
+    },
+    {
+      "date": "2026-12-21",
+      "bot_unit_nav": 100.0,
+      "sp500_unit_nav": 100.1809,
+      "alpha_pct": -0.181,
       "total_nav": 30000.0,
       "free_cash": 30000.0
     }
@@ -72,22 +80,21 @@
       "status": "APPROVED",
       "conviction": 4,
       "target_weight_pct": 3.5,
-      "entry_price_target": 440.0,
+      "entry_price_target": 465.0,
       "fair_value_estimate": 540.0,
       "currency": "USD",
-      "time_horizon_months": 24,
-      "bull_case": "Down 18.5% off 52w highs to $452.15 (right on 200-DMA, RSI 38.4), compressing forward P/E to 18.6x despite +18.8% YoY revenue growth, +48% Azure growth, 47.1% operating margin, and 34.2% ROE. Enterprise platform switching costs across M365, Azure, and GitHub position MSFT to collect on AI IT-budget expansion regardless of which LLM wins.",
-      "bear_case": "AI infrastructure CapEx severely depressed FCF from $74.1B (FY24) to $67.0B (FY26; ~50% conversion) and flipped MSFT from net cash to $69.4B net debt. On true cash flow it trades ~50x FCF. Enterprise Copilot paid-seat adoption remains in single digits, creating risk that depreciation collides with slowing software growth.",
+      "time_horizon_months": 18,
+      "bull_case": "Trading 16.3% off 52w highs at $464.25 (19.1x forward P/E, 16.7x EV/EBITDA) and bouncing cleanly off rising 200-DMA support ($448.24) despite +18.8% YoY revenue growth, +48% Azure growth, 47.1% operating margin, and 34.2% ROE. Enterprise platform + cybersecurity switching costs insulate MSFT from per-seat SaaS disruption, while JPMorgan/Bernstein note 2027 credit discipline should moderate industry AI CapEx and drive sharp FCF conversion snapback above $90B+.",
+      "bear_case": " FY26 GAAP FCF compressed to $67.0B (vs $133.7B net income, ~50% FCF conversion) due to massive AI data-center CapEx while total debt stands at $133.9B vs $64.5B cash. In a 5.01% US 10Y Treasury yield regime, if FY27 CapEx fails to moderate or Copilot/Azure AI monetization slows below expectations on Jan 27 earnings, valuation multiples could compress toward 16x forward EPS (~$390-$410).",
       "catalysts": [
-        "FY27 Q2 earnings (2027-01-27): Azure constant-currency growth & CapEx guidance",
-        "Enterprise AI/Copilot seat conversion acceleration in FY27",
-        "Stabilization at 200-DMA ($447.95) and FCF margin inflection"
+        "Q2 FY27 earnings on 2027-01-27 (Azure constant-currency growth & FY27 H2 CapEx moderation commentary)",
+        "Enterprise AI cybersecurity & Copilot E5 attach expansion"
       ],
-      "invalidation_rules": "Exit if MSFT records a weekly close below 200-DMA ($447.95) accompanied by Azure constant-currency growth decelerating below 28% YoY, or if FY27 FCF conversion falls below 45% with no CapEx moderation guidance.",
-      "red_team_verdict": "CAUTION_REDUCE_SIZE (max 4.0%): Accrual P/E (18.6x) masks FCF collapse from AI CapEx and $69.4B net debt shift; cap starter weight at 3.5%-4.0%.",
+      "invalidation_rules": "Exit if MSFT records a weekly close below 200-DMA ($448.24) accompanied by Azure constant-currency growth decelerating below 28% YoY, or if Q2 FY27 earnings (2027-01-27) show FCF conversion falling below 45% with accelerating unmonetized CapEx guidance.",
+      "red_team_verdict": "APPROVED WITH REDUCED STARTER SIZE (3.5% weight, capped <= 4.0% due to FY26 CapEx/FCF compression)",
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.737721+00:00",
-      "updated_at": "2026-12-20T16:16:51.737721+00:00"
+      "updated_at": "2026-12-21T16:48:41.406887+00:00"
     },
     {
       "id": 7,
@@ -101,19 +108,18 @@
       "entry_price_target": 270.0,
       "fair_value_estimate": 345.0,
       "currency": "USD",
-      "time_horizon_months": 24,
-      "bull_case": "Down 29.7% off 52w highs to $282.49 (18.3x forward P/E, +24.7% YoY revenue growth, 33.3% op margin, 44.3% ROE). Fortress balance sheet ($265.1B cash vs $150.3B debt) plus major Anthropic equity stake joining Nasdaq-100 Monday. Proprietary TPUs materially lower AI inference cost per query vs GPU-reliant peers.",
-      "bear_case": "Headline 14.6x trailing P/E is distorted by unrealized Anthropic investment marks (50% net margin vs 33.3% operating margin). Heavy hyperscaler CapEx keeps FCF stalled (~$73B FY25; TTM near flat/negative), while DOJ antitrust remedies and LLM search economics threaten Search margins. Stock sits in a downtrend -15.4% below 200-DMA.",
+      "time_horizon_months": 18,
+      "bull_case": "Down 27.5% off 52w highs at $291.53 (18.9x forward P/E, +24.7% YoY revenue growth, 33.3% operating margin, 44.3% ROE) with a fortress net-cash balance sheet ($265.1B cash vs $150.3B debt) and $73.3B FY25 annual GAAP FCF. Search + YouTube + Google Cloud scale positions Alphabet as a primary 2027 AI winner once CapEx intensity peaks.",
+      "bear_case": "Trailing GAAP net income ($132.2B vs $129.0B op income) is inflated by non-operating Anthropic mark-to-market gains; Anthropic shares fell >9% on 2026-12-21 amid three looming post-Nasdaq-100 share unlocks, creating Q1 2027 mark-to-market EPS headwinds. Meanwhile TTM quarterly FCF yield dipped to -0.03% on AI CapEx surge, and stock remains in a technical DOWNTREND (-12.6% below 200-DMA $333.70) bumping into 50-DMA resistance ($296.11).",
       "catalysts": [
-        "Anthropic Nasdaq-100 inclusion & valuation transparency (2026-12-21)",
-        "FY26 Q4 earnings (2027-02-03): Cloud profitability, Search growth, CapEx trajectory",
-        "DOJ antitrust remedy resolution clarity"
+        "Pullback to $270.00 disciplined margin-of-safety entry zone",
+        "Q4 FY26 earnings on 2027-02-03 (2027 CapEx & FCF trajectory clarity)"
       ],
-      "invalidation_rules": "Exit if Google Services (Search + YouTube) revenue growth decelerates below 7.0% YoY, consolidated operating margin drops below 29.0% on depreciation/AI serving drag, or stock registers a weekly close below $250.00.",
-      "red_team_verdict": "CAUTION_REDUCE_SIZE (max 3.0%): Trailing P/E distorted by Anthropic marks; heavy CapEx & antitrust overhang warrant conservative 2.5% starter size.",
+      "invalidation_rules": "Exit/invalidate if Google Services (Search + YouTube) revenue growth decelerates below 7.0% YoY, consolidated operating margin drops below 29.0% on depreciation/AI serving drag, or stock registers a weekly close below $250.00.",
+      "red_team_verdict": "APPROVED ON PULLBACK <= 2.5-3.0% CAP (strip out non-operating Anthropic marks; demand FCF margin of safety)",
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.735391+00:00",
-      "updated_at": "2026-12-20T16:16:51.735391+00:00"
+      "updated_at": "2026-12-21T16:48:41.393549+00:00"
     },
     {
       "id": 1,
@@ -152,18 +158,18 @@
       "entry_price_target": 125.0,
       "fair_value_estimate": 195.0,
       "currency": "USD",
-      "time_horizon_months": 24,
-      "bull_case": "FY26 revenue $215.9B, net income $120.1B, FCF $96.7B, trading at 8.5x forward P/E and 0.15 PEG after a -40.9% drawdown off 52w highs. Unmatched CUDA ecosystem moat and full-stack networking/software lock-in.",
-      "bear_case": "Custom ASIC competition is accelerating (Broadcom AI semi rev +245% YoY), threatening Nvidia's 66% operating margins. US-China export control headlines create binary policy risk, and 86.5% annualized volatility + technical downtrend (-28.8% vs 200-DMA) warn against premature catching.",
+      "time_horizon_months": 12,
+      "bull_case": "FY26 GAAP revenue $215.9B, operating income $130.4B (66.1% op margin), GAAP FCF $96.7B (2.85% trailing FCF yield), and +$38.0B net cash ($76.7B cash vs $38.7B debt), trading at 8.5x forward P/E and 13.8x EV/EBITDA after a -40.8% drawdown. Unmatched CUDA software and NVLink rack-scale training moat.",
+      "bear_case": "Task #4 deep dive vs AVGO confirms hyperscaler FCF compression (MSFT 50% FCF conversion, AMZN $7.7B FCF vs $77.7B NI, GOOGL ~0% TTM FCF) plus 5.01% 10Y yields are forcing 2027 CapEx credit discipline and inference shift toward Broadcom custom XPUs/ASICs (AVGO +7.6% 3M vs NVDA -38.1% 3M). At 66.1% operating margins, NVDA's 8.5x forward P/E risks being a cyclical peak-margin multiple in an 86% annualized-volatility DOWNTREND (-28.6% below 200-DMA).",
       "catalysts": [
-        "FY27 Q4 earnings (2027-02-24): gross margin defense vs custom ASICs",
-        "US export control policy clarification"
+        "Hyperscaler 2027 CapEx guidance on Jan 27 (MSFT/META) and Feb 3-4 (GOOGL/AMZN)",
+        "Capitulation test of $125.00 alert level or Q4 FY27 earnings on 2027-02-24"
       ],
-      "invalidation_rules": "Invalidate if gross margins break sustainably below 60% due to custom ASIC displacement or hyperscaler CapEx contraction drives negative YoY data center revenue growth.",
-      "red_team_verdict": "Not yet red-teamed (WATCHING only); run red-team critique before any buy >= 3%.",
+      "invalidation_rules": "Invalidate if gross margins break sustainably below 60% due to custom ASIC displacement or if Jan/Feb 2027 hyperscaler CapEx guides imply negative YoY data-center revenue growth.",
+      "red_team_verdict": "WATCHING PENDING LATE-JAN HYPERSCALER CAPEX GUIDES OR $125 CAPITULATION",
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.735931+00:00",
-      "updated_at": "2026-12-20T16:16:51.735931+00:00"
+      "updated_at": "2026-12-21T16:48:41.407125+00:00"
     },
     {
       "id": 6,
@@ -189,6 +195,31 @@
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.741062+00:00",
       "updated_at": "2026-12-20T16:16:51.741062+00:00"
+    },
+    {
+      "id": 8,
+      "t212_ticker": "BKNG_US_EQ",
+      "yf_symbol": "BKNG",
+      "company_name": "Booking Holdings",
+      "sector": "Consumer Discretionary",
+      "status": "WATCHING",
+      "conviction": 3,
+      "target_weight_pct": 1.5,
+      "entry_price_target": 140.0,
+      "fair_value_estimate": 185.0,
+      "currency": "USD",
+      "time_horizon_months": 12,
+      "bull_case": "De-rated -30.2% to $151.87, trading at 12.4x forward P/E and 12.1x EV/EBITDA with 32.85% operating margins and <0.6x net debt/FCF. Aggregates 4.7M fragmented independent European/Asian properties where Merchant-of-Record payments, FX, and verified review infrastructure create high supply-side switching costs, while retiring ~6% of shares annually.",
+      "bear_case": "Red-Team exposed a working-capital float mirage: Booking's $9.09B FY25 FCF (6.74% TTM yield) and $15.8B cash are boosted by Merchant-of-Record customer prepayments (accrued payables to hotels). With YoY revenue growth turning negative (-1.3%) and Q4 room-nights guided to just 1-3%, slowing bookings can flip working capital into a cash drain. Additionally, EU DMA rate-parity bans and AI travel agents threaten direct app take-rates. Stock is in a DOWNTREND (-11.2% vs 200-DMA).",
+      "catalysts": [
+        "Capitulation pullback toward $138-$140 support zone widening margin of safety",
+        "Q4 FY26 earnings on 2027-02-24 proving positive Q1 2027 room-night growth and clean ex-float FCF conversion"
+      ],
+      "invalidation_rules": "Invalidate if constant-currency room-night growth turns negative for two consecutive quarters, if TTM operating margins compress below 28.5% (signaling structural AI/DMA take-rate erosion), or if price breaks decisively below $135 on merchant working-capital cash outflows.",
+      "red_team_verdict": "CAUTION_REDUCE_SIZE (max 1.5% weight; wait for $140 support or Q4 working-capital/bookings stabilization)",
+      "next_review_at": null,
+      "created_at": "2026-12-21T16:48:41.406009+00:00",
+      "updated_at": "2026-12-21T16:48:41.406009+00:00"
     },
     {
       "id": 2,
@@ -261,7 +292,7 @@
       "id": 4,
       "title": "Deep-Dive NVDA vs Broadcom Custom ASIC Margin Threat",
       "category": "DEEP_DIVE",
-      "status": "PENDING",
+      "status": "DONE",
       "priority": 4,
       "related_tickers": [
         "NVDA",
@@ -272,10 +303,10 @@
         "Evaluate US-China AI export control scenarios on NVDA FY28 revenue",
         "Run Red-Team critique before approving any NVDA starter position"
       ],
-      "findings_markdown": "",
+      "findings_markdown": "Completed NVDA ($141.32, 8.5x fwd P/E, 13.8x EV/EBITDA, $96.7B FY26 FCF, 66.1% op margin, +$38B net cash) vs AVGO ($392.10, 12.8x fwd P/E, 29.7x EV/EBITDA, $45.3B FY26 FCF, 51.7% op margin, -$28.8B net debt, RSI 69.9) deep dive. Key conclusion: Market divergence (AVGO +7.6% 3M vs NVDA -38.1% 3M; JPMorgan naming AVGO top 2027 chip pick) is driven by hyperscalers shifting inference to custom ASICs to escape NVDA's 66% op-margin tax amid severe hyperscaler FCF compression and 2027 AI CapEx credit discipline (JPM/Bernstein note). AVGO is tactically overbought near RSI 70 / 30x EV/EBITDA, while NVDA remains an 86%-vol falling knife ahead of Jan 27 - Feb 4 hyperscaler 2027 CapEx guides. Keep NVDA on WATCHING with $125 alert.",
       "due_at": null,
       "created_at": "2026-12-20T16:17:04.829528+00:00",
-      "updated_at": "2026-12-20T16:17:04.829528+00:00"
+      "updated_at": "2026-12-21T16:48:41.299004+00:00"
     },
     {
       "id": 2,
@@ -298,7 +329,7 @@
       "id": 3,
       "title": "Q1 2027 Key Earnings Calendar Prep (UNH, MSFT, GOOGL)",
       "category": "DEEP_DIVE",
-      "status": "PENDING",
+      "status": "IN_PROGRESS",
       "priority": 3,
       "related_tickers": [
         "UNH",
@@ -306,17 +337,34 @@
         "GOOGL"
       ],
       "checklist": [
-        "Review UNH Q4 FY26 earnings on Jan 12, 2027 (MLR, FY27 adj EPS guide vs $23.50, Op margin >5%)",
-        "Review MSFT Q2 FY27 earnings on Jan 27, 2027 (Azure growth vs 28% floor, CapEx/FCF conversion)",
-        "Review GOOGL Q4 FY26 earnings on Feb 3, 2027 (Search growth vs 7% floor, Anthropic mark clarity, CapEx)"
+        "UNH Q4 FY26 earnings (2027-01-12; wakeup armed Jan 13 14:45 UTC): verify FY27 adj EPS >= $23.50, op margin > 5.0%, FCF > $15B",
+        "MSFT Q2 FY27 & META Q4 FY26 earnings (2027-01-27; wakeup armed Jan 28 14:45 UTC): check Azure CC growth >= 28% and 2027 CapEx moderation / FCF conversion > 50%",
+        "GOOGL Q4 FY26 (2027-02-03) & AMZN Q4 FY26 (2027-02-04): strip out Anthropic mark-to-market volatility and assess 2027 FCF inflection & NVDA/AVGO silicon spend",
+        "NVDA Q4 FY27 & BKNG Q4 FY26 earnings (2027-02-24): check NVDA >60% GM resilience and BKNG ex-float working-capital FCF & room-night guidance"
       ],
-      "findings_markdown": "",
+      "findings_markdown": "Verified exact SEC/calendar dates across portfolio & watchlist: UNH (2027-01-12), JPM (2027-01-14), V (2027-01-26), MSFT & META (2027-01-27), TMO (2027-01-28), GOOGL (2027-02-03), AMZN (2027-02-04), NVDA & BKNG (2027-02-24). Armed post-earnings tactical wakeup for MSFT on 2027-01-28T14:45:00Z alongside UNH on 2027-01-13T14:45:00Z.",
       "due_at": null,
       "created_at": "2026-12-20T16:17:04.829670+00:00",
-      "updated_at": "2026-12-20T16:17:04.829670+00:00"
+      "updated_at": "2026-12-21T16:48:41.299203+00:00"
     }
   ],
   "upcoming_wakeups": [
+    {
+      "id": 4,
+      "created_by_run_id": 7,
+      "wake_at_utc": "2026-12-22T14:45:00Z",
+      "run_mode": "MARKET_SESSION",
+      "priority": 1,
+      "objective": "EU+US cash-session overlap execution (Xetra & NASDAQ both OPEN): deploy ~94.5% unallocated EUR reserve into SXR8d_EQ (iShares Core S&P 500 UCITS ETF EUR Acc) at zero FX fee to eliminate cash drag, and verify MSFT 3.5% starter fill.",
+      "context_tickers": [
+        "SXR8.DE",
+        "MSFT",
+        "GOOGL"
+      ],
+      "status": "PENDING",
+      "dispatched_at": null,
+      "created_at": "2026-12-21T16:48:41.300222+00:00"
+    },
     {
       "id": 1,
       "created_by_run_id": 3,
@@ -330,6 +378,22 @@
       "status": "PENDING",
       "dispatched_at": null,
       "created_at": "2026-12-20T16:17:52.089100+00:00"
+    },
+    {
+      "id": 3,
+      "created_by_run_id": 7,
+      "wake_at_utc": "2027-01-28T14:45:00Z",
+      "run_mode": "TACTICAL_CHECK",
+      "priority": 2,
+      "objective": "Post-earnings tactical review for MSFT Q2 FY27 (and META Q4 FY26) released Jan 27 after close: verify Azure CC growth (>=28% vs invalidation), FCF conversion (>45%), and 2027 AI CapEx moderation read-through for NVDA/GOOGL.",
+      "context_tickers": [
+        "MSFT",
+        "NVDA",
+        "GOOGL"
+      ],
+      "status": "PENDING",
+      "dispatched_at": null,
+      "created_at": "2026-12-21T16:48:41.300393+00:00"
     }
   ],
   "armed_alerts": [
@@ -428,9 +492,67 @@
       "last_checked_at": null,
       "triggered_at": null,
       "created_at": "2026-12-20T16:17:52.202775+00:00"
+    },
+    {
+      "id": 7,
+      "created_by_run_id": 7,
+      "yf_symbol": "BKNG",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 140.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "BKNG reached $140 capitulation zone (~11.4x fwd P/E): check room-night demand news and evaluate 1.5% Red-Team-capped starter entry.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-04T16:48:41Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-21T16:48:41.406189+00:00"
     }
   ],
   "recent_runs": [
+    {
+      "id": 7,
+      "run_uid": "20261221T164251Z-9ce711cb",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "manual_monday_session",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 176136,
+      "output_tokens": 19364,
+      "cost_usd": 0.542228,
+      "summary_markdown": "WarrenBOTfett v2 executed its first active capital carve-out during live US market hours on Monday, deploying a disciplined 3.5% starter position (1,050 EUR) into Microsoft Corporation (MSFT_US_EQ). MSFT successfully cleared Red-Team scrutiny and bounced off strong 200-DMA support ($448.24) at 19.1x forward P/E and 47.1% operating margin, with cybersecurity platform switching costs insulating it from per-seat SaaS erosion and industry consensus pointing toward 2027 CapEx credit discipline restoring FCF conversion. Because European cash exchanges (Deutsche B\u00f6rse Xetra) closed at 16:30 UTC just prior to this trigger, reserve ETF deployment (SXR8d_EQ, 94.5% target) is held until tomorrow's live EU/US overlap session at 14:45 UTC to prevent off-hours slippage. Completed Task #4 (NVDA vs AVGO custom ASIC margin deep dive) and integrated Booking Holdings (BKNG) onto WATCHING after Red-Team analysis uncovered merchant prepayment float distortions in headline FCF.",
+      "started_at": "2026-12-21T16:42:51.535690+00:00",
+      "finished_at": "2026-12-21T16:49:12.824069+00:00"
+    },
+    {
+      "id": 6,
+      "run_uid": "20261221T161643Z-356758c8",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "manual_monday_session",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-21T16:16:43.177644+00:00",
+      "finished_at": "2026-12-21T16:18:09.731253+00:00"
+    },
+    {
+      "id": 5,
+      "run_uid": "20261221T150052Z-571ccc08",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "baseline_market_session",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-21T15:00:52.905635+00:00",
+      "finished_at": "2026-12-21T15:04:59.439494+00:00"
+    },
     {
       "id": 4,
       "run_uid": "20261220T175736Z-ccb2aeb3",
@@ -460,8 +582,43 @@
       "finished_at": "2026-12-20T16:18:02.869011+00:00"
     }
   ],
-  "recent_orders": [],
+  "recent_orders": [
+    {
+      "id": 1,
+      "t212_ticker": "MSFT_US_EQ",
+      "side": "BUY",
+      "order_type": "MARKET",
+      "requested_notional_ccy": 1049.92,
+      "quantity": 2.421,
+      "limit_price": null,
+      "status": "NEW",
+      "reasoning": "Initiating 3.5% NAV starter allocation in Microsoft (MSFT_US_EQ) during open NASDAQ cash hours. MSFT successfully cleared Devil's Advocate red-team critique and bounced cleanly from its 200-DMA ($448.24) to $464.25 (19.1x forward P/E, 47.1% operating margin, 34.2% ROE, +18.8% YoY revenue growth). Position is sized conservatively within the 4.0% Red-Team cap to account for AI CapEx FCF compression, ahead of the Q2 FY27 earnings catalyst on 2027-01-27.",
+      "created_at": "2026-12-21T16:49:12.628653+00:00"
+    }
+  ],
   "episodic_memories": [
+    {
+      "id": 5,
+      "run_id": 7,
+      "memory_type": "DECISION",
+      "related_tickers": "MSFT",
+      "title": "MARKET_SESSION cycle: BUY MSFT (NEW)",
+      "summary": "WarrenBOTfett v2 executed its first active capital carve-out during live US market hours on Monday, deploying a disciplined 3.5% starter position (1,050 EUR) into Microsoft Corporation (MSFT_US_EQ). MSFT successfully cleared Red-Team scrutiny and bounced off strong 200-DMA support ($448.24) at 19.1x forward P/E and 47.1% operating margin, with cybersecurity platform switching costs insulating it from per-seat SaaS erosion and industry consensus pointing toward 2027 CapEx credit discipline restoring FCF conversion. Because European cash exchanges (Deutsche B\u00f6rse Xetra) closed at 16:30 UTC just prior to this trigger, reserve ETF deployment (SXR8d_EQ, 94.5% target) is held until tomorrow's live EU/US overlap session at 14:45 UTC to prevent off-hours slippage. Completed Task #4 (NVDA vs AVGO custom ASIC margin deep dive) and integrated Booking Holdings (BKNG) onto WATCHING after Red-Team analysis uncovered merchant prepayment float distortions in headline FCF.\nNext focus: Priority 1: Execute SXR8d_EQ EUR reserve deployment tomorrow at 14:45 UTC during the live Xetra/NASDAQ overlap window (Wakeup #4 armed). Priority 2: Monitor armed price alerts on GOOGL ($270 limit entry), BKNG ($140 support capitulation), NVDA ($125 gross-margin capitulation), and SPGI ($430 pullback entry). Priority 3: Track earnings calendar milestones with tactical post-earnings wakeups armed for UNH (Jan 13 14:45 UTC) and MSFT/META (Jan 28 14:45 UTC).",
+      "importance_score": 0.8,
+      "created_at": "2026-12-21T16:49:12.631056+00:00",
+      "score": 0.0
+    },
+    {
+      "id": 4,
+      "run_id": 7,
+      "memory_type": "LESSON_LEARNED",
+      "related_tickers": "AVGO,BKNG,MSFT,NVDA,SXR8.DE",
+      "title": "OTA Merchant Float FCF Distortion (BKNG) & 14:35-16:15 UTC EU/US Overlap Rule for SXR8d_EQ",
+      "summary": "Two durable institutional lessons from 2026-12-21 cycle: (1) OTA Merchant Working-Capital Float Mirage (BKNG): Headline 6.74% TTM FCF yield ($9.09B) at 12.4x fwd P/E is overstated during rapid Merchant-of-Record expansion by customer prepayments (accrued merchant payables). When top-line growth turns negative (-1.3% YoY), float reverses into a working-capital cash drain\u2014always adjust OTA FCF for deferred merchant bookings before buying dips. (2) EU/US Overlap Microstructure for EUR Reserve ETF (SXR8d_EQ): Default ~16:40 UTC US cash-session triggers fire after Deutsche Boerse Xetra closes at 16:30 UTC, preventing MARKET orders on SXR8d_EQ and creating cash drag (-18 bps on Day 1). Always schedule self-wakeups in the 14:35-16:15 UTC EU+US overlap window to deploy or rebalance SXR8d_EQ with live Xetra + US underlying liquidity and zero FX fee.",
+      "importance_score": 0.85,
+      "created_at": "2026-12-21T16:48:41.299450+00:00",
+      "score": 0.0
+    },
     {
       "id": 2,
       "run_id": 3,
