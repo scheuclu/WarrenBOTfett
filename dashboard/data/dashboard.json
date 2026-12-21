@@ -1,27 +1,27 @@
 {
-  "generated_at_utc": "2026-12-21T16:49:12.833555+00:00",
+  "generated_at_utc": "2026-12-21T21:21:15.971490+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 0,
-    "total_unrealized_pnl_ccy": 0,
-    "position_count": 0
+    "invested_market_value_ccy": 1040.15,
+    "total_unrealized_pnl_ccy": -8.92,
+    "position_count": 1
   },
   "analytics": {
     "inception_date": "2026-12-20",
     "latest_date": "2026-12-21",
     "days_tracked": 2,
     "account_ccy": "EUR",
-    "total_nav": 30000.0,
-    "free_cash": 30000.0,
-    "cash_weight_pct": 100.0,
-    "bot_unit_nav": 100.0,
-    "sp500_unit_nav": 100.1809,
-    "bot_cumulative_return_pct": 0.0,
-    "sp500_cumulative_return_pct": 0.181,
-    "cumulative_alpha_pct": -0.181,
+    "total_nav": 29989.51,
+    "free_cash": 28949.17,
+    "cash_weight_pct": 96.53,
+    "bot_unit_nav": 99.965,
+    "sp500_unit_nav": 100.3714,
+    "bot_cumulative_return_pct": -0.035,
+    "sp500_cumulative_return_pct": 0.371,
+    "cumulative_alpha_pct": -0.406,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
     "bot_sharpe": null,
@@ -29,10 +29,10 @@
     "bot_sortino": null,
     "beta_vs_sp500": null,
     "information_ratio": null,
-    "bot_max_drawdown_pct": 0.0,
+    "bot_max_drawdown_pct": -0.035,
     "sp500_max_drawdown_pct": 0.0,
-    "avg_cash_weight_pct": 100.0,
-    "today_bot_return_pct": 0.0
+    "avg_cash_weight_pct": 98.27,
+    "today_bot_return_pct": -0.035
   },
   "equity_curve": [
     {
@@ -45,14 +45,32 @@
     },
     {
       "date": "2026-12-21",
-      "bot_unit_nav": 100.0,
-      "sp500_unit_nav": 100.1809,
-      "alpha_pct": -0.181,
-      "total_nav": 30000.0,
-      "free_cash": 30000.0
+      "bot_unit_nav": 99.965,
+      "sp500_unit_nav": 100.3714,
+      "alpha_pct": -0.406,
+      "total_nav": 29989.51,
+      "free_cash": 28949.17
     }
   ],
-  "latest_positions": [],
+  "latest_positions": [
+    {
+      "ticker": "MSFT_US_EQ",
+      "short_name": "MSFT",
+      "yf_symbol": "MSFT",
+      "name": "Microsoft",
+      "instrument_type": "STOCK",
+      "currency": "USD",
+      "category": "Information Technology",
+      "quantity": 2.421,
+      "averagePrice": 463.56051219,
+      "currentPrice": 459.7,
+      "market_value_ccy": 1040.15,
+      "cost_basis_ccy": 1049.07,
+      "ppl": -8.92,
+      "pnl_pct": -0.85,
+      "weight_pct": 3.47
+    }
+  ],
   "strategic_plan": {
     "id": 2,
     "period_label": "Q1 2027 (Dec 2026 Launch)",
@@ -511,6 +529,20 @@
     }
   ],
   "recent_runs": [
+    {
+      "id": 8,
+      "run_uid": "20261221T212114Z-1634a048",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "baseline_snapshot",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=29989.51 EUR, Bot Unit NAV=99.97 vs S&P 500=100.37 (Alpha=-0.41%).",
+      "started_at": "2026-12-21T21:21:14.187892+00:00",
+      "finished_at": "2026-12-21T21:21:15.918641+00:00"
+    },
     {
       "id": 7,
       "run_uid": "20261221T164251Z-9ce711cb",
