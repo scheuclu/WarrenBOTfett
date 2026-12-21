@@ -193,14 +193,17 @@ def fetch_company_fundamentals(
     clean_sym = symbol.strip().upper().replace("_US_EQ", "").replace("_", "-")
     info: dict[str, Any] = {}
     next_earnings: str | None = None
+    is_etf = False
     try:
         tkr = yf.Ticker(clean_sym)
         info = tkr.info or {}
-        cal = tkr.calendar
-        if isinstance(cal, dict) and cal.get("Earnings Date"):
-            dates = cal["Earnings Date"]
-            first_dt = dates[0] if isinstance(dates, list) and dates else dates
-            next_earnings = str(first_dt)[:10]
+        is_etf = str(info.get("quoteType") or "").upper() == "ETF"
+        if not is_etf:
+            cal = tkr.calendar
+            if isinstance(cal, dict) and cal.get("Earnings Date"):
+                dates = cal["Earnings Date"]
+                first_dt = dates[0] if isinstance(dates, list) and dates else dates
+                next_earnings = str(first_dt)[:10]
     except Exception:
         info = {}
 
@@ -212,7 +215,11 @@ def fetch_company_fundamentals(
         v = _safe_float(info.get(key))
         return round(v * 100.0, 2) if v is not None else None
 
-    sec_hist = _fetch_sec_annual_history(clean_sym, cache_dir=cache_dir, user_agent=sec_user_agent)
+    sec_hist = (
+        []
+        if is_etf
+        else _fetch_sec_annual_history(clean_sym, cache_dir=cache_dir, user_agent=sec_user_agent)
+    )
 
     return CompanyFundamentals(
         symbol=clean_sym,

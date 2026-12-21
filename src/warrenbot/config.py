@@ -79,6 +79,7 @@ class LLMConfig(BaseModel):
     primary_fallbacks: list[str] = Field(
         default_factory=lambda: [
             "google:gemini-4-neon",
+            "google:gemini-4-hydrogen",
             "google:gemini-4-helium",
             "google:gemini-3.8-flash",
             "google:gemini-3.5-flash-lite",
@@ -87,6 +88,7 @@ class LLMConfig(BaseModel):
     fast_model: str = "google:gemini-4-helium"
     fast_fallbacks: list[str] = Field(
         default_factory=lambda: [
+            "google:gemini-4-hydrogen",
             "google:gemini-3.8-flash",
             "google:gemini-3.5-flash-lite",
         ]

@@ -161,3 +161,40 @@ async def test_end_to_end_run_cycle_with_test_model_and_dashboard_export(
     assert parsed["analytics"]["bot_unit_nav"] == 100.0
     assert len(parsed["recent_runs"]) == 1
     assert len(parsed["episodic_memories"]) == 1
+
+
+@pytest.mark.asyncio
+async def test_red_team_resilience_fails_closed_on_503_spike(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import warrenbot.agents.pipeline as pipeline_mod
+    from warrenbot.config import LLMConfig
+
+    assert "google:gemini-4-hydrogen" in LLMConfig().primary_fallbacks
+
+    calls = 0
+
+    async def fake_fail(**kwargs: object) -> object:
+        nonlocal calls
+        calls += 1
+        raise RuntimeError("503 UNAVAILABLE: experiencing high demand")
+
+    async def fast_sleep(_sec: float) -> None:
+        return None
+
+    monkeypatch.setattr(pipeline_mod, "run_red_team_review", fake_fail)
+    monkeypatch.setattr(pipeline_mod.asyncio, "sleep", fast_sleep)
+
+    review, in_t, out_t, cost = await pipeline_mod._run_red_team_with_resilience(
+        model="dummy",
+        symbol="MSFT",
+        proposed_weight_pct=8.0,
+        bull_case="Enterprise cloud compounding",
+        fair_value_estimate=490.0,
+        fundamentals_summary="{}",
+        technicals_summary="{}",
+    )
+    assert calls == 2
+    assert review.verdict == "REJECT"
+    assert review.recommended_max_weight_pct == 0.0
+    assert in_t == 0 and out_t == 0 and cost == 0.0

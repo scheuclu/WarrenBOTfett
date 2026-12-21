@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent, RunContext
 from pydantic_ai.models.fallback import FallbackModel
 
-from warrenbot.agents.red_team import run_red_team_review
+from warrenbot.agents.red_team import RedTeamReview, run_red_team_review
 from warrenbot.benchmark.sp500 import (
     BenchmarkMarketQuotes,
     PerformanceAnalytics,
@@ -117,9 +117,9 @@ You are **WarrenBOTfett v2**, a stateful, long-horizon autonomous equity investo
 
 ### Core Operating Doctrines
 1. **Patience & Low Turnover Beat Noise**: Over-trading bleeds bid-ask spread and 15 bps cross-currency FX fees on Trading 212. Doing nothing (`trade_intents = []`) on an ordinary day when your theses remain intact is a hallmark of discipline.
-2. **No Buy Without a Living Thesis & Red-Team Survival**:
-   - Before proposing any `BUY` / `SET_TARGET_WEIGHT` increase on an individual stock, you MUST ensure an `APPROVED` or `HOLDING` thesis exists via `upsert_investment_thesis` with concrete fair value, bull/bear cases, and **falsifiable invalidation rules**.
-   - For any new position or target weight >= 3%, call `run_red_team_critique` first so the Devil's Advocate challenges your assumptions.
+2. **No Single-Stock Buy Without a Living Thesis & Red-Team Survival**:
+   - Before proposing any `BUY` / `SET_TARGET_WEIGHT` increase on an individual company stock, you MUST ensure an `APPROVED` or `HOLDING` thesis exists via `upsert_investment_thesis` with concrete fair value, bull/bear cases, and **falsifiable invalidation rules**.
+   - For any new individual company position or target weight >= 3%, call `run_red_team_critique` first so the Devil's Advocate challenges your assumptions. (Parking idle reserve cash into the configured S&P 500 reserve ETF does NOT require single-stock 10-K fundamentals or `run_red_team_critique`.)
 3. **Eliminate Cash Drag Intelligently**: Understand whether `reserve_mode` is parking idle reserve capital in the S&P 500 ETF or cash. Only carve capital out of the S&P 500 into an individual company when expected risk-adjusted return clearly exceeds the S&P 500.
 4. **Cumulative Institutional Memory & Multi-Day Planning**:
    - Use `manage_research_task` to maintain a multi-day research backlog (sector screens, 10-K deep dives, post-mortems) and record concrete findings as you complete steps.
@@ -129,6 +129,71 @@ You are **WarrenBOTfett v2**, a stateful, long-horizon autonomous equity investo
    - Use `schedule_self_wakeup` for known calendar catalysts (e.g., 15 minutes after NYSE open the morning after a portfolio holding's earnings release, or to verify a limit order before market close).
 6. **Market Hours Discipline**: Never submit a `MARKET` order for a US stock when NYSE/NASDAQ regular hours (09:30-16:00 ET) are closed; either place a `LIMIT` order with a disciplined price or schedule a wakeup during regular US market hours.
 """
+
+
+async def _run_red_team_with_resilience(
+    *,
+    model: Any,
+    symbol: str,
+    proposed_weight_pct: float,
+    bull_case: str,
+    fair_value_estimate: float | None,
+    fundamentals_summary: str,
+    technicals_summary: str,
+) -> tuple[RedTeamReview, int, int, float]:
+    """Run Red-Team review with backoff retry and conservative fail-closed degradation on 503/429 spikes."""
+    for attempt in range(2):
+        try:
+            return await run_red_team_review(
+                model=model,
+                symbol=symbol,
+                proposed_weight_pct=proposed_weight_pct,
+                bull_case=bull_case,
+                fair_value_estimate=fair_value_estimate,
+                fundamentals_summary=fundamentals_summary,
+                technicals_summary=technicals_summary,
+            )
+        except BaseException as exc:
+            if isinstance(exc, (KeyboardInterrupt, SystemExit, asyncio.CancelledError)):
+                raise
+            if attempt == 0:
+                await asyncio.sleep(3.0)
+                continue
+            err_tag = str(exc).splitlines()[0][:180]
+            return (
+                RedTeamReview(
+                    symbol=symbol,
+                    verdict="REJECT",
+                    fatal_flaws=[
+                        f"Red-Team critic temporarily unavailable across fallback chain ({err_tag}); deferring un-reviewed BUY out of caution."
+                    ],
+                    valuation_critique="Deferred due to temporary upstream LLM unavailability.",
+                    recommended_max_weight_pct=0.0,
+                    suggested_invalidation_rule="Re-evaluate once Red-Team review completes in a subsequent session.",
+                ),
+                0,
+                0,
+                0.0,
+            )
+    raise RuntimeError("Unreachable")
+
+
+async def _run_portfolio_agent_with_retry(
+    agent: Agent[AgentDeps, AgentCycleDecision],
+    *,
+    user_prompt: str,
+    deps: AgentDeps,
+    model: Any,
+) -> Any:
+    """Execute the primary portfolio agent with backoff retry across transient upstream 503 spikes."""
+    for attempt in range(2):
+        try:
+            return await agent.run(user_prompt, deps=deps, model=model)
+        except BaseException as exc:
+            if isinstance(exc, (KeyboardInterrupt, SystemExit, asyncio.CancelledError)) or attempt > 0:
+                raise
+            await asyncio.sleep(4.0)
+    raise RuntimeError("Unreachable")
 
 
 def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
@@ -251,9 +316,21 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
         bull_case: str,
         fair_value_estimate: float | None = None,
     ) -> dict[str, Any]:
-        """Invoke the independent Devil's Advocate critic to stress-test a proposed BUY candidate."""
+        """Invoke the independent Devil's Advocate critic to stress-test a proposed single-stock BUY candidate."""
         inst = ctx.deps.universe.resolve(symbol)
         yf_sym = inst.yf_symbol if inst else symbol.upper()
+        parking_tkr = ctx.deps.config.strategy.parking_etf_t212_ticker.upper()
+        if inst is not None and inst.t212_ticker.upper() == parking_tkr:
+            ctx.deps.red_teamed_symbols.add(yf_sym.upper())
+            return RedTeamReview(
+                symbol=yf_sym,
+                verdict="APPROVE",
+                fatal_flaws=[],
+                valuation_critique="Configured S&P 500 reserve parking ETF — exempt from single-stock valuation critique.",
+                recommended_max_weight_pct=15.0,
+                suggested_invalidation_rule="Rotate out as higher-conviction single-stock opportunities clear Red-Team hurdles.",
+            ).model_dump()
+
         fund = await asyncio.to_thread(
             fetch_company_fundamentals,
             yf_sym,
@@ -269,7 +346,7 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
         except Exception as exc:
             tech_json = f"Technicals unavailable: {exc}"
 
-        review, in_t, out_t, cost = await run_red_team_review(
+        review, in_t, out_t, cost = await _run_red_team_with_resilience(
             model=ctx.deps.red_team_model,
             symbol=yf_sym,
             proposed_weight_pct=proposed_weight_pct,
@@ -697,7 +774,9 @@ async def run_cycle(
                 )
 
                 agent = build_portfolio_agent()
-                res = await agent.run(user_prompt, deps=deps, model=active_model)
+                res = await _run_portfolio_agent_with_retry(
+                    agent, user_prompt=user_prompt, deps=deps, model=active_model
+                )
                 decision: AgentCycleDecision = res.output
 
                 usage = res.usage
@@ -739,7 +818,7 @@ async def run_cycle(
                     if is_large_buy and inst is not None:
                         thesis = repo.get_thesis(inst.t212_ticker)
                         if thesis and not thesis.red_team_verdict:
-                            review, rt_in, rt_out, rt_c = await run_red_team_review(
+                            review, rt_in, rt_out, rt_c = await _run_red_team_with_resilience(
                                 model=rt_model,
                                 symbol=inst.yf_symbol,
                                 proposed_weight_pct=intent.target_weight_pct or 5.0,

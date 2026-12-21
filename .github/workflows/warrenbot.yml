@@ -70,6 +70,7 @@ jobs:
       - name: Checkout repository (with Git LFS SQLite database)
         uses: actions/checkout@v4
         with:
+          ref: main
           lfs: true
 
       - name: Ensure sops and git-lfs are available
@@ -148,9 +149,34 @@ jobs:
             exit 0
           fi
 
+          # Preserve newly checkpointed binary SQLite & dashboard JSON across fast-forward onto origin/main
+          # so re-runs or concurrent commits never hit a binary Git-LFS rebase conflict.
+          STATE_STAGE="$(mktemp -d)"
+          cp -f data/warrenbot.db "$STATE_STAGE/warrenbot.db"
+          if [ -f dashboard/data/dashboard.json ]; then
+            cp -f dashboard/data/dashboard.json "$STATE_STAGE/dashboard.json"
+          fi
+
+          git reset --hard HEAD
+          git fetch origin main
+          git checkout -B main origin/main
+          git lfs pull
+
+          cp -f "$STATE_STAGE/warrenbot.db" data/warrenbot.db
+          if [ -f "$STATE_STAGE/dashboard.json" ]; then
+            mkdir -p dashboard/data
+            cp -f "$STATE_STAGE/dashboard.json" dashboard/data/dashboard.json
+          fi
+          rm -rf "$STATE_STAGE"
+
+          git add data/warrenbot.db dashboard/data/dashboard.json
+          if git diff --cached --quiet; then
+            echo "No state changes relative to origin/main."
+            exit 0
+          fi
+
           MODE="${{ inputs.run_mode || 'SNAPSHOT_ONLY' }}"
           git commit -m "chore(state): update warrenbot.db after ${MODE} [skip ci]"
-          git pull --rebase origin main
           git push origin HEAD:main
 
       - name: Publish sanitized dashboard to GitHub Pages (gh-pages)
