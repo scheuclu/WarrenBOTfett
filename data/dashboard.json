@@ -1,27 +1,27 @@
 {
-  "generated_at_utc": "2026-12-21T21:21:15.971490+00:00",
+  "generated_at_utc": "2026-12-22T18:13:42.728998+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 1040.15,
-    "total_unrealized_pnl_ccy": -8.92,
+    "invested_market_value_ccy": 1033.84,
+    "total_unrealized_pnl_ccy": -15.11,
     "position_count": 1
   },
   "analytics": {
     "inception_date": "2026-12-20",
-    "latest_date": "2026-12-21",
-    "days_tracked": 2,
+    "latest_date": "2026-12-22",
+    "days_tracked": 3,
     "account_ccy": "EUR",
-    "total_nav": 29989.51,
+    "total_nav": 29983.32,
     "free_cash": 28949.17,
-    "cash_weight_pct": 96.53,
-    "bot_unit_nav": 99.965,
-    "sp500_unit_nav": 100.3714,
-    "bot_cumulative_return_pct": -0.035,
-    "sp500_cumulative_return_pct": 0.371,
-    "cumulative_alpha_pct": -0.406,
+    "cash_weight_pct": 96.55,
+    "bot_unit_nav": 99.9444,
+    "sp500_unit_nav": 99.5582,
+    "bot_cumulative_return_pct": -0.056,
+    "sp500_cumulative_return_pct": -0.442,
+    "cumulative_alpha_pct": 0.386,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
     "bot_sharpe": null,
@@ -29,10 +29,10 @@
     "bot_sortino": null,
     "beta_vs_sp500": null,
     "information_ratio": null,
-    "bot_max_drawdown_pct": -0.035,
-    "sp500_max_drawdown_pct": 0.0,
-    "avg_cash_weight_pct": 98.27,
-    "today_bot_return_pct": -0.035
+    "bot_max_drawdown_pct": -0.056,
+    "sp500_max_drawdown_pct": -0.81,
+    "avg_cash_weight_pct": 97.69,
+    "today_bot_return_pct": -0.021
   },
   "equity_curve": [
     {
@@ -50,6 +50,14 @@
       "alpha_pct": -0.406,
       "total_nav": 29989.51,
       "free_cash": 28949.17
+    },
+    {
+      "date": "2026-12-22",
+      "bot_unit_nav": 99.9444,
+      "sp500_unit_nav": 99.5582,
+      "alpha_pct": 0.386,
+      "total_nav": 29983.32,
+      "free_cash": 28949.17
     }
   ],
   "latest_positions": [
@@ -63,12 +71,12 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 459.7,
-      "market_value_ccy": 1040.15,
-      "cost_basis_ccy": 1049.07,
-      "ppl": -8.92,
-      "pnl_pct": -0.85,
-      "weight_pct": 3.47
+      "currentPrice": 457.11,
+      "market_value_ccy": 1033.84,
+      "cost_basis_ccy": 1048.95,
+      "ppl": -15.11,
+      "pnl_pct": -1.44,
+      "weight_pct": 3.45
     }
   ],
   "strategic_plan": {
@@ -95,24 +103,24 @@
       "yf_symbol": "MSFT",
       "company_name": "Microsoft",
       "sector": "Information Technology",
-      "status": "APPROVED",
+      "status": "HOLDING",
       "conviction": 4,
       "target_weight_pct": 3.5,
-      "entry_price_target": 465.0,
+      "entry_price_target": 463.56,
       "fair_value_estimate": 540.0,
       "currency": "USD",
       "time_horizon_months": 18,
-      "bull_case": "Trading 16.3% off 52w highs at $464.25 (19.1x forward P/E, 16.7x EV/EBITDA) and bouncing cleanly off rising 200-DMA support ($448.24) despite +18.8% YoY revenue growth, +48% Azure growth, 47.1% operating margin, and 34.2% ROE. Enterprise platform + cybersecurity switching costs insulate MSFT from per-seat SaaS disruption, while JPMorgan/Bernstein note 2027 credit discipline should moderate industry AI CapEx and drive sharp FCF conversion snapback above $90B+.",
-      "bear_case": " FY26 GAAP FCF compressed to $67.0B (vs $133.7B net income, ~50% FCF conversion) due to massive AI data-center CapEx while total debt stands at $133.9B vs $64.5B cash. In a 5.01% US 10Y Treasury yield regime, if FY27 CapEx fails to moderate or Copilot/Azure AI monetization slows below expectations on Jan 27 earnings, valuation multiples could compress toward 16x forward EPS (~$390-$410).",
+      "bull_case": "Trading 17.6% off 52w highs at $457.12 (19.1x forward P/E, 16.7x EV/EBITDA) and holding cleanly +1.93% above rising 200-DMA support ($448.46) despite +18.8% YoY revenue growth, +48% Azure growth, and 47.1% operating margin. Enterprise E5/cybersecurity platform consolidation insulates MSFT from single-tool per-seat SaaS disruption, with 2027 CapEx discipline poised to restore FCF conversion.",
+      "bear_case": "Hyperscaler AI CapEx remains elevated (+$55B industry surge in 2026), compressing MSFT FY25 GAAP FCF conversion (~50% of net income), while a 5.01% US 10Y Treasury yield caps large-cap tech multiple expansion and Congress tightens remote GPU rental rules to restricted markets.",
       "catalysts": [
-        "Q2 FY27 earnings on 2027-01-27 (Azure constant-currency growth & FY27 H2 CapEx moderation commentary)",
-        "Enterprise AI cybersecurity & Copilot E5 attach expansion"
+        "Q2 FY27 earnings release (2027-01-27 after close): Azure CC growth & FY27 CapEx pacing",
+        "Enterprise Copilot & E5 security suite renewal cycle in Q1 2027"
       ],
-      "invalidation_rules": "Exit if MSFT records a weekly close below 200-DMA ($448.24) accompanied by Azure constant-currency growth decelerating below 28% YoY, or if Q2 FY27 earnings (2027-01-27) show FCF conversion falling below 45% with accelerating unmonetized CapEx guidance.",
-      "red_team_verdict": "APPROVED WITH REDUCED STARTER SIZE (3.5% weight, capped <= 4.0% due to FY26 CapEx/FCF compression)",
+      "invalidation_rules": "Exit if MSFT records a weekly close below 200-DMA ($448.46) accompanied by Azure constant-currency growth decelerating below 28% YoY, or if Q2 FY27 earnings (2027-01-27) show FCF conversion falling below 45% with accelerating CapEx intensity.",
+      "red_team_verdict": "APPROVED AT REDUCED STARTER SIZE (3.5% NAV, CAPPED <=4.0%)",
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.737721+00:00",
-      "updated_at": "2026-12-21T16:48:41.406887+00:00"
+      "updated_at": "2026-12-22T18:13:18.192085+00:00"
     },
     {
       "id": 7,
@@ -174,20 +182,20 @@
       "conviction": 3,
       "target_weight_pct": 2.0,
       "entry_price_target": 125.0,
-      "fair_value_estimate": 195.0,
+      "fair_value_estimate": 185.0,
       "currency": "USD",
       "time_horizon_months": 12,
-      "bull_case": "FY26 GAAP revenue $215.9B, operating income $130.4B (66.1% op margin), GAAP FCF $96.7B (2.85% trailing FCF yield), and +$38.0B net cash ($76.7B cash vs $38.7B debt), trading at 8.5x forward P/E and 13.8x EV/EBITDA after a -40.8% drawdown. Unmatched CUDA software and NVLink rack-scale training moat.",
-      "bear_case": "Task #4 deep dive vs AVGO confirms hyperscaler FCF compression (MSFT 50% FCF conversion, AMZN $7.7B FCF vs $77.7B NI, GOOGL ~0% TTM FCF) plus 5.01% 10Y yields are forcing 2027 CapEx credit discipline and inference shift toward Broadcom custom XPUs/ASICs (AVGO +7.6% 3M vs NVDA -38.1% 3M). At 66.1% operating margins, NVDA's 8.5x forward P/E risks being a cyclical peak-margin multiple in an 86% annualized-volatility DOWNTREND (-28.6% below 200-DMA).",
+      "bull_case": "Down 43.7% from 52w highs to $134.56 (RSI 38.0, 8.5x forward P/E, 13.8x EV/EBITDA) backed by FY26 GAAP revenue of $215.9B, GAAP FCF of $96.7B, and +$38.0B net cash, with frontier AI lab ARR reportedly accelerating in Dec 2026 and regional neocloud recurring software/infrastructure demand expanding.",
+      "bear_case": "S&P cut Nvidia's credit rating on 2026-12-22 amid leadership/governance turbulence, Congress passed bipartisan remote GPU rental export curbs targeting China/restricted markets, custom hyperscaler ASICs (Broadcom/TPUs) threaten 66% operating margins, and 75% of surveyed institutional investors (Barclays) expect an AI CapEx cliff by 2028.",
       "catalysts": [
-        "Hyperscaler 2027 CapEx guidance on Jan 27 (MSFT/META) and Feb 3-4 (GOOGL/AMZN)",
-        "Capitulation test of $125.00 alert level or Q4 FY27 earnings on 2027-02-24"
+        "Hyperscaler Q4 CapEx guides (MSFT/META Jan 27, GOOGL early Feb 2027)",
+        "Potential capitulation toward $125.00 deep-value support zone"
       ],
-      "invalidation_rules": "Invalidate if gross margins break sustainably below 60% due to custom ASIC displacement or if Jan/Feb 2027 hyperscaler CapEx guides imply negative YoY data-center revenue growth.",
-      "red_team_verdict": "WATCHING PENDING LATE-JAN HYPERSCALER CAPEX GUIDES OR $125 CAPITULATION",
+      "invalidation_rules": "Invalidate if gross margins break sustainably below 60% due to custom ASIC displacement/export curbs, if balance-sheet net cash erodes into net leverage following S&P's credit rating cut, or if Jan/Feb 2027 hyperscaler CapEx guides imply negative YoY data-center revenue growth.",
+      "red_team_verdict": "WATCHING - DO NOT CATCH ABOVE $125 AMID CREDIT CUT & EXPORT CURBS",
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.735931+00:00",
-      "updated_at": "2026-12-21T16:48:41.407125+00:00"
+      "updated_at": "2026-12-22T18:13:18.192107+00:00"
     },
     {
       "id": 6,
@@ -238,6 +246,31 @@
       "next_review_at": null,
       "created_at": "2026-12-21T16:48:41.406009+00:00",
       "updated_at": "2026-12-21T16:48:41.406009+00:00"
+    },
+    {
+      "id": 9,
+      "t212_ticker": "UBER_US_EQ",
+      "yf_symbol": "UBER",
+      "company_name": "Uber Technologies",
+      "sector": "Industrials",
+      "status": "WATCHING",
+      "conviction": 2,
+      "target_weight_pct": 1.0,
+      "entry_price_target": 50.0,
+      "fair_value_estimate": 76.0,
+      "currency": "USD",
+      "time_horizon_months": 12,
+      "bull_case": "Down 30.8% from 52w highs to $60.66 (RSI 26.3, 13.8x forward P/E, 0.73 PEG) with global multi-product Mobility + Delivery network effects, +28% Delivery growth anchored by Amazon Prime & Darden partnerships, and Wells Fargo estimating only an -8% 2028 EBITDA impact from US robotaxis (vs -31% for Lyft).",
+      "bear_case": "Red-Team exposed core profit-pool stagnation: US Rides (69% of segment profit) grew just +1% in 9M 2026 even before Waymo/Tesla reach projected 13% US share by 2028; TTM FCF (~$7.41B, 5.99% headline yield) fell ~24% from FY25 ($9.76B) and shrinks to ~4.4% owner-earnings yield ex-$1.8B+ SBC, while Delivery (+28% via Amazon Prime/Darden) carries structurally lower take-rates.",
+      "catalysts": [
+        "Q4 2026 earnings (2027-02-03): US Mobility bookings growth & FCF trajectory",
+        "Potential capitulation to $50.00 (~11.4x fwd P/E) margin-of-safety zone"
+      ],
+      "invalidation_rules": "Invalidate if US Mobility gross bookings turn negative YoY for two consecutive quarters, consolidated TTM GAAP operating margin drops below 10.5%, TTM FCF falls below $6.5B, or Uber commits >$3.0B of balance-sheet capital to direct AV fleet ownership/utilization guarantees.",
+      "red_team_verdict": "CAUTION_REDUCE_SIZE (MAX 1.0% NAV; TRUE OWNER FCF YIELD ~4.4% EX-SBC)",
+      "next_review_at": null,
+      "created_at": "2026-12-22T18:13:18.191679+00:00",
+      "updated_at": "2026-12-22T18:13:18.191679+00:00"
     },
     {
       "id": 2,
@@ -355,25 +388,25 @@
         "GOOGL"
       ],
       "checklist": [
-        "UNH Q4 FY26 earnings (2027-01-12; wakeup armed Jan 13 14:45 UTC): verify FY27 adj EPS >= $23.50, op margin > 5.0%, FCF > $15B",
-        "MSFT Q2 FY27 & META Q4 FY26 earnings (2027-01-27; wakeup armed Jan 28 14:45 UTC): check Azure CC growth >= 28% and 2027 CapEx moderation / FCF conversion > 50%",
-        "GOOGL Q4 FY26 (2027-02-03) & AMZN Q4 FY26 (2027-02-04): strip out Anthropic mark-to-market volatility and assess 2027 FCF inflection & NVDA/AVGO silicon spend",
-        "NVDA Q4 FY27 & BKNG Q4 FY26 earnings (2027-02-24): check NVDA >60% GM resilience and BKNG ex-float working-capital FCF & room-night guidance"
+        "[DONE] Audit MSFT pre-Q2 FY27 KPIs: verify 200-DMA support ($448.46) & track remote GPU rental export bill impact (minimal direct revenue impact vs neoclouds, watch Jan 27 CapEx guide)",
+        "[DONE] Screen S&P 500 Industrials/Financials outside AI CapEx crossfire (UBER red-teamed & placed on WATCHING <=$50; UNP checked\u2014STB merger pushback & 19.7x fwd P/E; BRK-B checked\u2014extended +14.2% above 200-DMA at 25.6x fwd P/E)",
+        "[TODO] Pre-Jan 12 UNH Q4 FY26 checklist: verify MLR trend, Optum specialty pharmacy realignment & FY27 adj EPS >= $23.50 threshold",
+        "[TODO] Pre-early-Feb GOOGL Q4 FY26 checklist: strip out Anthropic non-operating marks, verify Google Services rev growth >7% & operating margin >29%"
       ],
-      "findings_markdown": "Verified exact SEC/calendar dates across portfolio & watchlist: UNH (2027-01-12), JPM (2027-01-14), V (2027-01-26), MSFT & META (2027-01-27), TMO (2027-01-28), GOOGL (2027-02-03), AMZN (2027-02-04), NVDA & BKNG (2027-02-24). Armed post-earnings tactical wakeup for MSFT on 2027-01-28T14:45:00Z alongside UNH on 2027-01-13T14:45:00Z.",
+      "findings_markdown": "Verified exact SEC/calendar dates across portfolio & watchlist: UNH (2027-01-12), JPM (2027-01-14), V (2027-01-26), MSFT & META (2027-01-27), TMO (2027-01-28), GOOGL (2027-02-03), AMZN (2027-02-04), NVDA & BKNG (2027-02-24). Armed post-earnings tactical wakeup for MSFT on 2027-01-28T14:45:00Z alongside UNH on 2027-01-13T14:45:00Z.\n\n2026-12-22: US 10Y yield breached 5.009% while bipartisan remote GPU rental export curbs & an S&P credit rating cut hit NVDA (-4.86% to $134.56). MSFT held resiliently at $457.12 (+1.93% above 200-DMA). Screened Industrials/Financials: rejected chasing BRK-B at 25.6x fwd P/E near highs (better held via SXR8d_EQ zero-FX index weight) and placed UBER on WATCHING ($50 alert) after Red-Team uncovered +1% 9M26 US Rides stagnation and ~24% TTM FCF drop ($7.41B vs $9.76B FY25).",
       "due_at": null,
       "created_at": "2026-12-20T16:17:04.829670+00:00",
-      "updated_at": "2026-12-21T16:48:41.299203+00:00"
+      "updated_at": "2026-12-22T18:13:18.105555+00:00"
     }
   ],
   "upcoming_wakeups": [
     {
-      "id": 4,
-      "created_by_run_id": 7,
-      "wake_at_utc": "2026-12-22T14:45:00Z",
+      "id": 5,
+      "created_by_run_id": 16,
+      "wake_at_utc": "2026-12-23T14:45:00Z",
       "run_mode": "MARKET_SESSION",
       "priority": 1,
-      "objective": "EU+US cash-session overlap execution (Xetra & NASDAQ both OPEN): deploy ~94.5% unallocated EUR reserve into SXR8d_EQ (iShares Core S&P 500 UCITS ETF EUR Acc) at zero FX fee to eliminate cash drag, and verify MSFT 3.5% starter fill.",
+      "objective": "Deploy ~94.5% EUR reserve capital into Xetra-listed physical accumulating S&P 500 UCITS ETF (SXR8d_EQ) during live EU+US market overlap (14:45 UTC) on Wednesday Dec 23\u2014the final Xetra trading session before the Dec 24-27 Christmas exchange closure\u2014eliminating cash drag at zero FX fee.",
       "context_tickers": [
         "SXR8.DE",
         "MSFT",
@@ -381,7 +414,7 @@
       ],
       "status": "PENDING",
       "dispatched_at": null,
-      "created_at": "2026-12-21T16:48:41.300222+00:00"
+      "created_at": "2026-12-22T18:13:18.105183+00:00"
     },
     {
       "id": 1,
@@ -526,9 +559,137 @@
       "last_checked_at": null,
       "triggered_at": null,
       "created_at": "2026-12-21T16:48:41.406189+00:00"
+    },
+    {
+      "id": 8,
+      "created_by_run_id": 16,
+      "yf_symbol": "UBER",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 50.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "UBER capitulated to $50.00 (~11.4x fwd P/E): verify US Rides growth stability & SBC-adjusted FCF before considering 1.0% Red-Team-capped starter entry.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-05T18:13:18Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-22T18:13:18.191642+00:00"
     }
   ],
   "recent_runs": [
+    {
+      "id": 16,
+      "run_uid": "20261222T180957Z-855758dc",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "manual_tuesday_recovery",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 204784,
+      "output_tokens": 12402,
+      "cost_usd": 0.47066,
+      "summary_markdown": "Patient holding cycle (`trade_intents = []`) during live US market hours as portfolio net alpha expands to **+0.39%** (`99.94` Unit NAV vs. `99.56` S&P 500 Total Return). Our sole active carve-out, **Microsoft (`MSFT_US_EQ`, 3.45% NAV)**, proved resilient (`-0.36%` at `$457.12`, holding `+1.93%` above its rising `$448.46` 200-DMA) despite US 10Y Treasury yields breaching **5.01%** and semiconductor stocks selling off sharply (`NVDA -4.86%`, `AVGO -3.54%`) on an S&P credit rating cut for Nvidia and bipartisan Congressional export curbs targeting remote GPU rentals. Because Deutsche B\u00f6rse Xetra closed at `16:30 UTC` prior to this `18:09 UTC` trigger, we scheduled **Wakeup #5 (`2026-12-23T14:45:00Z`)** during tomorrow's live Xetra + NYSE/NASDAQ overlap\u2014the final European trading session before the Dec 24\u201327 Christmas closure\u2014to deploy our ~94.5% EUR reserve into physical accumulating S&P 500 UCITS ETF `SXR8d_EQ` at live spreads and zero FX friction. We also expanded non-AI sector coverage across Industrials and Financials (`UBER`, `UNP`, `BRK-B`), placing `UBER` on `WATCHING` (`<= $50.00` alert) after Red-Team scrutiny exposed +1% 9M26 US Rides stagnation and ~24% TTM FCF deceleration.",
+      "started_at": "2026-12-22T18:09:57.930664+00:00",
+      "finished_at": "2026-12-22T18:13:42.673931+00:00"
+    },
+    {
+      "id": 15,
+      "run_uid": "20261222T164811Z-8ce38c26",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "self_wakeup_4",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-22T16:48:11.411357+00:00",
+      "finished_at": "2026-12-22T16:48:19.503266+00:00"
+    },
+    {
+      "id": 14,
+      "run_uid": "20261222T161759Z-1c42c0a0",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "self_wakeup_4",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-22T16:17:59.907857+00:00",
+      "finished_at": "2026-12-22T16:18:08.277111+00:00"
+    },
+    {
+      "id": 13,
+      "run_uid": "20261222T154749Z-36ab8337",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "self_wakeup_4",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-22T15:47:49.137457+00:00",
+      "finished_at": "2026-12-22T15:47:57.114710+00:00"
+    },
+    {
+      "id": 12,
+      "run_uid": "20261222T151736Z-09025c67",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "self_wakeup_4",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-22T15:17:36.785326+00:00",
+      "finished_at": "2026-12-22T15:17:44.652956+00:00"
+    },
+    {
+      "id": 11,
+      "run_uid": "20261222T150158Z-b3393250",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "baseline_market_session",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-22T15:01:58.766164+00:00",
+      "finished_at": "2026-12-22T15:02:06.802483+00:00"
+    },
+    {
+      "id": 10,
+      "run_uid": "20261222T144619Z-d55450bc",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "self_wakeup_4",
+      "status": "FAILED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "",
+      "started_at": "2026-12-22T14:46:19.176074+00:00",
+      "finished_at": "2026-12-22T14:46:27.207189+00:00"
+    },
+    {
+      "id": 9,
+      "run_uid": "20261222T025022Z-c10094f6",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "schedule",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=29993.28 EUR, Bot Unit NAV=99.98 vs S&P 500=100.46 (Alpha=-0.48%).",
+      "started_at": "2026-12-22T02:50:22.755040+00:00",
+      "finished_at": "2026-12-22T02:50:24.546380+00:00"
+    },
     {
       "id": 8,
       "run_uid": "20261221T212114Z-1634a048",
@@ -629,6 +790,28 @@
     }
   ],
   "episodic_memories": [
+    {
+      "id": 7,
+      "run_id": 16,
+      "memory_type": "DECISION",
+      "related_tickers": "MSFT",
+      "title": "MARKET_SESSION cycle: No trades (patient hold)",
+      "summary": "Patient holding cycle (`trade_intents = []`) during live US market hours as portfolio net alpha expands to **+0.39%** (`99.94` Unit NAV vs. `99.56` S&P 500 Total Return). Our sole active carve-out, **Microsoft (`MSFT_US_EQ`, 3.45% NAV)**, proved resilient (`-0.36%` at `$457.12`, holding `+1.93%` above its rising `$448.46` 200-DMA) despite US 10Y Treasury yields breaching **5.01%** and semiconductor stocks selling off sharply (`NVDA -4.86%`, `AVGO -3.54%`) on an S&P credit rating cut for Nvidia and bipartisan Congressional export curbs targeting remote GPU rentals. Because Deutsche B\u00f6rse Xetra closed at `16:30 UTC` prior to this `18:09 UTC` trigger, we scheduled **Wakeup #5 (`2026-12-23T14:45:00Z`)** during tomorrow's live Xetra + NYSE/NASDAQ overlap\u2014the final European trading session before the Dec 24\u201327 Christmas closure\u2014to deploy our ~94.5% EUR reserve into physical accumulating S&P 500 UCITS ETF `SXR8d_EQ` at live spreads and zero FX friction. We also expanded non-AI sector coverage across Industrials and Financials (`UBER`, `UNP`, `BRK-B`), placing `UBER` on `WATCHING` (`<= $50.00` alert) after Red-Team scrutiny exposed +1% 9M26 US Rides stagnation and ~24% TTM FCF deceleration.\nNext focus: 1. **Priority 1 \u2014 Pre-Christmas EUR Reserve Deployment (`Wakeup #5` at `2026-12-23T14:45:00Z`)**: Execute ~94.5% NAV allocation into Xetra-listed `SXR8d_EQ` (`SXR8.DE`) during live EU+US overlap tomorrow (Wednesday Dec 23), ensuring zero cash drag over the Dec 24\u201327 European exchange holiday closure while maintaining our ~2.0% cash buffer.\n2. **Priority 2 \u2014 Zero-Token Price Alert Surveillance**: Let armed conditional price alerts monitor disciplined margin-of-safety entry zones without LLM polling\u2014`GOOGL <= $270.00` (2.5% approved starter), `NVDA <= $125.00` (post-credit-cut capitulation), `SPGI <= $430.00` (200-DMA compounder pullback), `BKNG <= $140.00`, `UNH <= $325.00`, `CRM <= $140.00`, and newly added `UBER <= $50.00`.\n3. **Priority 3 \u2014 Q1 2027 Earnings Catalyst Readiness (Task #3)**: Execute post-earnings tactical checks via **Wakeup #1 (`2027-01-13T14:45:00Z`)** for `UNH` Q4 FY26 and **Wakeup #3 (`2027-01-28T14:45:00Z`)** for `MSFT` Q2 FY27 / hyperscaler 2027 CapEx guidance.",
+      "importance_score": 0.45,
+      "created_at": "2026-12-22T18:13:42.243910+00:00",
+      "score": 0.0
+    },
+    {
+      "id": 6,
+      "run_id": 16,
+      "memory_type": "COUNTERFACTUAL",
+      "related_tickers": "BRK-B,NVDA,SXR8.DE,UBER",
+      "title": "Avoided NVDA Credit-Cut Selloff (-4.9%) & Caught UBER TTM FCF / US Rides (+1%) Mirage via Red-Team",
+      "summary": "On 2026-12-22 (US 10Y yield breaching 5.01%), two discipline checks proved high-value: (1) Holding NVDA on WATCHING ($125 alert) avoided a -4.86% single-day drop ($134.56) triggered by an S&P credit rating downgrade and Congressional remote GPU rental export curbs. (2) Screening oversold UBER ($60.66, RSI 26.3, 13.8x fwd P/E) looked optically cheap on FY25 GAAP FCF ($9.76B), but Red-Team verification exposed that TTM FCF has fallen ~24% to ~$7.41B (~4.4% true owner yield ex-$1.8B+ SBC) while core US Rides (69% of segment profit) stalled at +1% growth in 9M 2026 ahead of Waymo/Tesla scaling. Placed UBER on WATCHING ($50 alert, <=1% cap) and scheduled Wakeup for 2026-12-23T14:45:00Z to deploy EUR reserve into SXR8d_EQ on the final Xetra session before the Dec 24-27 Christmas closure.",
+      "importance_score": 0.85,
+      "created_at": "2026-12-22T18:13:18.105735+00:00",
+      "score": 0.0
+    },
     {
       "id": 5,
       "run_id": 7,
