@@ -673,6 +673,8 @@ async def run_cycle(
     )
 
     with RunLock(config.lock_path):
+        if wakeup_id is not None:
+            repo.update_wakeup_status(wakeup_id, "DISPATCHED")
         run_id = repo.start_agent_run(
             run_uid=run_uid,
             run_mode=run_mode,

@@ -198,3 +198,30 @@ async def test_red_team_resilience_fails_closed_on_503_spike(
     assert review.verdict == "REJECT"
     assert review.recommended_max_weight_pct == 0.0
     assert in_t == 0 and out_t == 0 and cost == 0.0
+
+
+def test_stale_config_toml_migration_and_zero_token_failure_budget(tmp_path: Path) -> None:
+    from warrenbot.config import load_config
+
+    wb_home = tmp_path / "wb_home"
+    wb_home.mkdir()
+    (wb_home / "config.toml").write_text(
+        '[strategy]\nparking_etf_t212_ticker = "5SPYl_EQ"\n\n'
+        '[llm]\nprimary_fallbacks = ["google:gemini-4-neon", "google:gemini-4-helium"]\n'
+        'fast_fallbacks = ["google:gemini-3.8-flash"]\n',
+        encoding="utf-8",
+    )
+    cfg = load_config(home_dir=wb_home, workspace_dir=tmp_path)
+    assert cfg.strategy.parking_etf_t212_ticker == "SXR8d_EQ"
+    assert cfg.llm.primary_fallbacks == [
+        "google:gemini-4-neon",
+        "google:gemini-4-hydrogen",
+        "google:gemini-4-helium",
+    ]
+    assert cfg.llm.fast_fallbacks[0] == "google:gemini-4-hydrogen"
+
+    repo = StateRepository(cfg.db_path)
+    rid = repo.start_agent_run("r_fail", "MARKET_SESSION", started_at="2026-12-22T15:00:00+00:00")
+    repo.finish_agent_run(rid, "FAILED", input_tokens=0, cost_usd=0.0, error_message="429 spend cap")
+    usage = repo.get_today_llm_usage(utc_date_prefix="2026-12-22")
+    assert usage["llm_runs"] == 0

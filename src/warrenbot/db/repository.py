@@ -516,7 +516,9 @@ class StateRepository:
                     COALESCE(SUM(cost_usd), 0.0) AS total_cost_usd,
                     MAX(started_at) AS last_started_at
                 FROM agent_runs
-                WHERE started_at LIKE ? AND run_mode != 'SNAPSHOT_ONLY'
+                WHERE started_at LIKE ?
+                  AND run_mode != 'SNAPSHOT_ONLY'
+                  AND (status != 'FAILED' OR input_tokens > 0 OR cost_usd > 0)
                 """,
                 (f"{prefix}%",),
             ).fetchone()

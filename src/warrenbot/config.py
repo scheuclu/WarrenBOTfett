@@ -408,6 +408,19 @@ def load_config(
 
     cfg = AppConfig(home_dir=resolved_home, db_file=default_db, secrets=secrets, **raw)
 
+    # Auto-upgrade deprecated defaults in pre-existing ~/.warrenbotfett/config.toml files
+    if cfg.strategy.parking_etf_t212_ticker == "5SPYl_EQ":
+        cfg.strategy.parking_etf_t212_ticker = "SXR8d_EQ"
+    if "google:gemini-4-hydrogen" not in cfg.llm.primary_fallbacks:
+        idx = (
+            cfg.llm.primary_fallbacks.index("google:gemini-4-neon") + 1
+            if "google:gemini-4-neon" in cfg.llm.primary_fallbacks
+            else 0
+        )
+        cfg.llm.primary_fallbacks.insert(idx, "google:gemini-4-hydrogen")
+    if "google:gemini-4-hydrogen" not in cfg.llm.fast_fallbacks:
+        cfg.llm.fast_fallbacks.insert(0, "google:gemini-4-hydrogen")
+
     if os.environ.get("WARRENBOT_DRY_RUN", "").lower() in {"1", "true", "yes"}:
         cfg.risk.dry_run = True
     if env_mode := os.environ.get("WARRENBOT_BROKER_ENV"):
