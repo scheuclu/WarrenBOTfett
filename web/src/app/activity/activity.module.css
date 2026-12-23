@@ -82,14 +82,17 @@
   font-weight: 400;
 }
 
+/* Sessions close together get a row each, below the line that the first one sits on. */
 .track {
+  --line-at: 26px;
+  --row-height: 28px;
   position: relative;
-  height: 52px;
+  height: calc(2 * var(--line-at) + (var(--rows) - 1) * var(--row-height));
   /* Quarter-day rules, so the hours above can be read all the way down. */
   background:
     repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) 0 25%),
     linear-gradient(90deg, var(--line) 1px, transparent 0),
-    linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat;
+    linear-gradient(var(--line), var(--line)) 0 var(--line-at) / 100% 1px no-repeat;
 }
 .market {
   position: absolute;
@@ -100,7 +103,7 @@
 .check,
 .failure {
   position: absolute;
-  top: 50%;
+  top: var(--line-at);
 }
 .check {
   width: 3px;
@@ -127,12 +130,12 @@
 /* The dot sits on the minute; the time hangs beside it. */
 .mark {
   position: absolute;
-  top: 50%;
+  top: calc(var(--line-at) + var(--row) * var(--row-height));
   padding-left: calc(var(--size) / 2 + 7px);
   translate: 0 -50%;
   font-size: var(--text-s);
   font-weight: 600;
-  line-height: 32px;
+  line-height: var(--row-height);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -191,8 +194,8 @@
   }
   /* The track is too short for labels here. The cards below say the time. */
   .mark {
-    width: var(--size);
-    height: 32px;
+    width: var(--row-height);
+    height: var(--row-height);
     padding: 0;
     translate: -50% -50%;
   }

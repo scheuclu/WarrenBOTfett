@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * Marks its element `data-seen="false"` until it scrolls into view, for CSS to
  * animate from. Without JavaScript, or if already on screen, nothing is hidden.
  */
-export function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
+export function Reveal({ children, className, style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = ref.current;
@@ -24,7 +24,7 @@ export function Reveal({ children, className }: { children: React.ReactNode; cla
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} style={style}>
       {children}
     </div>
   );
