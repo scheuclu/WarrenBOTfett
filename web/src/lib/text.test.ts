@@ -11,6 +11,11 @@ test("a sentence does not end at vs.", () => {
   assert.equal(firstSentences("Up to 99.94 vs. 99.56 for the index. Then more.", 1), "Up to 99.94 vs. 99.56 for the index.");
 });
 
+test("a sentence does not end inside a ticker", () => {
+  assert.equal(firstSentences("Bought the fund (`SXR8.DE`) today. Then more.", 1), "Bought the fund (SXR8.DE) today.");
+  assert.equal(firstSentences("It said \"wait.\" Then more.", 1), "It said \"wait.\"");
+});
+
 test("an opening adds sentences until there is enough to read", () => {
   assert.equal(opening("Short. Also short. The end.", 12), "Short. Also short.");
   assert.equal(opening("Only this.", 500), "Only this.");

@@ -32,7 +32,7 @@ from warrenbot.db.repository import (
     ThesisRecord,
 )
 from warrenbot.db.schema import RunLock, checkpoint_db
-from warrenbot.execution.executor import ExecutionReport, OrderExecutor
+from warrenbot.execution.executor import ExecutionReport, OrderExecutor, describe_differences
 from warrenbot.execution.risk_gate import (
     RiskEvaluationBatch,
     RiskGatekeeper,
@@ -63,7 +63,10 @@ class PositionReviewNote(BaseModel):
 
 class AgentCycleDecision(BaseModel):
     executive_summary: str = Field(
-        description="Concise executive summary of portfolio posture, key findings, and actions taken this cycle."
+        description=(
+            "Concise executive summary of portfolio posture, key findings, and the trades you propose. "
+            "Orders are sent after you finish and can still fail, so write 'Plan to buy ...', never 'Bought ...'."
+        )
     )
     market_and_benchmark_commentary: str = Field(
         description="Assessment of macro regime and current attribution/alpha vs. the S&P 500 Total Return benchmark."
@@ -128,6 +131,7 @@ You are **WarrenBOTfett v2**, a stateful, long-horizon autonomous equity investo
    - Prefer `arm_conditional_price_alert` (e.g., wake me up ONLY if `MSFT <= 395.0` entry target or `NVDA <= 112.0` thesis review) so the Mac Mini monitors prices at zero LLM cost.
    - Use `schedule_self_wakeup` for known calendar catalysts (e.g., 15 minutes after NYSE open the morning after a portfolio holding's earnings release, or to verify a limit order before market close).
 6. **Market Hours Discipline**: Never submit a `MARKET` order for a US stock when NYSE/NASDAQ regular hours (09:30-16:00 ET) are closed; either place a `LIMIT` order with a disciplined price or schedule a wakeup during regular US market hours.
+7. **Orders Come After You**: Your `trade_intents` are checked and sent only once you have finished, and Trading 212 rejects a single order worth more than about 95% of free cash, so larger BUYs are scaled down to fit. A memory that says an order failed or was blocked means that trade did not happen, whatever the rest of it says.
 """
 
 
@@ -887,6 +891,14 @@ async def run_cycle(
                     run_id=run_id,
                     run_uid=run_uid,
                 )
+
+                # The summary was written before the orders were sent. Put what turned out differently first,
+                # because later briefings only quote the start of a memory.
+                if differences := describe_differences(risk_batch, exec_report):
+                    gap = "\n\n" if "\n" in decision.executive_summary else " "
+                    decision = decision.model_copy(
+                        update={"executive_summary": f"{differences}{gap}{decision.executive_summary}"}
+                    )
 
                 # Record automatic cycle decision memory
                 traded_tickers = [r.plan.yf_symbol for r in exec_report.results]

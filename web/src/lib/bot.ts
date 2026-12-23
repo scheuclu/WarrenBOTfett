@@ -47,6 +47,13 @@ export const isSession = (run: Run) => run.status === "COMPLETED" && !isSnapshot
 
 const NOT_PLACED = new Set(["FAILED", "REJECTED", "CANCELLED", "DRY_RUN", "SKIPPED_DUPLICATE_IDEMPOTENCY"]);
 export const wasPlaced = (order: Order) => !NOT_PLACED.has(order.status);
+export const hasFailed = (order: Order) => order.status === "FAILED" || order.status === "REJECTED";
+
+/** "Bought", or "Tried to buy" if it never went through. */
+export function tradeVerb(order: Order): string {
+  if (wasPlaced(order)) return order.side === "BUY" ? "Bought" : "Sold";
+  return order.side === "BUY" ? "Tried to buy" : "Tried to sell";
+}
 
 /** The export has no run id on orders, so match on the run's time window. */
 export function ordersInRun(run: Run, orders: Order[]): Order[] {
@@ -88,7 +95,8 @@ export function runTitle(run: Run, orders: Order[], data: Pick<Dashboard, "these
   if (run.status === "FAILED") return `${modeLabel(run.run_mode)} failed`;
   if (run.status === "RUNNING") return `${modeLabel(run.run_mode)} in progress`;
   if (isSnapshot(run)) return "Valuation";
-  const placed = ordersInRun(run, orders).filter(wasPlaced);
+  const own = ordersInRun(run, orders);
+  const placed = own.filter(wasPlaced);
   if (placed.length > 0) {
     const verbs = placed.map(
       (order, i) =>
@@ -98,6 +106,9 @@ export function runTitle(run: Run, orders: Order[], data: Pick<Dashboard, "these
     if (verbs.length > 3) return `Placed ${verbs.length} trades`;
     return `${verbs.slice(0, -1).join(", ")} and ${verbs[verbs.length - 1]}`;
   }
+  const failed = own.filter(hasFailed);
+  if (failed.length === 1) return `${tradeVerb(failed[0])} ${companyName(failed[0].t212_ticker, data)}, but the order failed`;
+  if (failed.length > 1) return `Tried ${failed.length} trades, but the orders failed`;
   if (run.run_mode === "DEEP_RESEARCH") return "Went deep on research";
   if (run.run_mode === "TACTICAL_CHECK") return "Checked in, made no trades";
   return "Held still, made no trades";
@@ -157,18 +168,14 @@ export type Chapter = { key: string; at: string; title: string; text: string; ru
 
 /** What has happened with a company, newest first. A trade stands in for the session that made it. */
 export function chapters(file: CompanyFile, data: Dashboard): Chapter[] {
-  const trades = file.orders.map((order): Chapter => {
-    const verb = order.side === "BUY" ? "Bought" : "Sold";
-    const tried = order.side === "BUY" ? "Tried to buy" : "Tried to sell";
-    return {
-      key: `o${order.id}`,
-      at: order.created_at,
-      title: `${wasPlaced(order) ? verb : tried} ${quantity(order.quantity)} shares for ${money(order.requested_notional_ccy, data.analytics.account_ccy)}`,
-      text: order.reasoning,
-      run: runForOrder(order, data.recent_runs),
-      order,
-    };
-  });
+  const trades = file.orders.map((order): Chapter => ({
+    key: `o${order.id}`,
+    at: order.created_at,
+    title: `${tradeVerb(order)} ${quantity(order.quantity)} shares for ${money(order.requested_notional_ccy, data.analytics.account_ccy)}`,
+    text: order.reasoning,
+    run: runForOrder(order, data.recent_runs),
+    order,
+  }));
   const traded = new Set(trades.map((trade) => trade.run?.id));
   const sessions = file.sessions
     .filter((run) => !traded.has(run.id))

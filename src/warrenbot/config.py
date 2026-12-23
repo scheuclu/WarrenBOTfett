@@ -66,6 +66,10 @@ class RiskConfig(BaseModel):
     max_sector_weight_pct: float = 35.0
     max_single_order_pct: float = 10.0
     min_trade_notional_eur: float = 25.0
+    max_order_pct_of_free_cash: float = Field(
+        default=95.0,
+        description="Trading 212 rejects a single order worth more than about this share of free cash.",
+    )
     min_rebalance_delta_pct: float = 1.5
     max_daily_turnover_pct: float = 25.0
     max_daily_loss_circuit_breaker_pct: float = 4.0
