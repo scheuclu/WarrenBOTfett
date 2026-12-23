@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-23T15:36:37.133894+00:00",
+  "generated_at_utc": "2026-12-23T16:06:33.767301+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 14360.42,
-    "total_unrealized_pnl_ccy": -39.11,
+    "invested_market_value_ccy": 29003.17,
+    "total_unrealized_pnl_ccy": -33.38,
     "position_count": 2
   },
   "analytics": {
@@ -14,14 +14,14 @@
     "latest_date": "2026-12-23",
     "days_tracked": 4,
     "account_ccy": "EUR",
-    "total_nav": 29959.32,
-    "free_cash": 15598.61,
-    "cash_weight_pct": 52.07,
-    "bot_unit_nav": 99.8644,
-    "sp500_unit_nav": 100.3213,
-    "bot_cumulative_return_pct": -0.136,
-    "sp500_cumulative_return_pct": 0.321,
-    "cumulative_alpha_pct": -0.457,
+    "total_nav": 29965.05,
+    "free_cash": 961.68,
+    "cash_weight_pct": 3.21,
+    "bot_unit_nav": 99.8835,
+    "sp500_unit_nav": 100.3068,
+    "bot_cumulative_return_pct": -0.117,
+    "sp500_cumulative_return_pct": 0.307,
+    "cumulative_alpha_pct": -0.423,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
     "bot_sharpe": null,
@@ -29,10 +29,10 @@
     "bot_sortino": null,
     "beta_vs_sp500": null,
     "information_ratio": null,
-    "bot_max_drawdown_pct": -0.136,
+    "bot_max_drawdown_pct": -0.117,
     "sp500_max_drawdown_pct": -0.476,
-    "avg_cash_weight_pct": 86.28,
-    "today_bot_return_pct": -0.089
+    "avg_cash_weight_pct": 74.07,
+    "today_bot_return_pct": -0.07
   },
   "equity_curve": [
     {
@@ -61,11 +61,11 @@
     },
     {
       "date": "2026-12-23",
-      "bot_unit_nav": 99.8644,
-      "sp500_unit_nav": 100.3213,
-      "alpha_pct": -0.457,
-      "total_nav": 29959.32,
-      "free_cash": 15598.61
+      "bot_unit_nav": 99.8835,
+      "sp500_unit_nav": 100.3068,
+      "alpha_pct": -0.423,
+      "total_nav": 29965.05,
+      "free_cash": 961.68
     }
   ],
   "latest_positions": [
@@ -77,14 +77,14 @@
       "instrument_type": "ETF",
       "currency": "EUR",
       "category": "S&P 500 Core ETF",
-      "quantity": 17.939,
-      "averagePrice": 744.21985618,
-      "currentPrice": 742.83,
-      "market_value_ccy": 13325.63,
-      "cost_basis_ccy": 13350.56,
-      "ppl": -24.93,
-      "pnl_pct": -0.19,
-      "weight_pct": 44.48
+      "quantity": 37.66,
+      "averagePrice": 743.1622411,
+      "currentPrice": 742.65,
+      "market_value_ccy": 27968.2,
+      "cost_basis_ccy": 27987.49,
+      "ppl": -19.29,
+      "pnl_pct": -0.07,
+      "weight_pct": 93.34
     },
     {
       "ticker": "MSFT_US_EQ",
@@ -96,11 +96,11 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 456.11,
-      "market_value_ccy": 1034.79,
-      "cost_basis_ccy": 1048.97,
-      "ppl": -14.18,
-      "pnl_pct": -1.35,
+      "currentPrice": 456.24,
+      "market_value_ccy": 1034.97,
+      "cost_basis_ccy": 1049.06,
+      "ppl": -14.09,
+      "pnl_pct": -1.34,
       "weight_pct": 3.45
     }
   ],
@@ -610,7 +610,7 @@
         202.45,
         205.09,
         202.61,
-        204.15
+        203.74
       ]
     },
     "BKNG": {
@@ -1118,7 +1118,7 @@
         148.21,
         153.22,
         151.25,
-        152.19
+        152.35
       ]
     },
     "CRM": {
@@ -1626,7 +1626,7 @@
         159.24,
         157.66,
         155.35,
-        153.48
+        153.17
       ]
     },
     "GOOGL": {
@@ -2134,7 +2134,7 @@
         279.92,
         282.49,
         290.16,
-        288.14
+        287.68
       ]
     },
     "MSFT": {
@@ -2642,7 +2642,7 @@
         439.2,
         452.15,
         458.76,
-        455.42
+        456.2
       ]
     },
     "NVDA": {
@@ -3150,7 +3150,7 @@
         137.77,
         141.22,
         141.44,
-        134.97
+        136.06
       ]
     },
     "SPGI": {
@@ -3658,7 +3658,7 @@
         453.98,
         461.33,
         465.43,
-        470.73
+        470.79
       ]
     },
     "UBER": {
@@ -4166,7 +4166,7 @@
         58.93,
         59.83,
         60.42,
-        60.96
+        61.08
       ]
     },
     "UNH": {
@@ -4674,7 +4674,7 @@
         349.16,
         347.28,
         348.73,
-        348.75
+        348.1
       ]
     },
     "SXR8.DE": {
@@ -5182,7 +5182,7 @@
         699.12,
         722.78,
         737.56,
-        742.06
+        742.62
       ]
     }
   },
@@ -5509,21 +5509,6 @@
   ],
   "upcoming_wakeups": [
     {
-      "id": 7,
-      "created_by_run_id": 21,
-      "wake_at_utc": "2026-12-23T16:05:00Z",
-      "run_mode": "TACTICAL_CHECK",
-      "priority": 4,
-      "objective": "Final pre-Christmas Xetra close check (25 mins before 16:30 UTC close): confirm fill of the 14,650 EUR SXR8d_EQ top-up order (bringing total invested to ~96.8% NAV ahead of Dec 24-27 EU market closure). Do not trade if filled; only intervene if order failed/blocked.",
-      "context_tickers": [
-        "SXR8.DE",
-        "MSFT"
-      ],
-      "status": "PENDING",
-      "dispatched_at": null,
-      "created_at": "2026-12-23T15:36:26.920470+00:00"
-    },
-    {
       "id": 1,
       "created_by_run_id": 3,
       "wake_at_utc": "2027-01-13T14:45:00Z",
@@ -5685,6 +5670,20 @@
     }
   ],
   "recent_runs": [
+    {
+      "id": 22,
+      "run_uid": "20261223T160606Z-b4118b50",
+      "run_mode": "TACTICAL_CHECK",
+      "trigger_source": "self_wakeup_7",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-helium",
+      "input_tokens": 42075,
+      "output_tokens": 4580,
+      "cost_usd": 0.009059,
+      "summary_markdown": "Pre-Christmas Xetra close check (2026-12-23 16:06 UTC, ~24 mins before 16:30 UTC close) confirmed complete fill of the SXR8d_EQ reserve top-up order. SXR8d_EQ increased from 17.9390 to 37.6600 shares (+19.7210 shares; avgPx 743.16 EUR; value 27,968.20 EUR = 93.34% NAV) with 0.00 EUR blocked in orders. Combined with MSFT_US_EQ (2.4210 shares; 1,034.97 EUR = 3.45% NAV), total invested stands at 29,003.17 EUR (96.79% NAV) and free cash at 961.68 EUR (3.21% NAV) ahead of the Dec 24-27 EU market closure. Per the tactical objective, no orders are proposed (trade_intents = []); patient holding is optimal.",
+      "started_at": "2026-12-23T16:06:06.900684+00:00",
+      "finished_at": "2026-12-23T16:06:33.709522+00:00"
+    },
     {
       "id": 21,
       "run_uid": "20261223T153553Z-c735f1f9",
@@ -6003,6 +6002,28 @@
     }
   ],
   "episodic_memories": [
+    {
+      "id": 14,
+      "run_id": 22,
+      "memory_type": "DECISION",
+      "related_tickers": "MSFT,SXR8.DE",
+      "title": "TACTICAL_CHECK cycle: No trades (patient hold)",
+      "summary": "Pre-Christmas Xetra close check (2026-12-23 16:06 UTC, ~24 mins before 16:30 UTC close) confirmed complete fill of the SXR8d_EQ reserve top-up order. SXR8d_EQ increased from 17.9390 to 37.6600 shares (+19.7210 shares; avgPx 743.16 EUR; value 27,968.20 EUR = 93.34% NAV) with 0.00 EUR blocked in orders. Combined with MSFT_US_EQ (2.4210 shares; 1,034.97 EUR = 3.45% NAV), total invested stands at 29,003.17 EUR (96.79% NAV) and free cash at 961.68 EUR (3.21% NAV) ahead of the Dec 24-27 EU market closure. Per the tactical objective, no orders are proposed (trade_intents = []); patient holding is optimal.\nNext focus: No new alerts or wakeups needed today; existing zero-token price alerts (#1-#8, expiring Jan 3-5, 2027) cleanly guard disciplined pullback entries across MSFT ($440), GOOGL ($270), SPGI ($430), UNH ($325), BKNG ($140), UBER ($50), CRM ($140), and NVDA ($125). Post-earnings scheduled wakeups remain active for UNH on 2027-01-13T14:45:00Z (Wakeup #1) and MSFT/META on 2027-01-28T14:45:00Z (Wakeup #3). Priority research backlog Task #3 (Q1 2027 Earnings Calendar Prep for UNH, MSFT, GOOGL) carries forward into the post-holiday cycle. Recorded episodic memory #13 confirming the completed SXR8d_EQ reserve deployment.",
+      "importance_score": 0.45,
+      "created_at": "2026-12-23T16:06:33.104421+00:00",
+      "score": 0.0
+    },
+    {
+      "id": 13,
+      "run_id": 22,
+      "memory_type": "DECISION",
+      "related_tickers": "MSFT,SXR8.DE",
+      "title": "Pre-Christmas Xetra Check: SXR8d_EQ Top-Up Confirmed Filled (96.79% Invested)",
+      "summary": "Final pre-Christmas Xetra close check (2026-12-23 16:06 UTC, ~24 min before 16:30 UTC close) confirmed complete fill of the SXR8d_EQ reserve top-up order: position increased from 17.9390 to 37.6600 shares (+19.7210 shares, avgPx 743.16 EUR, value 27,968.20 EUR = 93.34% NAV), with 0.00 EUR blocked in orders. Combined with MSFT_US_EQ (2.4210 shares, 1,034.97 EUR = 3.45% NAV), total invested stands at 29,003.17 EUR (96.79% NAV) and free cash at 961.68 EUR (3.21% NAV) ahead of the Dec 24-27 EU market closure. No trades submitted (trade_intents = []).",
+      "importance_score": 0.65,
+      "created_at": "2026-12-23T16:06:25.353776+00:00",
+      "score": 0.0
+    },
     {
       "id": 12,
       "run_id": 21,
