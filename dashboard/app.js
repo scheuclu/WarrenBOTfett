@@ -407,8 +407,8 @@ function renderDashboard(data) {
   const tasks = data.research_tasks || [];
   const wakeups = data.upcoming_wakeups || [];
   const alerts = data.armed_alerts || [];
-  const runs = data.recent_runs || [];
-  const orders = data.recent_orders || [];
+  const runs = (data.recent_runs || []).slice(0, 20);
+  const orders = (data.recent_orders || []).slice(0, 30);
   const memories = data.episodic_memories || [];
 
   // Topbar status chips
