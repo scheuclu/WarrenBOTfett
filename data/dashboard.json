@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-23T16:06:33.767301+00:00",
+  "generated_at_utc": "2026-12-23T21:20:50.812992+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 29003.17,
-    "total_unrealized_pnl_ccy": -33.38,
+    "invested_market_value_ccy": 29014.04,
+    "total_unrealized_pnl_ccy": -22.44,
     "position_count": 2
   },
   "analytics": {
@@ -14,14 +14,14 @@
     "latest_date": "2026-12-23",
     "days_tracked": 4,
     "account_ccy": "EUR",
-    "total_nav": 29965.05,
+    "total_nav": 29975.99,
     "free_cash": 961.68,
     "cash_weight_pct": 3.21,
-    "bot_unit_nav": 99.8835,
-    "sp500_unit_nav": 100.3068,
-    "bot_cumulative_return_pct": -0.117,
-    "sp500_cumulative_return_pct": 0.307,
-    "cumulative_alpha_pct": -0.423,
+    "bot_unit_nav": 99.92,
+    "sp500_unit_nav": 100.9684,
+    "bot_cumulative_return_pct": -0.08,
+    "sp500_cumulative_return_pct": 0.968,
+    "cumulative_alpha_pct": -1.048,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
     "bot_sharpe": null,
@@ -29,10 +29,10 @@
     "bot_sortino": null,
     "beta_vs_sp500": null,
     "information_ratio": null,
-    "bot_max_drawdown_pct": -0.117,
+    "bot_max_drawdown_pct": -0.08,
     "sp500_max_drawdown_pct": -0.476,
     "avg_cash_weight_pct": 74.07,
-    "today_bot_return_pct": -0.07
+    "today_bot_return_pct": -0.034
   },
   "equity_curve": [
     {
@@ -61,10 +61,10 @@
     },
     {
       "date": "2026-12-23",
-      "bot_unit_nav": 99.8835,
-      "sp500_unit_nav": 100.3068,
-      "alpha_pct": -0.423,
-      "total_nav": 29965.05,
+      "bot_unit_nav": 99.92,
+      "sp500_unit_nav": 100.9684,
+      "alpha_pct": -1.048,
+      "total_nav": 29975.99,
       "free_cash": 961.68
     }
   ],
@@ -79,12 +79,12 @@
       "category": "S&P 500 Core ETF",
       "quantity": 37.66,
       "averagePrice": 743.1622411,
-      "currentPrice": 742.65,
-      "market_value_ccy": 27968.2,
+      "currentPrice": 742.7,
+      "market_value_ccy": 27970.08,
       "cost_basis_ccy": 27987.49,
-      "ppl": -19.29,
-      "pnl_pct": -0.07,
-      "weight_pct": 93.34
+      "ppl": -17.41,
+      "pnl_pct": -0.06,
+      "weight_pct": 93.31
     },
     {
       "ticker": "MSFT_US_EQ",
@@ -96,18 +96,17 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 456.24,
-      "market_value_ccy": 1034.97,
-      "cost_basis_ccy": 1049.06,
-      "ppl": -14.09,
-      "pnl_pct": -1.34,
-      "weight_pct": 3.45
+      "currentPrice": 460.5,
+      "market_value_ccy": 1043.96,
+      "cost_basis_ccy": 1048.99,
+      "ppl": -5.03,
+      "pnl_pct": -0.48,
+      "weight_pct": 3.48
     }
   ],
   "price_history": {
     "ADBE": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -360,7 +359,6 @@
         "2026-12-23"
       ],
       "closes": [
-        352.42,
         352.98,
         353.8,
         353.16,
@@ -610,12 +608,11 @@
         202.45,
         205.09,
         202.61,
-        203.74
+        205.06
       ]
     },
     "BKNG": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -868,7 +865,6 @@
         "2026-12-23"
       ],
       "closes": [
-        217.57,
         217.86,
         217.61,
         217.65,
@@ -1118,12 +1114,11 @@
         148.21,
         153.22,
         151.25,
-        152.35
+        151.22
       ]
     },
     "CRM": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -1376,7 +1371,6 @@
         "2026-12-23"
       ],
       "closes": [
-        263.43,
         265.26,
         266.08,
         266.23,
@@ -1626,12 +1620,11 @@
         159.24,
         157.66,
         155.35,
-        153.17
+        153.8
       ]
     },
     "GOOGL": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -1884,7 +1877,6 @@
         "2026-12-23"
       ],
       "closes": [
-        314.35,
         314.09,
         313.51,
         313.56,
@@ -2134,12 +2126,11 @@
         279.92,
         282.49,
         290.16,
-        287.68
+        289.42
       ]
     },
     "MSFT": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -2392,7 +2383,6 @@
         "2026-12-23"
       ],
       "closes": [
-        486.85,
         488.02,
         487.71,
         487.1,
@@ -2642,12 +2632,11 @@
         439.2,
         452.15,
         458.76,
-        456.2
+        460.21
       ]
     },
     "NVDA": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -2900,7 +2889,6 @@
         "2026-12-23"
       ],
       "closes": [
-        189.21,
         188.61,
         190.53,
         188.22,
@@ -3150,12 +3138,11 @@
         137.77,
         141.22,
         141.44,
-        136.06
+        140.81
       ]
     },
     "SPGI": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -3408,7 +3395,6 @@
         "2026-12-23"
       ],
       "closes": [
-        496.82,
         497.39,
         500.9,
         501.51,
@@ -3658,12 +3644,11 @@
         453.98,
         461.33,
         465.43,
-        470.79
+        468.76
       ]
     },
     "UBER": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -3916,7 +3901,6 @@
         "2026-12-23"
       ],
       "closes": [
-        80.97,
         81.15,
         81.26,
         81.5,
@@ -4166,12 +4150,11 @@
         58.93,
         59.83,
         60.42,
-        61.08
+        61.22
       ]
     },
     "UNH": {
       "dates": [
-        "2025-12-23",
         "2025-12-24",
         "2025-12-26",
         "2025-12-29",
@@ -4424,7 +4407,6 @@
         "2026-12-23"
       ],
       "closes": [
-        324.8,
         327.58,
         331.83,
         328.94,
@@ -4674,7 +4656,7 @@
         349.16,
         347.28,
         348.73,
-        348.1
+        346.31
       ]
     },
     "SXR8.DE": {
@@ -5182,7 +5164,7 @@
         699.12,
         722.78,
         737.56,
-        742.62
+        742.7
       ]
     }
   },
@@ -5539,6 +5521,28 @@
       "created_at": "2026-12-21T16:48:41.300393+00:00"
     }
   ],
+  "regular_sessions": [
+    {
+      "trigger_source": "baseline_market_session",
+      "run_mode": "MARKET_SESSION",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "time_utc": "15:00"
+    },
+    {
+      "trigger_source": "baseline_weekly_research",
+      "run_mode": "DEEP_RESEARCH",
+      "weekdays": [
+        6
+      ],
+      "time_utc": "16:00"
+    }
+  ],
   "armed_alerts": [
     {
       "id": 1,
@@ -5670,6 +5674,20 @@
     }
   ],
   "recent_runs": [
+    {
+      "id": 23,
+      "run_uid": "20261223T212048Z-bf645bae",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "baseline_snapshot",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=29975.99 EUR, Bot Unit NAV=99.92 vs S&P 500=100.97 (Alpha=-1.05%).",
+      "started_at": "2026-12-23T21:20:48.600294+00:00",
+      "finished_at": "2026-12-23T21:20:50.758699+00:00"
+    },
     {
       "id": 22,
       "run_uid": "20261223T160606Z-b4118b50",
