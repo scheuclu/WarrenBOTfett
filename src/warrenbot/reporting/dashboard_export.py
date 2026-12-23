@@ -232,6 +232,7 @@ def export_dashboard_bundle(
         "theses": [t.model_dump(mode="json") for t in theses],
         "research_tasks": [t.model_dump(mode="json") for t in tasks],
         "upcoming_wakeups": [w.model_dump(mode="json") for w in wakeups],
+        "regular_sessions": config.scheduler.regular_sessions(),
         "armed_alerts": [a.model_dump(mode="json") for a in alerts],
         "recent_runs": sanitized_runs,
         "recent_orders": sanitized_orders,

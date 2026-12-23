@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -70,6 +70,32 @@ def test_pulse_dispatcher_conditional_alert_wakeup_and_budget_guard(tmp_path: Pa
     assert res_blocked.dispatched is None
     assert any("cost ceiling reached" in n for n in res_blocked.notes)
     assert repo.get_wakeup(wid2).status == "PENDING"  # type: ignore[union-attr]
+
+
+def test_published_schedule_is_what_the_scheduler_starts(tmp_path: Path) -> None:
+    """The website tells visitors when the next session is, from `regular_sessions()`."""
+    cfg = AppConfig(home_dir=tmp_path)
+    started: list[tuple[str, str, int, str]] = []
+    now = datetime(2026, 12, 14, tzinfo=UTC)  # a Monday
+
+    def _fake_dispatch(_cfg: AppConfig, payload: DispatchPayload) -> tuple[bool, str]:
+        if payload.run_mode != "SNAPSHOT_ONLY":
+            started.append(
+                (payload.trigger_source, payload.run_mode, now.weekday(), now.strftime("%H:%M"))
+            )
+        return True, "OK"
+
+    pulse = PulseDispatcher(cfg, StateRepository(cfg.db_path), dispatch_fn=_fake_dispatch)
+    for _ in range(7 * 24 * 12):
+        pulse.tick(now_utc=now)
+        now += timedelta(minutes=5)
+
+    published = [
+        (s["trigger_source"], s["run_mode"], weekday, s["time_utc"])
+        for s in cfg.scheduler.regular_sessions()
+        for weekday in s["weekdays"]
+    ]
+    assert sorted(started) == sorted(published)
 
 
 @pytest.mark.asyncio
@@ -160,6 +186,7 @@ async def test_end_to_end_run_cycle_with_test_model_and_dashboard_export(
     parsed = json.loads(raw_dash)
     assert parsed["analytics"]["bot_unit_nav"] == 100.0
     assert len(parsed["recent_runs"]) == 1
+    assert parsed["regular_sessions"] == cfg.scheduler.regular_sessions()
     assert len(parsed["episodic_memories"]) == 1
 
 
