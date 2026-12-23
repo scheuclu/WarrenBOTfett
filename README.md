@@ -2,6 +2,8 @@
 
 <img src="WarrenBOTfet.jpeg" alt="WarrenBOTfett" width="38%"/>
 
+**See how it is doing: [warrenbotfett.vercel.app](https://warrenbotfett.vercel.app)**
+
 **WarrenBOTfett v2** is a stateful, self-scheduling, long-horizon autonomous equity investor operating on **Trading 212** (`v0` Public API) and benchmarked rigorously against the **S&P 500 Total Return Index**.
 
 It executes via **GitHub Actions on a self-hosted Mac Mini runner**, encrypting all credentials with **SOPS + `age`** (`secrets.sops.yaml` — zero plaintext `.env` files) and versioning its durable cognitive memory, living investment theses, multi-day research plans, and conditional price alerts in **`data/warrenbot.db` under Git LFS** (automatically checkpointed, committed, and pushed after every run).
@@ -27,7 +29,7 @@ It executes via **GitHub Actions on a self-hosted Mac Mini runner**, encrypting 
 - **Adversarial Red-Team & Deterministic Python Risk Gatekeeper**:
   - Proposed buys above 3% NAV face an independent **Devil's Advocate (`RedTeamReview`)** critic before reaching a hard Python `RiskGatekeeper` enforcing position/sector caps, market-hours checks, sell-before-buy settlement sequencing, and order idempotency.
 - **Public Website (`web/`)**:
-  - A Next.js app that shows the score against the S&P 500, a page for every thesis and every session, and the current plan. See [`web/README.md`](web/README.md).
+  - A Next.js app at [warrenbotfett.vercel.app](https://warrenbotfett.vercel.app) that shows the score against the S&P 500, a page for every thesis and every session, and the current plan. See [`web/README.md`](web/README.md).
 - **Zero-Cost Static Dashboard**:
   - Auto-exports sanitized telemetry (`dashboard/data/dashboard.json`) and publishes a static Chart.js terminal dashboard (`dashboard/index.html`) to **GitHub Pages (`gh-pages`)**.
 
