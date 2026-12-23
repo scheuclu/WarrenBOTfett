@@ -99,6 +99,15 @@ const wakeup = z.object({
   status: z.string(),
 });
 
+/** A session the bot's scheduler starts every week, on top of the alarms the bot sets itself. */
+const regularSession = z.object({
+  trigger_source: z.string(),
+  run_mode: z.string(),
+  /** 0 is Monday. */
+  weekdays: z.array(z.number()),
+  time_utc: z.string(),
+});
+
 const alert = z.object({
   id: z.number(),
   created_by_run_id: nullableNumber,
@@ -163,6 +172,8 @@ export const dashboardSchema = z.object({
   theses: z.array(thesis),
   research_tasks: z.array(researchTask),
   upcoming_wakeups: z.array(wakeup),
+  /** Missing in files exported before the bot started publishing its schedule. */
+  regular_sessions: z.array(regularSession).default([]),
   armed_alerts: z.array(alert),
   recent_runs: z.array(run),
   recent_orders: z.array(order),
@@ -176,5 +187,6 @@ export type Thesis = z.infer<typeof thesis>;
 export type Run = z.infer<typeof run>;
 export type Order = z.infer<typeof order>;
 export type Wakeup = z.infer<typeof wakeup>;
+export type RegularSession = z.infer<typeof regularSession>;
 export type Alert = z.infer<typeof alert>;
 export type EquityPoint = z.infer<typeof equityPoint>;

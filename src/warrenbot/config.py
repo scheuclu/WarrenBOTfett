@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import tomllib
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import tomli_w
 from pydantic import BaseModel, Field, SecretStr
@@ -116,6 +116,23 @@ class SchedulerConfig(BaseModel):
         default=6, ge=0, le=6, description="0=Monday .. 6=Sunday"
     )
     weekly_deep_research_utc: str = "16:00"
+
+    def regular_sessions(self) -> list[dict[str, Any]]:
+        """The LLM sessions `PulseDispatcher.tick` starts every week. Weekdays: 0=Monday .. 6=Sunday."""
+        return [
+            {
+                "trigger_source": "baseline_market_session",
+                "run_mode": "MARKET_SESSION",
+                "weekdays": [0, 1, 2, 3, 4],
+                "time_utc": self.daily_market_session_utc,
+            },
+            {
+                "trigger_source": "baseline_weekly_research",
+                "run_mode": "DEEP_RESEARCH",
+                "weekdays": [self.weekly_deep_research_weekday],
+                "time_utc": self.weekly_deep_research_utc,
+            },
+        ]
 
 
 class ReportingConfig(BaseModel):

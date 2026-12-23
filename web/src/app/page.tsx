@@ -7,7 +7,7 @@ import { Race } from "@/components/race";
 import { SessionCard } from "@/components/session-card";
 import { Waiting } from "@/components/waiting";
 import { isOut, isOwned, isSession } from "@/lib/bot";
-import { getDashboard } from "@/lib/data";
+import { getDashboard, getNextSession } from "@/lib/data";
 import { day, dayTime, money } from "@/lib/format";
 import { toRace } from "@/lib/race";
 import { cashSentence, standingText } from "@/lib/standing";
@@ -22,7 +22,7 @@ export default async function Home() {
   const data = await getDashboard();
   const { analytics, equity_curve } = data;
   const currency = analytics.account_ccy;
-  const next = data.upcoming_wakeups.find((wakeup) => wakeup.status === "PENDING");
+  const next = await getNextSession();
   const latest = data.recent_runs.find(isSession);
   const waiting = data.theses.filter((thesis) => !isOwned(thesis) && !isOut(thesis));
 
@@ -52,7 +52,7 @@ export default async function Home() {
         {next ? (
           <section>
             <h2>What it does next</h2>
-            <NextSession wakeup={next} title={<Countdown at={next.wake_at_utc} />} when={dayTime(next.wake_at_utc)} />
+            <NextSession session={next} title={<Countdown at={next.wake_at_utc} />} when={dayTime(next.wake_at_utc)} />
           </section>
         ) : null}
       </div>

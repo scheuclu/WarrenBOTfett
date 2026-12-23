@@ -89,6 +89,17 @@ test("the price chart zooms, scrubs, and comes back", async ({ page }) => {
   expect(errors.get(page)).toEqual([]);
 });
 
+for (const width of [390, 1280]) {
+  test(`no dot on the timeline covers another at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/activity");
+    for (const dot of await page.locator('main a[href^="#session-"]').all()) {
+      await dot.click({ trial: true, timeout: 2_000 });
+      await dot.click({ trial: true, timeout: 2_000, position: { x: 2, y: 14 } });
+    }
+  });
+}
+
 test("a dot on the timeline leads to its session", async ({ page }) => {
   await page.goto("/activity");
   const dot = page.locator('main a[href^="#session-"]').first();

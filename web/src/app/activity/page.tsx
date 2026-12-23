@@ -6,10 +6,12 @@ import { Page } from "@/components/page";
 import { Reveal } from "@/components/reveal";
 import { SessionCard } from "@/components/session-card";
 import { type DiaryDay, diary, isSession, wasPlaced } from "@/lib/bot";
-import { getDashboard } from "@/lib/data";
+import { getDashboard, getNextSession } from "@/lib/data";
 import { dayNumber, money, monthLong, plural, time, weekday } from "@/lib/format";
+import { hangsLeft, lanes } from "@/lib/lanes";
 import { partOfDay, tradingHours } from "@/lib/market";
-import type { Dashboard, Run, Wakeup } from "@/lib/schema";
+import type { Planned } from "@/lib/next";
+import type { Dashboard } from "@/lib/schema";
 import inner from "../inner.module.css";
 import s from "./activity.module.css";
 
@@ -24,7 +26,7 @@ const at = (iso: string) => `${(partOfDay(iso) * 100).toFixed(2)}%`;
 export default async function Activity() {
   const data = await getDashboard();
   const sessions = data.recent_runs.filter(isSession);
-  const next = data.upcoming_wakeups.find((wakeup) => wakeup.status === "PENDING");
+  const next = await getNextSession();
   const priciest = Math.max(...sessions.map((run) => run.cost_usd), 0.01);
 
   const days = diary(data.recent_runs);
@@ -38,7 +40,7 @@ export default async function Activity() {
       <div className={`wrap ${inner.head}`}>
         <h1>What it has been doing</h1>
         <p className={inner.lede}>
-          The bot decides for itself when to work. It wakes up, weighs its options, trades or holds still, and sets its own alarm for next time.
+          The bot looks at its portfolio every weekday and does deeper research once a week. When it wants to check something in between, it sets its own alarm. Each time it either trades or holds still.
         </p>
       </div>
 
@@ -97,9 +99,12 @@ export default async function Activity() {
   );
 }
 
-function Day({ day, data, next, priciest }: { day: DiaryDay; data: Dashboard; next?: Wakeup; priciest: number }) {
+function Day({ day, data, next, priciest }: { day: DiaryDay; data: Dashboard; next?: Planned; priciest: number }) {
   const market = tradingHours(day.date);
   const failed = day.failures.length;
+  // The planned session comes last, after those that have happened.
+  const starts = [...day.sessions.map((run) => run.started_at), ...(next ? [next.wake_at_utc] : [])];
+  const rows = lanes(starts.map(partOfDay));
   return (
     <li className={s.day}>
       <h2 className={s.date}>
@@ -109,7 +114,7 @@ function Day({ day, data, next, priciest }: { day: DiaryDay; data: Dashboard; ne
           <span className="quiet">{monthLong(day.date)}</span>
         </span>
       </h2>
-      <Reveal className={s.track}>
+      <Reveal className={s.track} style={{ "--rows": Math.max(1, ...rows.map((row) => row + 1)) } as React.CSSProperties}>
         {market ? (
           <i className={s.market} style={{ left: `${market[0] * 100}%`, right: `${100 - market[1] * 100}%` }} />
         ) : null}
@@ -119,11 +124,13 @@ function Day({ day, data, next, priciest }: { day: DiaryDay; data: Dashboard; ne
         {day.failures.map((run) => (
           <i key={run.id} className={s.failure} style={{ left: at(run.started_at) }} title={`Failed, ${time(run.started_at)}`} />
         ))}
-        {day.sessions.map((run) => (
-          <Mark key={run.id} run={run} size={14 + 14 * Math.sqrt(run.cost_usd / priciest)} />
+        {day.sessions.map((run, i) => (
+          <a key={run.id} href={`#session-${run.id}`} {...mark(run.started_at, rows[i], 14 + 14 * Math.sqrt(run.cost_usd / priciest))}>
+            <span>{time(run.started_at)}</span>
+          </a>
         ))}
         {next ? (
-          <span className={s.mark} data-next="true" style={{ left: at(next.wake_at_utc), "--size": "22px" } as React.CSSProperties}>
+          <span data-next="true" {...mark(next.wake_at_utc, rows[rows.length - 1], 22)}>
             <span>{time(next.wake_at_utc)}</span>
           </span>
         ) : null}
@@ -131,7 +138,7 @@ function Day({ day, data, next, priciest }: { day: DiaryDay; data: Dashboard; ne
 
       <div className={s.entries}>
         {next ? (
-          <NextSession wakeup={next} title={`Next session at ${time(next.wake_at_utc)}`} />
+          <NextSession session={next} title={`Next session at ${time(next.wake_at_utc)}`} />
         ) : null}
         {day.sessions.map((run) => (
           <SessionCard key={run.id} run={run} data={data} />
@@ -151,15 +158,11 @@ function Day({ day, data, next, priciest }: { day: DiaryDay; data: Dashboard; ne
   );
 }
 
-function Mark({ run, size }: { run: Run; size: number }) {
-  return (
-    <a
-      href={`#session-${run.id}`}
-      className={s.mark}
-      data-side={partOfDay(run.started_at) > 0.9 ? "left" : undefined}
-      style={{ left: at(run.started_at), "--size": `${size.toFixed(1)}px` } as React.CSSProperties}
-    >
-      <span>{time(run.started_at)}</span>
-    </a>
-  );
+/** Where and how large a session's dot is. */
+function mark(iso: string, row: number, size: number) {
+  return {
+    className: s.mark,
+    "data-side": hangsLeft(partOfDay(iso)) ? "left" : undefined,
+    style: { left: at(iso), "--row": row, "--size": `${size.toFixed(1)}px` } as React.CSSProperties,
+  };
 }

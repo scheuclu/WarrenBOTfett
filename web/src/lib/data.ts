@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { cacheLife } from "next/cache";
 import { connection } from "next/server";
 import { cache } from "react";
+import { nextSession, type Planned } from "./next";
 import { type Dashboard, dashboardSchema } from "./schema";
 
 const DASHBOARD_URL =
@@ -30,6 +31,13 @@ export async function getDashboard(): Promise<Dashboard> {
   // Below 300, `stale` would also keep pages out of the prefetched shell.
   cacheLife({ stale: 300, revalidate: 300, expire: 60 * 60 * 24 * 30 });
   return dashboardSchema.parse(await load());
+}
+
+/** Depends on the time as well as the data, so it is worked out afresh as often. */
+export async function getNextSession(): Promise<Planned | undefined> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 300, expire: 60 * 60 * 24 * 30 });
+  return nextSession(await getDashboard(), Date.now());
 }
 
 /** Once per request, shared by the page and its metadata. */
