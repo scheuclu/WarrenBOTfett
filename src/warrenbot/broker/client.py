@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import time
 from typing import Any
 
@@ -31,6 +32,14 @@ class Trading212APIError(RuntimeError):
         super().__init__(f"Trading212 HTTP {status_code}: {message} {body}".strip())
         self.status_code = status_code
         self.body = body
+
+    @property
+    def reason(self) -> str:
+        """What Trading 212 says went wrong, such as "Insufficient funds"."""
+        try:
+            return str(json.loads(self.body)["detail"])
+        except (ValueError, KeyError, TypeError):
+            return f"HTTP {self.status_code}"
 
 
 # Minimum spacing (seconds) derived from Trading 212's v0 OpenAPI 429 specifications

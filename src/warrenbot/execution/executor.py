@@ -13,7 +13,12 @@ from warrenbot.broker.models import Order, UnifiedAccountSnapshot
 from warrenbot.broker.universe import UniverseManager
 from warrenbot.config import AppConfig
 from warrenbot.db.repository import StateRepository
-from warrenbot.execution.risk_gate import ApprovedOrderPlan, RiskGatekeeper, _floor_to_step
+from warrenbot.execution.risk_gate import (
+    ApprovedOrderPlan,
+    RiskEvaluationBatch,
+    RiskGatekeeper,
+    _floor_to_step,
+)
 
 
 class ExecutedOrderResult(BaseModel):
@@ -22,11 +27,32 @@ class ExecutedOrderResult(BaseModel):
     status: str
     t212_order_id: int | None = None
     error: str | None = None
+    failure_reason: str | None = None
 
 
 class ExecutionReport(BaseModel):
     results: list[ExecutedOrderResult] = Field(default_factory=list)
     skipped_reasons: list[str] = Field(default_factory=list)
+
+
+def describe_differences(risk_batch: RiskEvaluationBatch, execution: ExecutionReport) -> str:
+    """Say which proposed trades did not happen or were changed, and why. Empty if none were."""
+    failed = [
+        f"The order to {r.plan.side.lower()} {r.plan.quantity:g} {r.plan.yf_symbol} failed ({r.failure_reason})."
+        for r in execution.results
+        if r.status == "FAILED"
+    ]
+    skipped = [f"{reason}." for reason in execution.skipped_reasons]
+    blocked = [
+        f"The risk rules blocked {r.intent.action} on {r.intent.ticker} ({r.reason.rstrip('.')})."
+        for r in risk_batch.rejected
+    ]
+    changed = [
+        f"The order to {r.plan.side.lower()} {r.plan.yf_symbol} was changed before it was sent ({'; '.join(r.plan.notes)})."
+        for r in execution.results
+        if r.status != "FAILED" and r.plan.notes
+    ]
+    return " ".join([*failed, *skipped, *blocked, *changed])
 
 
 class OrderExecutor:
@@ -142,8 +168,16 @@ class OrderExecutor:
                 raw_response={"error": str(exc)},
             )
             return ExecutedOrderResult(
-                plan=plan, client_order_uid=uid, status="FAILED", error=str(exc)
+                plan=plan,
+                client_order_uid=uid,
+                status="FAILED",
+                error=str(exc),
+                failure_reason=exc.reason,
             )
+
+    def _spendable(self, cash: float) -> float:
+        """The most a single BUY may cost: the broker's limit, less 0.5% for FX and price moves."""
+        return max(0.0, cash * self.config.risk.max_order_pct_of_free_cash / 100.0 * 0.995)
 
     async def execute_batch(
         self,
@@ -184,14 +218,20 @@ class OrderExecutor:
 
         # 2. If reserve_mode == 'sp500_etf_parking' and active stock BUYs exceed available_cash,
         #    automatically trim the S&P 500 parking ETF (if held and its exchange is open).
-        total_buy_need = sum(p.estimated_notional_ccy for p in buys) * 1.005  # 0.5% FX/slippage buffer
-        min_buffer_ccy = account.total_equity * (self.config.strategy.min_cash_buffer_pct / 100.0)
+        #    Buying more of the parking ETF is never a reason to sell it.
         parking_tkr = self.config.strategy.parking_etf_t212_ticker
+        stock_buys = sum(
+            p.estimated_notional_ccy for p in buys if p.t212_ticker.upper() != parking_tkr.upper()
+        )
+        min_buffer_ccy = account.total_equity * (self.config.strategy.min_cash_buffer_pct / 100.0)
+        # Leave 0.5% for FX and price moves plus the cash buffer, or more if the broker's limit needs it.
+        cash_needed = max(stock_buys * 1.005 + min_buffer_ccy, stock_buys / self._spendable(1.0))
         if (
             self.config.strategy.reserve_mode == "sp500_etf_parking"
-            and total_buy_need + min_buffer_ccy > available_cash
+            and stock_buys > 0
+            and cash_needed > available_cash
         ):
-            shortfall = (total_buy_need + min_buffer_ccy) - available_cash
+            shortfall = cash_needed - available_cash
             parking_pos = next(
                 (p for p in account.positions if p.ticker.upper() == parking_tkr.upper()),
                 None,
@@ -233,9 +273,9 @@ class OrderExecutor:
                         elif self.config.risk.dry_run:
                             available_cash += trim_plan.estimated_notional_ccy
 
-        # 3. Execute BUY orders within available free cash (leaving a 0.5% market-order FX/price buffer)
+        # 3. Execute BUY orders within the share of free cash the broker accepts
         for plan in buys:
-            spendable = max(0.0, available_cash * 0.995)
+            spendable = self._spendable(available_cash)
             if plan.estimated_notional_ccy > spendable:
                 if spendable < self.config.risk.min_trade_notional_eur:
                     report.skipped_reasons.append(
@@ -256,7 +296,10 @@ class OrderExecutor:
                     update={
                         "quantity": scaled_qty,
                         "estimated_notional_ccy": round(spendable, 2),
-                        "notes": [*plan.notes, "Scaled down to fit available free cash"],
+                        "notes": [
+                            *plan.notes,
+                            f"Scaled down to {spendable:.2f} {account.currency} to fit available free cash",
+                        ],
                     }
                 )
 
