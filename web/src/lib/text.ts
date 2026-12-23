@@ -34,8 +34,8 @@ export function firstSentences(markdown: string, count: number): string {
   const sentences: string[] = [];
   for (const { segment } of segmenter.segment(plainText(markdown))) {
     const previous = sentences.at(-1);
-    // The segmenter treats the dot in "vs." as a full stop.
-    if (previous && /\b(vs|approx|est|incl)\.\s*$/.test(previous)) sentences[sentences.length - 1] += segment;
+    // The segmenter treats the dots in "vs." and "SXR8.DE" as full stops.
+    if (previous && /\b(vs|approx|est|incl)\.\s*$|\S$/.test(previous)) sentences[sentences.length - 1] += segment;
     else sentences.push(segment);
   }
   return sentences.slice(0, count).join("").trim();

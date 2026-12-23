@@ -10,7 +10,7 @@ import { Prose } from "@/components/prose";
 import { Seal } from "@/components/seal";
 import { Status } from "@/components/status";
 import { Trade } from "@/components/trade";
-import { companiesIn, findSession, isOut, isOwned, isSession, modeLabel, ordersInRun, runTitle, slug } from "@/lib/bot";
+import { companiesIn, findSession, hasFailed, isOut, isOwned, isSession, modeLabel, ordersInRun, runTitle, slug } from "@/lib/bot";
 import { getDashboard, getDashboardWith } from "@/lib/data";
 import { compact, day, duration, money, time } from "@/lib/format";
 import { quoteOf } from "@/lib/levels";
@@ -61,6 +61,8 @@ export default async function RunPage({ params }: Props) {
   const took = duration(run.started_at, run.finished_at);
   const model = run.model_used?.split(":").pop();
   const summary = (run.summary_markdown ?? "").trim();
+  // The bot used to sum up before its orders were sent, so some summaries claim trades that failed.
+  const unaware = orders.some(hasFailed) && !/\bfailed\b/i.test(summary);
   // Most summaries are one long block. If the bot did lay it out, keep its layout.
   const [lead, ...rest] = summary.includes("\n") ? [] : [opening(summary), ...paragraphs(plainText(summary).slice(opening(summary).length))];
 
@@ -92,6 +94,7 @@ export default async function RunPage({ params }: Props) {
           />
           <div className={s.report} data-aside={companies.length > 0}>
             <div className={s.words}>
+              {unaware ? <p className={s.note}>The bot wrote this before it knew that its order had failed.</p> : null}
               {lead ? (
                 <>
                   <p className={s.lead}>{lead}</p>

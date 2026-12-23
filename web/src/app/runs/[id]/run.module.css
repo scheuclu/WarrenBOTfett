@@ -43,6 +43,13 @@
   font-size: var(--text-l);
   line-height: 1.5;
 }
+.words > .note {
+  margin-bottom: 1.2em;
+  padding-left: 16px;
+  border-left: 3px solid var(--bot);
+  color: var(--ink);
+  font-weight: 580;
+}
 .words b {
   color: var(--ink);
   font-weight: 580;
