@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#eff3f3, #08171c);
+  --panel: light-dark(#fbfcfc, #0d1f26);
+  --raised: light-dark(#e3eaea, #14292f);
+  --ink: light-dark(#0b2229, #e4edee);
+  --ink-soft: light-dark(#2b4249, #c0cfd3);
+  --ink-2: light-dark(#4b6168, #93a9af);
+  --line: light-dark(#d0dbdc, #1e343c);
+
+  /* Two hues, one meaning each: the bot, and the index it is racing. */
+  --bot: light-dark(#007ea0, #2fa6c0);
+  --index: light-dark(#e4541b, #e8663a);
+
+  /* The only type sizes on the site. src/lib/type-scale.test.ts keeps it that way. */
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-title: clamp(2.25rem, 4.6vw, 3.75rem);
+  --text-hero: clamp(3rem, 7.9vw, 7rem);
+
+  --radius: 20px;
+  --shadow: light-dark(rgb(11 34 41 / 0.07), rgb(0 0 0 / 0.35));
+
+  --gutter: clamp(20px, 5vw, 72px);
+  --page: 1240px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --font: var(--font-mona), "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --text-hero: clamp(3rem, 15.4vw, 5.5rem);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-m);
+  line-height: 1.6;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: 112%;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-title);
+  font-weight: 560;
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+
+h2 {
+  font-size: var(--text-xl);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+
+h3 {
+  font-size: var(--text-l);
+  font-weight: 560;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 160ms;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bot);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--bot) 28%, transparent);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.quiet {
+  color: var(--ink-2);
+}
+
+/* A raised surface. For instruments and things you can open, not for every paragraph. */
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 40px -28px var(--shadow);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Page and theme transitions ---------- */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page) {
+  animation: page-out 140ms ease-in both;
+}
+::view-transition-new(.page) {
+  animation: page-in 420ms var(--ease) 90ms both;
+}
+
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  height: 100%;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

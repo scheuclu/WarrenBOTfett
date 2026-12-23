@@ -1,0 +1,116 @@
+.note {
+  margin-top: 8px;
+  max-width: 40rem;
+}
+.board {
+  margin-top: 24px;
+  overflow: hidden;
+}
+.board li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 13rem) minmax(0, 1fr) 6rem 6rem 6rem;
+  align-items: center;
+  column-gap: 20px;
+  padding: 14px clamp(16px, 2.4vw, 32px);
+  text-align: right;
+  text-decoration: none;
+  transition: background 200ms;
+}
+a.row:hover {
+  background: color-mix(in srgb, var(--raised) 55%, transparent);
+}
+.head {
+  padding-block: 14px 10px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.head .name {
+  grid-column: 1 / 3;
+}
+.name,
+.head .spark {
+  text-align: left;
+}
+.name b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.status {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.row:not(.head) .spark {
+  height: 46px;
+}
+.now {
+  color: var(--ink-soft);
+}
+.gap {
+  font-weight: 600;
+}
+.head .gap,
+.head .now {
+  color: inherit;
+  font-weight: 400;
+}
+
+[data-priced="false"] .row {
+  grid-template-columns: 52px minmax(0, 1fr) 6rem;
+}
+[data-priced="false"] :is(.spark, .now, .gap) {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .head {
+    display: none;
+  }
+  .board li:first-child {
+    border-top: 0;
+  }
+  .row {
+    grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+    row-gap: 12px;
+    text-align: left;
+  }
+  .name {
+    grid-column: 2 / 4;
+  }
+  [data-priced="false"] .row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+  }
+  [data-priced="false"] .name {
+    grid-column: 2;
+  }
+  [data-priced="false"] .target {
+    grid-column: 3;
+  }
+  .row:not(.head) .spark {
+    grid-column: 4;
+    height: 40px;
+  }
+  .now {
+    grid-column: 2;
+  }
+  .now::before,
+  .target::before,
+  .gap::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-2);
+    font-size: var(--text-s);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 480px) {
+  .alarm {
+    display: none;
+  }
+}

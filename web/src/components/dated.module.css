@@ -1,0 +1,46 @@
+.item {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+}
+.leaf {
+  display: grid;
+  align-content: start;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--raised);
+  font-size: var(--text-l);
+  font-stretch: 112%;
+  font-weight: 560;
+  line-height: 36px;
+  text-align: center;
+}
+.leaf span {
+  background: var(--ink);
+  color: var(--panel);
+  font-size: var(--text-s);
+  font-stretch: 100%;
+  line-height: 22px;
+}
+.leaf[data-open="true"] {
+  background: none;
+  align-content: center;
+  border: 1.5px dashed var(--line);
+  color: var(--ink-2);
+}
+.what {
+  align-self: center;
+}
+.what h3 {
+  font-size: var(--text-m);
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.what p {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  line-height: 1.5;
+}

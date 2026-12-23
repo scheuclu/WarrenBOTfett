@@ -1,0 +1,152 @@
+.first {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.market,
+.leans,
+.folds {
+  margin-top: 24px;
+}
+.folds {
+  overflow: hidden;
+}
+.market > p {
+  padding: clamp(18px, 2.2vw, 28px) clamp(16px, 1.8vw, 24px);
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 56px clamp(20px, 3vw, 40px);
+}
+.split h2 {
+  margin-bottom: 24px;
+}
+.leans {
+  margin-top: 0;
+  padding: 0 26px 6px;
+}
+.scale,
+.leans dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10.5rem;
+  column-gap: 28px;
+}
+.scale {
+  padding-block: 14px 10px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.scale span {
+  grid-area: 1 / 2;
+}
+.scale span:nth-child(2) {
+  text-align: center;
+}
+.scale span:last-child {
+  text-align: right;
+}
+.leans dl > div {
+  align-items: center;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+.leans dt {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.note {
+  grid-column: 1;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  line-height: 1.45;
+}
+.meter {
+  position: relative;
+  grid-area: 1 / 2 / span 2;
+  height: 20px;
+  margin-inline: 8px;
+  /* A rule with a tick at each of the five stops. */
+  background:
+    linear-gradient(var(--line), var(--line)) 0 50% / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px calc(25% - 0.5px)) 0 50% / 100% 10px no-repeat;
+}
+.meter i {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border: 3px solid var(--panel);
+  border-radius: 50%;
+  outline: 2px solid var(--bot);
+  outline-offset: -2px;
+  background: var(--bot);
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+  max-width: 74ch;
+}
+.steps li {
+  position: relative;
+  padding-left: 30px;
+}
+.steps li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 5px;
+}
+.steps li[data-done="true"]::before {
+  border-color: var(--bot);
+  background: var(--bot);
+}
+.steps li[data-done="true"]::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 5.5px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--panel);
+  border-width: 0 2px 2px 0;
+  rotate: 42deg;
+}
+.steps b {
+  font-weight: 580;
+}
+.found {
+  margin: 24px 0 8px;
+  color: var(--ink);
+  font-size: var(--text-m);
+  font-stretch: 100%;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .leans {
+    padding-inline: 18px;
+  }
+  .scale,
+  .leans dl > div {
+    grid-template-columns: minmax(0, 1fr) 7.5rem;
+    column-gap: 18px;
+  }
+  .scale span:nth-child(2) {
+    visibility: hidden;
+  }
+}

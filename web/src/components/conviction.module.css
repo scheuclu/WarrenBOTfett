@@ -1,0 +1,15 @@
+.meter {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+}
+.meter i {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+}
+.meter i[data-on="true"] {
+  border-color: var(--bot);
+  background: var(--bot);
+}

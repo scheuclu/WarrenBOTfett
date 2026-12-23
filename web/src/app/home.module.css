@@ -1,0 +1,20 @@
+.section {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px clamp(20px, 3vw, 40px);
+}
+.pair > section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+}
+@media (max-width: 860px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+

@@ -1,0 +1,21 @@
+.prose {
+  max-width: 66ch;
+  line-height: 1.65;
+}
+.prose > * + * {
+  margin-top: 1em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose strong {
+  font-weight: 620;
+}
+.figure {
+  white-space: nowrap;
+}

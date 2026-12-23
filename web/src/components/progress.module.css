@@ -1,0 +1,22 @@
+.ring {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+}
+.done {
+  stroke: var(--bot);
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.ring[data-complete="true"] circle {
+  fill: var(--bot);
+  stroke: var(--bot);
+}
+.ring path {
+  stroke: var(--panel);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

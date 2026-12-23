@@ -1,0 +1,27 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.status::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+}
+.status[data-kind="owned"]::before {
+  border-color: var(--bot);
+  background: var(--bot);
+}
+.status[data-kind="ready"]::before {
+  border-color: var(--bot);
+  background: linear-gradient(90deg, var(--bot) 50%, transparent 50%);
+}
+.status[data-kind="out"]::before {
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(var(--ink-2), var(--ink-2)) center / 100% 1.5px no-repeat;
+}

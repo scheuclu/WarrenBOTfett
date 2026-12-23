@@ -1,0 +1,103 @@
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  column-gap: 28px;
+  padding-block: 22px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+  font-stretch: 112%;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.face {
+  border-radius: 50%;
+  background: var(--raised);
+  object-fit: cover;
+  transition: transform 420ms var(--ease);
+}
+.brand:hover .face {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.link {
+  position: relative;
+  padding: 8px 12px;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: var(--text-m);
+  transition: color 160ms;
+}
+.link:hover,
+.link[aria-current] {
+  color: var(--ink);
+}
+.link::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 3px;
+  height: 2px;
+  background: var(--bot);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms var(--ease);
+}
+.link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.toggle svg {
+  transition: transform 520ms var(--ease);
+}
+.toggle:hover svg {
+  transform: rotate(24deg);
+}
+:root[data-theme="dark"] .toggle svg {
+  transform: rotate(180deg);
+}
+:root[data-theme="dark"] .toggle:hover svg {
+  transform: rotate(204deg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .toggle svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    row-gap: 10px;
+    padding-block: 16px 10px;
+  }
+  .nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-inline: -10px;
+  }
+  .link {
+    padding-inline: 10px;
+  }
+  .link::after {
+    inset-inline: 10px;
+  }
+}

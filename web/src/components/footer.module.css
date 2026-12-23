@@ -1,0 +1,13 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 40px;
+  margin-top: clamp(80px, 12vw, 160px);
+  padding-block: 28px 44px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.footer p:first-child {
+  flex: 1 1 26rem;
+  max-width: 34rem;
+}

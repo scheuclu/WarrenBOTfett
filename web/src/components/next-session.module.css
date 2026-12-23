@@ -1,0 +1,23 @@
+.card {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 26px 22px 22px;
+  border: 1.5px dashed color-mix(in srgb, var(--ink-2) 45%, transparent);
+  border-radius: var(--radius);
+}
+.when {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.task {
+  max-width: 68ch;
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+@media (max-width: 860px) {
+  .card {
+    padding: 18px;
+    gap: 14px;
+  }
+}

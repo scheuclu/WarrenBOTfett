@@ -1,0 +1,201 @@
+.hero {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) minmax(0, 23rem);
+  align-items: center;
+  gap: 12px clamp(20px, 2.6vw, 36px);
+  padding-top: clamp(12px, 2vw, 28px);
+}
+.back {
+  grid-column: 1 / -1;
+  justify-self: start;
+  font-size: var(--text-s);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+}
+.summary {
+  color: var(--ink-soft);
+}
+
+.board {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.strip {
+  border-top: 1px solid var(--line);
+}
+
+.argument {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 24px;
+  overflow: hidden;
+}
+.side {
+  padding: clamp(22px, 2.8vw, 36px);
+}
+.side + .side {
+  border-left: 1px solid var(--line);
+}
+.side h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* A plus and a minus, drawn in the same line weight as the charts. */
+.side h3::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--sign), var(--sign)) center / 12px 2px no-repeat,
+    linear-gradient(var(--sign), var(--sign)) center / 2px var(--upright) no-repeat,
+    var(--disc);
+}
+.side[data-side="for"] {
+  --disc: var(--bot);
+  --sign: var(--panel);
+  --upright: 12px;
+}
+.side[data-side="against"] {
+  --disc: var(--ink);
+  --sign: var(--panel);
+  --upright: 0;
+}
+.side p {
+  margin-top: 14px;
+  color: var(--ink-soft);
+}
+.side b {
+  color: var(--ink);
+  font-weight: 580;
+}
+.ruling {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  background: var(--raised);
+}
+.ruling > * {
+  padding: clamp(20px, 2.2vw, 28px) clamp(22px, 2.8vw, 36px);
+}
+.decision {
+  font-size: var(--text-xl);
+  font-stretch: 112%;
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+.source {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px clamp(32px, 5vw, 72px);
+}
+.pair h2 {
+  margin-bottom: 24px;
+}
+.agenda {
+  display: grid;
+  gap: 22px;
+}
+
+.story {
+  margin-top: 24px;
+}
+.story li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 44rem);
+  gap: 0 56px;
+  padding-bottom: 36px;
+}
+/* The thread, then the knot. */
+.story li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: -14px;
+  left: calc(11rem + 27px);
+  border-left: 1.5px solid var(--line);
+}
+.story li::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: calc(11rem + 21px);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--ground);
+}
+.story li[data-trade="true"]::after {
+  border-color: var(--bot);
+  background: var(--bot);
+}
+.when {
+  color: var(--ink-2);
+  line-height: 1.75rem;
+}
+.story h3 {
+  line-height: 1.75rem;
+}
+.story h3 a {
+  text-decoration-color: transparent;
+}
+.story h3 a:hover {
+  text-decoration-color: currentColor;
+}
+.story h3 + p {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .summary {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .argument,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side + .side {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+  .ruling > * + * {
+    padding-top: 0;
+  }
+  .story li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 34px;
+  }
+  .story li:not(:last-child)::before {
+    left: 6px;
+  }
+  .story li::after {
+    left: 0;
+  }
+  .when {
+    font-size: var(--text-s);
+  }
+}

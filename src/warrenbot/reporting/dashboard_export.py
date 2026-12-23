@@ -12,6 +12,7 @@ from warrenbot.config import AppConfig
 from warrenbot.db.memory import MemoryStore
 from warrenbot.db.repository import StateRepository
 from warrenbot.db.schema import connect_db
+from warrenbot.reporting.price_history import refresh_price_history
 
 
 def _classify_holding_category(ticker: str, name: str, inst_type: str, sector: str) -> str:
@@ -143,8 +144,9 @@ def export_dashboard_bundle(
     tasks = repo.list_research_tasks(limit=25)
     wakeups = repo.list_wakeups(statuses=["PENDING", "DISPATCHED"], limit=15)
     alerts = repo.list_conditional_alerts(statuses=["ARMED"])
-    runs = repo.list_recent_runs(limit=20)
-    orders = repo.list_recent_orders(limit=30)
+    # The website gives every run its own URL, so keep enough history for shared links to survive.
+    runs = repo.list_recent_runs(limit=500)
+    orders = repo.list_recent_orders(limit=500)
     memories = memory.list_recent(limit=25)
 
     latest_snap = snapshots[-1] if snapshots else None
@@ -222,6 +224,10 @@ def export_dashboard_bundle(
             for s in snapshots
         ],
         "latest_positions": enriched_positions,
+        "price_history": refresh_price_history(
+            [t.yf_symbol for t in theses] + [p["yf_symbol"] for p in enriched_positions],
+            previous_export=target,
+        ),
         "strategic_plan": plan.model_dump(mode="json") if plan else None,
         "theses": [t.model_dump(mode="json") for t in theses],
         "research_tasks": [t.model_dump(mode="json") for t in tasks],
