@@ -180,7 +180,8 @@ jobs:
           git push origin HEAD:main
 
       - name: Publish sanitized dashboard to GitHub Pages (gh-pages)
-        if: ${{ inputs.publish_dashboard != false }}
+        # `inputs` is empty on scheduled runs, and Actions evaluates `null != false` as false.
+        if: ${{ github.event_name == 'schedule' || inputs.publish_dashboard }}
         run: |
           if [ ! -f dashboard/data/dashboard.json ]; then
             exit 0
