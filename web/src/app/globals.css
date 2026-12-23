@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f7f7f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f1ec;
+  --border-hairline: #e4e4de;
+  --border-strong: #d1d1c8;
+  --text-primary: #121210;
+  --text-secondary: #565650;
+  --text-muted: #84847c;
+  --accent-emerald: #059669;
+  --accent-crimson: #dc2626;
+  --accent-amber: #b45309;
+  --accent-benchmark: #2563eb;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #090a0c;
+  --bg-surface: #111317;
+  --bg-subtle: #171a21;
+  --border-hairline: #21252e;
+  --border-strong: #2f3542;
+  --text-primary: #f3f4f2;
+  --text-secondary: #a1a7b3;
+  --text-muted: #6c7382;
+  --accent-emerald: #34d399;
+  --accent-crimson: #f87171;
+  --accent-amber: #fbbf24;
+  --accent-benchmark: #60a5fa;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural dot grid for hero chart backdrop */
+.bg-editorial-grid {
+  background-image: radial-gradient(var(--border-hairline) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@keyframes subtle-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.live-dot-ring {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: subtle-pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
