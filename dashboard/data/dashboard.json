@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-23T14:47:47.247206+00:00",
+  "generated_at_utc": "2026-12-23T15:04:45.040073+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 1041.68,
-    "total_unrealized_pnl_ccy": -7.39,
+    "invested_market_value_ccy": 1041.31,
+    "total_unrealized_pnl_ccy": -7.77,
     "position_count": 1
   },
   "analytics": {
@@ -14,14 +14,14 @@
     "latest_date": "2026-12-23",
     "days_tracked": 4,
     "account_ccy": "EUR",
-    "total_nav": 29991.04,
+    "total_nav": 29990.66,
     "free_cash": 28949.17,
     "cash_weight_pct": 96.53,
-    "bot_unit_nav": 99.9701,
-    "sp500_unit_nav": 100.5092,
-    "bot_cumulative_return_pct": -0.03,
-    "sp500_cumulative_return_pct": 0.509,
-    "cumulative_alpha_pct": -0.539,
+    "bot_unit_nav": 99.9689,
+    "sp500_unit_nav": 100.6085,
+    "bot_cumulative_return_pct": -0.031,
+    "sp500_cumulative_return_pct": 0.609,
+    "cumulative_alpha_pct": -0.64,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
     "bot_sharpe": null,
@@ -32,7 +32,7 @@
     "bot_max_drawdown_pct": -0.046,
     "sp500_max_drawdown_pct": -0.476,
     "avg_cash_weight_pct": 97.4,
-    "today_bot_return_pct": 0.016
+    "today_bot_return_pct": 0.015
   },
   "equity_curve": [
     {
@@ -61,10 +61,10 @@
     },
     {
       "date": "2026-12-23",
-      "bot_unit_nav": 99.9701,
-      "sp500_unit_nav": 100.5092,
-      "alpha_pct": -0.539,
-      "total_nav": 29991.04,
+      "bot_unit_nav": 99.9689,
+      "sp500_unit_nav": 100.6085,
+      "alpha_pct": -0.64,
+      "total_nav": 29990.66,
       "free_cash": 28949.17
     }
   ],
@@ -79,11 +79,11 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 459.15,
-      "market_value_ccy": 1041.68,
-      "cost_basis_ccy": 1049.07,
-      "ppl": -7.39,
-      "pnl_pct": -0.7,
+      "currentPrice": 458.84,
+      "market_value_ccy": 1041.31,
+      "cost_basis_ccy": 1049.08,
+      "ppl": -7.77,
+      "pnl_pct": -0.74,
       "weight_pct": 3.47
     }
   ],
@@ -593,7 +593,7 @@
         202.45,
         205.09,
         202.61,
-        206.21
+        205.46
       ]
     },
     "BKNG": {
@@ -1101,7 +1101,7 @@
         148.21,
         153.22,
         151.25,
-        153.24
+        153.04
       ]
     },
     "CRM": {
@@ -1609,7 +1609,7 @@
         159.24,
         157.66,
         155.35,
-        154.52
+        154.37
       ]
     },
     "GOOGL": {
@@ -2117,7 +2117,7 @@
         279.92,
         282.49,
         290.16,
-        289.47
+        289.59
       ]
     },
     "MSFT": {
@@ -2625,7 +2625,7 @@
         439.2,
         452.15,
         458.76,
-        459.09
+        458.36
       ]
     },
     "NVDA": {
@@ -3133,7 +3133,7 @@
         137.77,
         141.22,
         141.44,
-        135.96
+        136.09
       ]
     },
     "SPGI": {
@@ -3641,7 +3641,7 @@
         453.98,
         461.33,
         465.43,
-        470.54
+        470.22
       ]
     },
     "UBER": {
@@ -4149,7 +4149,7 @@
         58.93,
         59.83,
         60.42,
-        61.03
+        60.87
       ]
     },
     "UNH": {
@@ -4657,7 +4657,7 @@
         349.16,
         347.28,
         348.73,
-        347.2
+        348.11
       ]
     }
   },
@@ -4753,31 +4753,6 @@
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.734970+00:00",
       "updated_at": "2026-12-20T16:16:51.734970+00:00"
-    },
-    {
-      "id": 3,
-      "t212_ticker": "NVDA_US_EQ",
-      "yf_symbol": "NVDA",
-      "company_name": "Nvidia",
-      "sector": "Information Technology",
-      "status": "WATCHING",
-      "conviction": 3,
-      "target_weight_pct": 2.0,
-      "entry_price_target": 125.0,
-      "fair_value_estimate": 185.0,
-      "currency": "USD",
-      "time_horizon_months": 12,
-      "bull_case": "Down 43.7% from 52w highs to $134.56 (RSI 38.0, 8.5x forward P/E, 13.8x EV/EBITDA) backed by FY26 GAAP revenue of $215.9B, GAAP FCF of $96.7B, and +$38.0B net cash, with frontier AI lab ARR reportedly accelerating in Dec 2026 and regional neocloud recurring software/infrastructure demand expanding.",
-      "bear_case": "S&P cut Nvidia's credit rating on 2026-12-22 amid leadership/governance turbulence, Congress passed bipartisan remote GPU rental export curbs targeting China/restricted markets, custom hyperscaler ASICs (Broadcom/TPUs) threaten 66% operating margins, and 75% of surveyed institutional investors (Barclays) expect an AI CapEx cliff by 2028.",
-      "catalysts": [
-        "Hyperscaler Q4 CapEx guides (MSFT/META Jan 27, GOOGL early Feb 2027)",
-        "Potential capitulation toward $125.00 deep-value support zone"
-      ],
-      "invalidation_rules": "Invalidate if gross margins break sustainably below 60% due to custom ASIC displacement/export curbs, if balance-sheet net cash erodes into net leverage following S&P's credit rating cut, or if Jan/Feb 2027 hyperscaler CapEx guides imply negative YoY data-center revenue growth.",
-      "red_team_verdict": "WATCHING - DO NOT CATCH ABOVE $125 AMID CREDIT CUT & EXPORT CURBS",
-      "next_review_at": null,
-      "created_at": "2026-12-20T16:16:51.735931+00:00",
-      "updated_at": "2026-12-22T18:13:18.192107+00:00"
     },
     {
       "id": 6,
@@ -4878,6 +4853,32 @@
       "next_review_at": null,
       "created_at": "2026-12-20T16:16:51.740392+00:00",
       "updated_at": "2026-12-20T16:16:51.740392+00:00"
+    },
+    {
+      "id": 3,
+      "t212_ticker": "NVDA_US_EQ",
+      "yf_symbol": "NVDA",
+      "company_name": "Nvidia",
+      "sector": "Information Technology",
+      "status": "WATCHING",
+      "conviction": 2,
+      "target_weight_pct": 0.0,
+      "entry_price_target": 120.0,
+      "fair_value_estimate": 175.0,
+      "currency": "USD",
+      "time_horizon_months": 12,
+      "bull_case": "Down 42.9% from 52w highs to $136.43 (RSI 39.0, ~8.6x forward P/E, 13.8x EV/EBITDA) backed by FY26 GAAP revenue of $215.9B, GAAP FCF of $96.7B, and +$38.0B net cash, with frontier AI lab ARR reportedly accelerating in Dec 2026. CUDA software ecosystem and rack-scale NVLink switching provide formidable switching costs if governance overhang proves benign.",
+      "bear_case": "(1) Fresh Dec 23 disclosure reveals S&P Global cut NVDA's credit rating from AA to AA- (negative outlook) specifically citing management oversight, internal controls, and unresolved investigations\u2014introducing non-trivial accounting/governance tail risk on top of cyclical hardware risk; (2) Bipartisan Congressional remote GPU rental export curbs threaten international sovereign/cloud demand; (3) Custom hyperscaler ASICs (Google TPU, Broadcom XPUs, AWS Trainium) threaten NVDA's 71% GAAP gross margins once 2027 hyperscaler CapEx moderates in a 5.02% 10Y yield / Fed hiking environment.",
+      "catalysts": [
+        "Resolution or SEC/DOJ clarity on internal controls and unresolved investigations cited by S&P Global (Dec 2026)",
+        "Hyperscaler 2027 CapEx guidance on MSFT/META/GOOGL Q4 earnings calls (late Jan 2027)",
+        "Q4 FY27 earnings release (late Feb 2027)"
+      ],
+      "invalidation_rules": "Do NOT buy and invalidate thesis if unresolved investigations/internal-control weaknesses escalate into SEC accounting restatement or DOJ enforcement, if gross margins break sustainably below 60% due to custom ASIC displacement/export curbs, or if Jan/Feb 2027 hyperscaler CapEx guides negative YoY.",
+      "red_team_verdict": "Keep strictly on WATCHING (downgraded conviction 3->2/5, lowered entry review target to $120-$125); S&P's citation of internal controls and unresolved investigations precludes catching the dip without governance clarity and full Red-Team re-approval.",
+      "next_review_at": null,
+      "created_at": "2026-12-20T16:16:51.735931+00:00",
+      "updated_at": "2026-12-23T15:04:15.060386+00:00"
     },
     {
       "id": 4,
@@ -4982,6 +4983,22 @@
     }
   ],
   "upcoming_wakeups": [
+    {
+      "id": 6,
+      "created_by_run_id": 20,
+      "wake_at_utc": "2026-12-23T15:35:00Z",
+      "run_mode": "TACTICAL_CHECK",
+      "priority": 1,
+      "objective": "Pre-Christmas Xetra/Milan close verification (55 mins before 16:30 UTC EU close): confirm fill of 44.5% SXR8d_EQ + 44.5% VUAAm_EQ EUR S&P 500 UCITS reserve tranches and, once Trading 212 releases the 5% market-order hold, top up residual free cash by ~4.5-5.0% NAV so portfolio enters the Dec 24-27 European exchange holiday at ~97.5% invested (~2.5% cash buffer).",
+      "context_tickers": [
+        "SXR8.DE",
+        "VUAA.MI",
+        "MSFT"
+      ],
+      "status": "PENDING",
+      "dispatched_at": null,
+      "created_at": "2026-12-23T15:04:15.037644+00:00"
+    },
     {
       "id": 1,
       "created_by_run_id": 3,
@@ -5144,6 +5161,20 @@
     }
   ],
   "recent_runs": [
+    {
+      "id": 20,
+      "run_uid": "20261223T150136Z-9f125ff8",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "baseline_market_session",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 106503,
+      "output_tokens": 12925,
+      "cost_usd": 0.405961,
+      "summary_markdown": "Diagnosed and resolved the 14:47 UTC `SXR8d_EQ` reserve-deployment rejection (`BUY SXR8.DE (FAILED)`), which occurred because a single 94.0% NAV `MARKET` buy (`28,191 EUR`, or 97.4% of `28,949 EUR` Free Cash) breached Trading 212's ~5% market-order price-fluctuation reserve (`28,191 * 1.05 = 29,601 EUR > 28,949 EUR` Free Cash). During the live EU + US cash-session overlap (`15:02 UTC`, ahead of the `16:30 UTC` close before Europe's Dec 24\u201327 Christmas closure), we are deploying **89.0% of Total NAV (`~26,692 EUR`)** split evenly across two physical, 1x accumulating EUR-denominated S&P 500 UCITS ETFs\u2014**`SXR8d_EQ` (`44.5%` NAV)** and **`VUAAm_EQ` (`44.5%` NAV)**\u2014at zero FX fee (`26,692 * 1.05 = 28,026 EUR`, leaving `+923 EUR` headroom inside T212's 5% buffer), and scheduled **Wakeup #6 (`2026-12-23T15:35:00Z`)** to confirm fills and top up residual free cash to ~97.5% total equity exposure before the `16:30 UTC` European close. Held **`MSFT_US_EQ` (`3.47%` NAV)** patiently (`$458.91`, holding `+2.33%` above 200-DMA) and tightened **`NVDA`** governance criteria (`WATCHING`, Conv 2/5) after fresh news revealed S&P Global's credit downgrade specifically cited management oversight, internal controls, and unresolved investigations.",
+      "started_at": "2026-12-23T15:01:36.953945+00:00",
+      "finished_at": "2026-12-23T15:04:44.983852+00:00"
+    },
     {
       "id": 19,
       "run_uid": "20261223T144555Z-a8ea32de",
@@ -5385,6 +5416,18 @@
   ],
   "recent_orders": [
     {
+      "id": 3,
+      "t212_ticker": "SXR8d_EQ",
+      "side": "BUY",
+      "order_type": "MARKET",
+      "requested_notional_ccy": 13345.18,
+      "quantity": 17.939,
+      "limit_price": null,
+      "status": "NEW",
+      "reasoning": "Deploy first 44.5% NAV tranche (~13,346 EUR) of uninvested EUR reserve cash into physical 1x accumulating EUR S&P 500 UCITS ETF (iShares Core S&P 500 Acc, SXR8d_EQ) during live Xetra + NYSE/NASDAQ overlap at zero FX fee, sized well within Trading 212's 5% market-order free-cash reserve to eliminate cash drag before the Dec 24-27 European exchange holiday.",
+      "created_at": "2026-12-23T15:04:44.597015+00:00"
+    },
+    {
       "id": 2,
       "t212_ticker": "SXR8d_EQ",
       "side": "BUY",
@@ -5410,6 +5453,28 @@
     }
   ],
   "episodic_memories": [
+    {
+      "id": 10,
+      "run_id": 20,
+      "memory_type": "DECISION",
+      "related_tickers": "SXR8.DE",
+      "title": "MARKET_SESSION cycle: BUY SXR8.DE (NEW)",
+      "summary": "Diagnosed and resolved the 14:47 UTC `SXR8d_EQ` reserve-deployment rejection (`BUY SXR8.DE (FAILED)`), which occurred because a single 94.0% NAV `MARKET` buy (`28,191 EUR`, or 97.4% of `28,949 EUR` Free Cash) breached Trading 212's ~5% market-order price-fluctuation reserve (`28,191 * 1.05 = 29,601 EUR > 28,949 EUR` Free Cash). During the live EU + US cash-session overlap (`15:02 UTC`, ahead of the `16:30 UTC` close before Europe's Dec 24\u201327 Christmas closure), we are deploying **89.0% of Total NAV (`~26,692 EUR`)** split evenly across two physical, 1x accumulating EUR-denominated S&P 500 UCITS ETFs\u2014**`SXR8d_EQ` (`44.5%` NAV)** and **`VUAAm_EQ` (`44.5%` NAV)**\u2014at zero FX fee (`26,692 * 1.05 = 28,026 EUR`, leaving `+923 EUR` headroom inside T212's 5% buffer), and scheduled **Wakeup #6 (`2026-12-23T15:35:00Z`)** to confirm fills and top up residual free cash to ~97.5% total equity exposure before the `16:30 UTC` European close. Held **`MSFT_US_EQ` (`3.47%` NAV)** patiently (`$458.91`, holding `+2.33%` above 200-DMA) and tightened **`NVDA`** governance criteria (`WATCHING`, Conv 2/5) after fresh news revealed S&P Global's credit downgrade specifically cited management oversight, internal controls, and unresolved investigations.\nNext focus: 1. **Immediate Pre-Close Fill Verification & Residual Top-Up (`Wakeup #6` at `2026-12-23T15:35:00Z`)**: Verify execution of `SXR8d_EQ` (44.5%) and `VUAAm_EQ` (44.5%) 55 minutes before Xetra/Milan close (`16:30 UTC`) and, once Trading 212 releases the 5% market-order hold, deploy an additional ~5.0% NAV so the portfolio enters the Dec 24\u201327 European holiday closure ~97.5% invested (~2.5% cash buffer).\n2. **Zero-Token Price Alert Surveillance**: Maintain disciplined entry alerts without LLM polling\u2014`GOOGL <= $270.00` (approved 2.5% carve-out), `MSFT <= $440.00`, `SPGI <= $430.00`, `UNH <= $325.00`, `BKNG <= $140.00`, `CRM <= $140.00`, `UBER <= $50.00`, and `NVDA <= $125.00` (strictly gated on internal-controls/investigation review).\n3. **Q1 2027 Earnings Catalyst Wakeups**: Execute post-earnings tactical checks via **Wakeup #1 (`2027-01-13T14:45:00Z`)** for `UNH` Q4 FY26 and **Wakeup #3 (`2027-01-28T14:45:00Z`)** for `MSFT` Q2 FY27 / hyperscaler 2027 CapEx discipline.",
+      "importance_score": 0.8,
+      "created_at": "2026-12-23T15:04:44.598558+00:00",
+      "score": 0.0
+    },
+    {
+      "id": 9,
+      "run_id": 20,
+      "memory_type": "LESSON_LEARNED",
+      "related_tickers": "NVDA,SPY,SXR8.DE,VUAA.MI",
+      "title": "Trading 212 5% Market-Order Free-Cash Buffer Ceiling & NVDA S&P Internal-Controls Downgrade Flag",
+      "summary": "(1) Trading 212 5% Market-Order Cash Buffer Rule: At 14:47 UTC on 2026-12-23, a single MARKET buy for 94.0% NAV in SXR8d_EQ (28,191 EUR vs 28,949 EUR Free Cash = 97.4% of Free Cash) failed because Trading 212 Invest accounts enforce a ~5% price-fluctuation reserve on MARKET buy orders (order_notional * 1.05 <= free_cash, capping single-cycle market deployment at ~95% of Free Cash / ~91.9% of NAV). Always size initial reserve ETF MARKET deployments <= 90-92% of Free Cash (e.g., splitting 44.5% SXR8d_EQ + 44.5% VUAAm_EQ = 89.0% NAV so total_order * 1.05 = 28,026 EUR < 28,949 EUR Free Cash), then deploy residual cash after fill confirmation. (2) Macro & NVDA Governance Shift (Dec 23): Hot US inflation pushed 10Y yields to 5.022% with rising odds of a January 2027 Fed rate hike, while S&P Global's AA->AA- downgrade of NVDA specifically cited management oversight, internal controls, and unresolved investigations\u2014requiring strict governance clearance before any future NVDA entry.",
+      "importance_score": 0.9,
+      "created_at": "2026-12-23T15:04:15.037382+00:00",
+      "score": 0.0
+    },
     {
       "id": 8,
       "run_id": 19,
