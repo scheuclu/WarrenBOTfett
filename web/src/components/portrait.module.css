@@ -1,0 +1,17 @@
+.portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  /* The canvas reads its two inks from here, so they follow the theme. */
+  color: var(--index);
+  outline: 0 solid var(--bot);
+  --inverted: 0;
+}
+:root[data-theme="dark"] .portrait {
+  --inverted: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .portrait {
+    --inverted: 1;
+  }
+}

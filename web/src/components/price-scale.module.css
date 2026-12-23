@@ -1,0 +1,81 @@
+.scale {
+  padding: 72px clamp(20px, 2.6vw, 36px) 20px;
+}
+.track {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.room {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 3px;
+  background: var(--bot);
+  transform-origin: left;
+  animation: stretch 900ms var(--ease) 260ms both;
+}
+@keyframes stretch {
+  from {
+    transform: scaleX(0);
+  }
+}
+.now {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background: var(--ink);
+}
+.now span {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50%;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.now[data-edge="start"] span {
+  left: 0;
+  translate: 0;
+}
+.now[data-edge="end"] span {
+  left: auto;
+  right: 0;
+  translate: 0;
+}
+
+.scale dl {
+  position: relative;
+  height: 58px;
+  margin-top: 14px;
+}
+.scale dl > div {
+  position: absolute;
+  line-height: 1.35;
+}
+.scale dt {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.scale dd {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+.scale dd span {
+  font-size: var(--text-m);
+  font-weight: 400;
+}
+.end {
+  text-align: right;
+}
+@media (max-width: 480px) {
+  .scale dd span {
+    display: block;
+    line-height: 1.2;
+  }
+}

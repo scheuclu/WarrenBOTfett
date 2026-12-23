@@ -1,0 +1,52 @@
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+.figures > div {
+  flex: 1 1 128px;
+  padding: 18px clamp(16px, 1.8vw, 24px);
+  /* The cell's own left edge, pulled under the panel's edge for the first in each row. */
+  margin-left: -1px;
+  border-left: 1px solid var(--line);
+}
+.figures dt {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  white-space: nowrap;
+}
+.figures dd {
+  margin-top: 2px;
+  font-size: var(--text-l);
+  font-stretch: 112%;
+  font-weight: 560;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  white-space: nowrap;
+}
+.figures small {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-stretch: 100%;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .figures > div {
+    border-top: 1px solid var(--line);
+    margin-top: -1px;
+  }
+  /* An odd one out goes first, across the whole strip, so the rest pair up. */
+  .figures > div:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .figures dd {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}

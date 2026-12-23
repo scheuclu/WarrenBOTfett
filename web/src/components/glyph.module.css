@@ -1,0 +1,37 @@
+.glyph {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--ink);
+}
+.glyph[data-kind="buy"],
+.glyph[data-kind="sell"] {
+  background: var(--bot);
+  color: var(--panel);
+}
+.glyph[data-kind="wake"] {
+  background: none;
+  border: 1.5px dashed var(--bot);
+  color: var(--bot);
+}
+.glyph svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glyph[data-small="true"] {
+  width: 28px;
+  height: 28px;
+}
+.glyph[data-small="true"] svg {
+  width: 26px;
+  height: 26px;
+}

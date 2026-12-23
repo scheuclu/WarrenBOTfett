@@ -1,0 +1,69 @@
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 26px 22px 22px;
+  scroll-margin: 40vh;
+  transition:
+    box-shadow 260ms,
+    transform 420ms var(--ease);
+}
+.card:has(h3 a:hover) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--bot),
+    0 22px 44px -26px var(--shadow);
+}
+.card:target {
+  box-shadow: 0 0 0 2px var(--bot);
+}
+.card h3 a {
+  text-decoration: none;
+}
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.card h3 a:focus-visible {
+  outline: none;
+}
+.card h3 a:focus-visible::after {
+  outline: 2px solid var(--bot);
+  outline-offset: 4px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+.excerpt {
+  max-width: 68ch;
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+.companies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.companies span {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+  font-weight: 560;
+}
+
+@media (max-width: 860px) {
+  .card {
+    padding: 18px;
+    gap: 14px;
+  }
+}

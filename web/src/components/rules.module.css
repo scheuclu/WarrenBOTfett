@@ -1,0 +1,38 @@
+.rules {
+  counter-reset: rule;
+}
+.rules li {
+  position: relative;
+  padding: 18px 26px 18px 64px;
+  counter-increment: rule;
+}
+.rules li + li {
+  border-top: 1px solid var(--line);
+}
+.rules li::before {
+  content: counter(rule);
+  position: absolute;
+  top: 19px;
+  left: 24px;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 50%;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 21px;
+  text-align: center;
+}
+.rules p {
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.rules b {
+  color: var(--ink);
+  font-weight: 580;
+}
+.rules .aside {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}

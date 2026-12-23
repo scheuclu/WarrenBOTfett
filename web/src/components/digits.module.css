@@ -1,0 +1,33 @@
+.digits {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.slot {
+  position: relative;
+  display: inline-block;
+  height: 1lh;
+  line-height: inherit;
+  vertical-align: top;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  color: transparent;
+}
+
+.slot::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  position: absolute;
+  inset: 0 -0.2em auto;
+  color: var(--digit-ink, var(--ink));
+  text-align: center;
+  white-space: pre;
+  transform: translateY(calc(var(--d) * -1lh));
+  transition: transform 480ms var(--ease);
+  animation: roll-in 1100ms var(--ease);
+}
+
+@keyframes roll-in {
+  from {
+    transform: translateY(0);
+  }
+}

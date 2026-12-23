@@ -1,0 +1,30 @@
+.spark {
+  display: block;
+  height: 100%;
+}
+.spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.spark path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.line {
+  stroke: var(--ink);
+}
+.reach {
+  stroke: var(--bot);
+}
+.target {
+  stroke: var(--bot);
+}
+.spark .reach {
+  stroke-width: 2;
+}
+.zone {
+  fill: color-mix(in srgb, var(--bot) 14%, transparent);
+}
