@@ -19,7 +19,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Visit the pages until they show the latest data
         env:
@@ -30,9 +30,9 @@ jobs:
             -H "Accept: application/vnd.github.raw" | jq -er .generated_at_utc)
           echo "The bot's latest data is from $latest"
 
-          # GitHub can serve the previous file for 5 minutes, and a page that
-          # picked it up keeps it for another 5. So keep trying for 12.
-          for _ in $(seq 24); do
+          # GitHub can serve the previous file for 5 minutes. The website then keeps
+          # the data and the page made from it for 5 each. So keep trying for 20.
+          for _ in $(seq 40); do
             old=()
             # Pages about past sessions no longer change.
             pages=$(curl -sf --max-time 20 "$SITE/sitemap.xml" | grep -o "${SITE}[^<]*" | grep -v /runs/ || true)
