@@ -1,38 +1,38 @@
 {
-  "generated_at_utc": "2026-12-23T21:20:50.812992+00:00",
+  "generated_at_utc": "2026-12-24T01:45:39.409364+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 29014.04,
-    "total_unrealized_pnl_ccy": -22.44,
+    "invested_market_value_ccy": 29015.98,
+    "total_unrealized_pnl_ccy": -20.53,
     "position_count": 2
   },
   "analytics": {
     "inception_date": "2026-12-20",
-    "latest_date": "2026-12-23",
-    "days_tracked": 4,
+    "latest_date": "2026-12-24",
+    "days_tracked": 5,
     "account_ccy": "EUR",
-    "total_nav": 29975.99,
+    "total_nav": 29977.9,
     "free_cash": 961.68,
     "cash_weight_pct": 3.21,
-    "bot_unit_nav": 99.92,
-    "sp500_unit_nav": 100.9684,
-    "bot_cumulative_return_pct": -0.08,
-    "sp500_cumulative_return_pct": 0.968,
-    "cumulative_alpha_pct": -1.048,
+    "bot_unit_nav": 99.9263,
+    "sp500_unit_nav": 100.936,
+    "bot_cumulative_return_pct": -0.074,
+    "sp500_cumulative_return_pct": 0.936,
+    "cumulative_alpha_pct": -1.01,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
-    "bot_sharpe": null,
-    "sp500_sharpe": null,
-    "bot_sortino": null,
-    "beta_vs_sp500": null,
-    "information_ratio": null,
+    "bot_sharpe": -25.899,
+    "sp500_sharpe": 5.325,
+    "bot_sortino": -14.021,
+    "beta_vs_sp500": -0.021,
+    "information_ratio": -5.978,
     "bot_max_drawdown_pct": -0.08,
     "sp500_max_drawdown_pct": -0.476,
-    "avg_cash_weight_pct": 74.07,
-    "today_bot_return_pct": -0.034
+    "avg_cash_weight_pct": 59.9,
+    "today_bot_return_pct": 0.006
   },
   "equity_curve": [
     {
@@ -66,6 +66,14 @@
       "alpha_pct": -1.048,
       "total_nav": 29975.99,
       "free_cash": 961.68
+    },
+    {
+      "date": "2026-12-24",
+      "bot_unit_nav": 99.9263,
+      "sp500_unit_nav": 100.936,
+      "alpha_pct": -1.01,
+      "total_nav": 29977.9,
+      "free_cash": 961.68
     }
   ],
   "latest_positions": [
@@ -84,7 +92,7 @@
       "cost_basis_ccy": 27987.49,
       "ppl": -17.41,
       "pnl_pct": -0.06,
-      "weight_pct": 93.31
+      "weight_pct": 93.3
     },
     {
       "ticker": "MSFT_US_EQ",
@@ -96,12 +104,12 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 460.5,
-      "market_value_ccy": 1043.96,
-      "cost_basis_ccy": 1048.99,
-      "ppl": -5.03,
-      "pnl_pct": -0.48,
-      "weight_pct": 3.48
+      "currentPrice": 461.5,
+      "market_value_ccy": 1045.9,
+      "cost_basis_ccy": 1049.02,
+      "ppl": -3.12,
+      "pnl_pct": -0.3,
+      "weight_pct": 3.49
     }
   ],
   "price_history": {
@@ -356,7 +364,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         352.98,
@@ -608,7 +616,7 @@
         202.45,
         205.09,
         202.61,
-        205.06
+        205.89
       ]
     },
     "BKNG": {
@@ -862,7 +870,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         217.86,
@@ -1114,7 +1122,7 @@
         148.21,
         153.22,
         151.25,
-        151.22
+        152.83
       ]
     },
     "CRM": {
@@ -1368,7 +1376,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         265.26,
@@ -1620,7 +1628,7 @@
         159.24,
         157.66,
         155.35,
-        153.8
+        154.69
       ]
     },
     "GOOGL": {
@@ -1874,7 +1882,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         314.09,
@@ -2126,7 +2134,7 @@
         279.92,
         282.49,
         290.16,
-        289.42
+        289.92
       ]
     },
     "MSFT": {
@@ -2380,7 +2388,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         488.02,
@@ -2632,7 +2640,7 @@
         439.2,
         452.15,
         458.76,
-        460.21
+        458.91
       ]
     },
     "NVDA": {
@@ -2886,7 +2894,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         188.61,
@@ -3138,7 +3146,7 @@
         137.77,
         141.22,
         141.44,
-        140.81
+        134.93
       ]
     },
     "SPGI": {
@@ -3392,7 +3400,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         497.39,
@@ -3644,7 +3652,7 @@
         453.98,
         461.33,
         465.43,
-        468.76
+        466.73
       ]
     },
     "UBER": {
@@ -3898,7 +3906,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         81.15,
@@ -4150,7 +4158,7 @@
         58.93,
         59.83,
         60.42,
-        61.22
+        60.92
       ]
     },
     "UNH": {
@@ -4404,7 +4412,7 @@
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         327.58,
@@ -4656,7 +4664,7 @@
         349.16,
         347.28,
         348.73,
-        346.31
+        344.11
       ]
     },
     "SXR8.DE": {
@@ -4910,8 +4918,7 @@
         "2026-12-15",
         "2026-12-16",
         "2026-12-17",
-        "2026-12-22",
-        "2026-12-23"
+        "2026-12-22"
       ],
       "closes": [
         627.44,
@@ -5163,8 +5170,7 @@
         699.46,
         699.12,
         722.78,
-        737.56,
-        742.7
+        737.56
       ]
     }
   },
@@ -5674,6 +5680,20 @@
     }
   ],
   "recent_runs": [
+    {
+      "id": 24,
+      "run_uid": "20261224T014537Z-30f39db0",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "schedule",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=29977.90 EUR, Bot Unit NAV=99.93 vs S&P 500=100.94 (Alpha=-1.01%).",
+      "started_at": "2026-12-24T01:45:37.592066+00:00",
+      "finished_at": "2026-12-24T01:45:39.355751+00:00"
+    },
     {
       "id": 23,
       "run_uid": "20261223T212048Z-bf645bae",
