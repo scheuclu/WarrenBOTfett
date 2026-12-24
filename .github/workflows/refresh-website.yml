@@ -1,0 +1,51 @@
+name: Refresh website
+
+# The website keeps a copy of every page and only looks for new data when someone visits.
+# That visitor still gets the old copy, so make the visit ourselves after every bot run.
+on:
+  workflow_run:
+    workflows: [WarrenBOTfett Cycle]
+    types: [completed]
+  workflow_dispatch:
+
+# Only the latest run's data matters.
+concurrency:
+  group: refresh-website
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Visit the pages until they show the latest data
+        env:
+          SITE: https://warrenbotfett.vercel.app
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/contents/dashboard/data/dashboard.json" \
+            -H "Accept: application/vnd.github.raw" | jq -er .generated_at_utc)
+          echo "The bot's latest data is from $latest"
+
+          # GitHub can serve the previous file for 5 minutes, and a page that
+          # picked it up keeps it for another 5. So keep trying for 12.
+          for _ in $(seq 24); do
+            old=()
+            # Pages about past sessions no longer change.
+            pages=$(curl -sf --max-time 20 "$SITE/sitemap.xml" | grep -o "${SITE}[^<]*" | grep -v /runs/ || true)
+            for page in "$SITE/sitemap.xml" $pages; do
+              html=$(curl -sf --max-time 20 "$page" || true)
+              [[ "$html" == *"$latest"* ]] || old+=("$page")
+            done
+            if [ -n "$pages" ] && [ ${#old[@]} -eq 0 ]; then
+              echo "All pages show it"
+              exit 0
+            fi
+            echo "$(date -u +%T) still old: ${old[*]}"
+            sleep 30
+          done
+          echo "::error::Some pages still show old data: ${old[*]}"
+          exit 1
