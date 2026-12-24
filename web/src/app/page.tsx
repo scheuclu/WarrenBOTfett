@@ -6,11 +6,11 @@ import { Page } from "@/components/page";
 import { Race } from "@/components/race";
 import { SessionCard } from "@/components/session-card";
 import { Waiting } from "@/components/waiting";
-import { isOut, isOwned, isSession } from "@/lib/bot";
+import { isCashLike, isOut, isOwned, isSession } from "@/lib/bot";
 import { getDashboard, getNextSession } from "@/lib/data";
 import { day, dayTime, money } from "@/lib/format";
 import { toRace } from "@/lib/race";
-import { cashSentence, standingText } from "@/lib/standing";
+import { investedSentence, standingText } from "@/lib/standing";
 import s from "./home.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,6 +25,7 @@ export default async function Home() {
   const next = await getNextSession();
   const latest = data.recent_runs.find(isSession);
   const waiting = data.theses.filter((thesis) => !isOwned(thesis) && !isOut(thesis));
+  const cashLikePct = data.latest_positions.filter(isCashLike).reduce((sum, fund) => sum + fund.weight_pct, 0);
 
   return (
     <Page>
@@ -38,7 +39,7 @@ export default async function Home() {
       </Race>
 
       <section className={`wrap ${s.section}`}>
-        <h2>{cashSentence(analytics.cash_weight_pct)}</h2>
+        <h2>{investedSentence(analytics.cash_weight_pct + cashLikePct)}</h2>
         <Holdings data={data} />
       </section>
 

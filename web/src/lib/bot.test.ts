@@ -28,7 +28,11 @@ test("fund names lose the legal tail", () => {
 });
 
 test("a ticker nobody has named yet loses its exchange letter", () => {
-  assert.equal(companyName("SXR8d_EQ", { theses: [], latest_positions: [] }), "SXR8");
+  assert.equal(companyName("VUAAm_EQ", { theses: [], latest_positions: [] }), "VUAA");
+});
+
+test("a fund keeps its name after the bot has sold it", () => {
+  assert.equal(companyName("SXR8d_EQ", { theses: [], latest_positions: [] }), "iShares Core S&P 500");
 });
 
 test("a session whose order failed does not claim it held still", () => {
@@ -36,10 +40,10 @@ test("a session whose order failed does not claim it held still", () => {
   const order = (status: string, side = "BUY") =>
     ({ t212_ticker: "SXR8d_EQ", side, status, created_at: "2026-12-23T14:47:46Z" }) as Order;
   const title = (...orders: Order[]) => runTitle(session, orders, { theses: [], latest_positions: [] });
-  assert.equal(title(order("FAILED")), "Tried to buy SXR8, but the order failed");
-  assert.equal(title(order("REJECTED", "SELL")), "Tried to sell SXR8, but the order failed");
+  assert.equal(title(order("FAILED")), "Tried to buy iShares Core S&P 500, but the order failed");
+  assert.equal(title(order("REJECTED", "SELL")), "Tried to sell iShares Core S&P 500, but the order failed");
   assert.equal(title(order("FAILED"), order("FAILED")), "Tried 2 trades, but the orders failed");
-  assert.equal(title(order("NEW"), order("FAILED", "SELL")), "Bought SXR8");
+  assert.equal(title(order("NEW"), order("FAILED", "SELL")), "Bought iShares Core S&P 500");
   assert.equal(title(order("DRY_RUN")), "Held still, made no trades");
   assert.equal(title(), "Held still, made no trades");
 });
