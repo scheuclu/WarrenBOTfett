@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sqlite3
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -596,7 +597,9 @@ class StateRepository:
             ).fetchone()
         return row is not None
 
-    def get_today_executed_notional(self, utc_date_prefix: str | None = None) -> float:
+    def get_today_executed_notional(
+        self, utc_date_prefix: str | None = None, *, exclude_tickers: Sequence[str] = ()
+    ) -> float:
         prefix = utc_date_prefix or datetime.now(UTC).strftime("%Y-%m-%d")
         with self._conn() as conn:
             row = conn.execute(
@@ -604,8 +607,9 @@ class StateRepository:
                 SELECT COALESCE(SUM(ABS(requested_notional_ccy)), 0.0) AS total
                 FROM orders_ledger
                 WHERE created_at LIKE ? AND status NOT IN ('REJECTED', 'FAILED', 'DRY_RUN_BLOCKED')
+                  AND UPPER(t212_ticker) NOT IN (SELECT UPPER(value) FROM json_each(?))
                 """,
-                (f"{prefix}%",),
+                (f"{prefix}%", json.dumps(list(exclude_tickers))),
             ).fetchone()
         return float(row["total"] or 0.0)
 

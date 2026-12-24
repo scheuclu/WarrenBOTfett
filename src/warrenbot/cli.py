@@ -63,7 +63,7 @@ def cmd_init(
                 sector_tilts={"Quality Compounders": "Overweight", "High-Leverage Cyclicals": "Underweight"},
                 active_rules_summary=(
                     "Hold 6-15 high-conviction S&P 500 businesses with durable FCF margins and margin of safety; "
-                    "park unallocated reserve in S&P 500 ETF to eliminate cash drag; enforce red-team review on buys >= 3%."
+                    "keep the rest where the Reserve Rule puts it; enforce red-team review on buys >= 3%."
                 ),
             )
         )

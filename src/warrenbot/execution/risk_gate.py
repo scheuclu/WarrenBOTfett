@@ -149,7 +149,6 @@ class RiskGatekeeper:
             return batch
 
         risk = self.config.risk
-        parking_tkr = self.config.strategy.parking_etf_t212_ticker.upper()
         pos_by_tkr: dict[str, Position] = {p.ticker.upper(): p for p in account.positions}
 
         # Map current sector market values in account currency
@@ -166,9 +165,11 @@ class RiskGatekeeper:
             pos_values_ccy[p.ticker.upper()] = mv_ccy
             sector_values_ccy[sector] = sector_values_ccy.get(sector, 0.0) + mv_ccy
 
+        # Moving the reserve in or out of a fund is not trading, so it must not use up the day's turnover.
+        strategy = self.config.strategy
         remaining_turnover_ccy = (
             total_nav * (risk.max_daily_turnover_pct / 100.0)
-            - self.repo.get_today_executed_notional()
+            - self.repo.get_today_executed_notional(exclude_tickers=strategy.reserve_funds)
         )
         circuit_breaker_tripped = today_bot_return_pct <= -abs(
             risk.max_daily_loss_circuit_breaker_pct
@@ -186,7 +187,7 @@ class RiskGatekeeper:
                 continue
 
             tkr_key = inst.t212_ticker.upper()
-            is_parking_etf = tkr_key == parking_tkr
+            is_reserve = strategy.is_reserve(tkr_key)
             held_pos = pos_by_tkr.get(tkr_key)
             current_qty = float(held_pos.quantity) if held_pos else 0.0
             current_val_ccy = pos_values_ccy.get(tkr_key, 0.0)
@@ -240,7 +241,7 @@ class RiskGatekeeper:
                         )
                         continue
                     eff_target_wt = intent.target_weight_pct
-                    if not is_parking_etf and eff_target_wt > risk.max_single_position_pct:
+                    if not is_reserve and eff_target_wt > risk.max_single_position_pct:
                         notes.append(
                             f"Clamped target weight from {eff_target_wt:.1f}% to max {risk.max_single_position_pct:.1f}%"
                         )
@@ -339,7 +340,7 @@ class RiskGatekeeper:
                     )
                     continue
 
-                if risk.require_active_thesis_for_buys and not is_parking_etf:
+                if risk.require_active_thesis_for_buys and not is_reserve:
                     if thesis is None or thesis.status not in {"APPROVED", "HOLDING"}:
                         batch.rejected.append(
                             RejectedIntent(
@@ -360,9 +361,9 @@ class RiskGatekeeper:
                         )
                         continue
 
-                # Max single-order cap (exempting S&P 500 parking ETF)
+                # Max single-order cap (exempting the reserve fund)
                 max_order_ccy = total_nav * (risk.max_single_order_pct / 100.0)
-                if not is_parking_etf and est_notional_ccy > max_order_ccy:
+                if not is_reserve and est_notional_ccy > max_order_ccy:
                     notes.append(
                         f"Clamped single BUY order from {est_notional_ccy:.2f} to max_single_order ({max_order_ccy:.2f})"
                     )
@@ -370,7 +371,7 @@ class RiskGatekeeper:
                     qty = _floor_to_step(est_notional_ccy / px_account_ccy, inst.min_trade_quantity)
 
                 # Max position cap check
-                if not is_parking_etf:
+                if not is_reserve:
                     max_pos_ccy = total_nav * (risk.max_single_position_pct / 100.0)
                     headroom_pos = max(0.0, max_pos_ccy - current_val_ccy)
                     if est_notional_ccy > headroom_pos + 1e-6:
@@ -389,7 +390,7 @@ class RiskGatekeeper:
                         notes.append("Clamped BUY to remaining position weight headroom")
 
                 # Max sector cap check
-                if not is_parking_etf and inst.sector not in {"Unknown", "Index ETF"}:
+                if not is_reserve and inst.sector not in {"Unknown", "Index ETF"}:
                     max_sec_ccy = total_nav * (risk.max_sector_weight_pct / 100.0)
                     cur_sec_ccy = sector_values_ccy.get(inst.sector, 0.0)
                     sec_headroom = max(0.0, max_sec_ccy - cur_sec_ccy)
@@ -409,7 +410,7 @@ class RiskGatekeeper:
                         notes.append(f"Clamped BUY to '{inst.sector}' sector cap")
 
                 # Daily turnover check
-                if not is_parking_etf and est_notional_ccy > remaining_turnover_ccy:
+                if not is_reserve and est_notional_ccy > remaining_turnover_ccy:
                     if remaining_turnover_ccy < risk.min_trade_notional_eur:
                         batch.rejected.append(
                             RejectedIntent(
@@ -480,9 +481,15 @@ class RiskGatekeeper:
             sector_values_ccy[inst.sector] = max(
                 0.0, sector_values_ccy.get(inst.sector, 0.0) + signed_delta
             )
-            if not is_parking_etf:
+            if not is_reserve and not strategy.is_former_reserve(tkr_key):
                 remaining_turnover_ccy = max(0.0, remaining_turnover_ccy - plan.estimated_notional_ccy)
 
-        # Deterministic ordering: execute all SELLs before BUYs so proceeds settle first
-        batch.approved.sort(key=lambda p: (0 if p.side == "SELL" else 1, -p.estimated_notional_ccy))
+        # SELLs first so their proceeds settle, then companies, then the reserve with what is left
+        batch.approved.sort(
+            key=lambda p: (
+                p.side != "SELL",
+                p.side == "BUY" and strategy.is_reserve(p.t212_ticker),
+                -p.estimated_notional_ccy,
+            )
+        )
         return batch
