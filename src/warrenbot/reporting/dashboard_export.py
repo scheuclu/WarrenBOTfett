@@ -22,6 +22,8 @@ def _classify_holding_category(ticker: str, name: str, inst_type: str, sector: s
         upper_tkr.startswith(p) for p in ("3DEL", "3EUL", "3GLE", "QQQ3", "US5L")
     ):
         return "Leveraged ETP"
+    if "OVERNIGHT" in upper_name:
+        return "Cash-Like Fund"
     if "GOLD" in upper_name or "4GLD" in upper_tkr:
         return "Gold & Commodities"
     if "S&P 500" in upper_name or upper_tkr in {"SXR8D_EQ", "VUAAM_EQ", "VUAGL_EQ", "5SPYL_EQ"}:

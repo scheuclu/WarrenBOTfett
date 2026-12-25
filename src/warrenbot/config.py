@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import tomli_w
-from pydantic import BaseModel, Field, SecretStr
+from pydantic import BaseModel, Field, SecretStr, field_validator
 
 
 def default_home_dir() -> Path:
@@ -49,16 +49,49 @@ class BrokerConfig(BaseModel):
 
 
 class StrategyConfig(BaseModel):
-    reserve_mode: Literal["sp500_etf_parking", "pure_cash"] = "sp500_etf_parking"
-    parking_etf_t212_ticker: str = Field(
+    reserve_mode: Literal["money_market", "sp500", "cash"] = Field(
+        default="money_market",
+        description="Where money that is not in a company waits: a euro overnight-rate fund, an S&P 500 fund, or plain cash.",
+    )
+    money_market_fund_t212_ticker: str = Field(
+        default="DBXTd_EQ",
+        description="Xtrackers II EUR Overnight Rate Swap (Acc), XEON.DE. Earns about the euro overnight rate.",
+    )
+    sp500_fund_t212_ticker: str = Field(
         default="SXR8d_EQ",
-        description="Accumulating EUR S&P 500 UCITS ETF ticker on Trading 212 (iShares Core S&P 500 Acc, SXR8.DE) used when reserve_mode == 'sp500_etf_parking'.",
+        description="iShares Core S&P 500 (Acc), SXR8.DE. Bought in euros, so there is no FX fee.",
     )
     benchmark_yf_total_return_ticker: str = "^SP500TR"
     benchmark_yf_etf_ticker: str = "SPY"
     min_cash_buffer_pct: float = 2.0
     target_position_count_min: int = 6
     target_position_count_max: int = 15
+
+    @field_validator("reserve_mode", mode="before")
+    @classmethod
+    def _upgrade_saved_mode(cls, value: Any) -> Any:
+        """`warrenbot init` saved the former default in every config.toml, so it is not a choice anyone made."""
+        return {"sp500_etf_parking": "money_market", "pure_cash": "cash"}.get(value, value)
+
+    @property
+    def reserve_ticker(self) -> str | None:
+        """The fund that holds the reserve, or None if it stays in cash."""
+        return {
+            "money_market": self.money_market_fund_t212_ticker,
+            "sp500": self.sp500_fund_t212_ticker,
+        }.get(self.reserve_mode)
+
+    @property
+    def reserve_funds(self) -> list[str]:
+        """Both funds, because the account can still hold one after the setting has moved to the other."""
+        return [self.money_market_fund_t212_ticker, self.sp500_fund_t212_ticker]
+
+    def is_reserve(self, t212_ticker: str) -> bool:
+        return self.reserve_ticker is not None and t212_ticker.upper() == self.reserve_ticker.upper()
+
+    def is_former_reserve(self, t212_ticker: str) -> bool:
+        funds = {fund.upper() for fund in self.reserve_funds}
+        return t212_ticker.upper() in funds and not self.is_reserve(t212_ticker)
 
 
 class RiskConfig(BaseModel):
@@ -430,8 +463,6 @@ def load_config(
     cfg = AppConfig(home_dir=resolved_home, db_file=default_db, secrets=secrets, **raw)
 
     # Auto-upgrade deprecated defaults in pre-existing ~/.warrenbotfett/config.toml files
-    if cfg.strategy.parking_etf_t212_ticker == "5SPYl_EQ":
-        cfg.strategy.parking_etf_t212_ticker = "SXR8d_EQ"
     if "google:gemini-4-hydrogen" not in cfg.llm.primary_fallbacks:
         idx = (
             cfg.llm.primary_fallbacks.index("google:gemini-4-neon") + 1

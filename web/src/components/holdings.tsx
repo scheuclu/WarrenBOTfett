@@ -1,31 +1,44 @@
 import Link from "next/link";
-import { shortName, slug } from "@/lib/bot";
+import { companyName, isCashLike, shortName, slug } from "@/lib/bot";
 import { money, pct, quantity, signedMoney, signedPct } from "@/lib/format";
 import type { Dashboard } from "@/lib/schema";
 import s from "./holdings.module.css";
 import { Seal } from "./seal";
 import { Spark } from "./spark";
 
+function Coin({ currency }: { currency: string }) {
+  return (
+    <span className={s.coin} aria-hidden="true">
+      {money(0, currency, 0).replace(/[\d\s]/g, "")}
+    </span>
+  );
+}
+
 export function Holdings({ data }: { data: Dashboard }) {
-  const { latest_positions: positions, theses, price_history } = data;
+  const { theses, price_history } = data;
+  const companies = data.latest_positions.filter((position) => !isCashLike(position));
+  const funds = data.latest_positions.filter(isCashLike);
+  const positions = [...companies, ...funds];
   const { free_cash: cash, total_nav: total, account_ccy: currency } = data.analytics;
   const charted = positions.some((position) => price_history[position.yf_symbol]);
-  const invested = total - cash;
+  const waiting = funds.reduce((sum, fund) => sum + fund.market_value_ccy, cash);
+  const invested = total - waiting;
   const share = (value: number) => (total > 0 ? (value / total) * 100 : 0);
   return (
     <div className={`panel ${s.board}`}>
       <p className={`quiet ${s.total}`}>
-        {money(total, currency)} in the account, {money(cash, currency)} of it in cash.
+        {money(total, currency)} in the account, {money(waiting, currency)} of it in cash
+        {funds.length > 0 ? " or a fund that behaves like cash" : ""}.
       </p>
       <div
         className={s.bar}
         role="img"
-        aria-label={`${pct(share(invested))} invested, ${pct(share(cash))} cash`}
+        aria-label={`${pct(share(invested))} invested, ${pct(share(waiting))} waiting in cash`}
       >
-        {positions.map((position) => (
+        {companies.map((position) => (
           <span key={position.ticker} className={s.held} style={{ flexGrow: position.market_value_ccy }} />
         ))}
-        <span className={s.cash} style={{ flexGrow: Math.max(cash, 0) }} />
+        <span className={s.cash} style={{ flexGrow: Math.max(waiting, 0) }} />
       </div>
 
       <table className={s.table}>
@@ -47,14 +60,23 @@ export function Holdings({ data }: { data: Dashboard }) {
         <tbody>
           {positions.map((position) => {
             const thesis = theses.find((candidate) => candidate.t212_ticker === position.ticker);
+            const cashLike = isCashLike(position);
             const name = (
               <>
-                <span className={s.seal}>
-                  <Seal symbol={position.yf_symbol} conviction={thesis?.conviction ?? 5} tone="bot" />
-                </span>
+                {cashLike ? (
+                  <Coin currency={currency} />
+                ) : (
+                  <span className={s.seal}>
+                    <Seal symbol={position.yf_symbol} conviction={thesis?.conviction ?? 5} tone="bot" />
+                  </span>
+                )}
                 <span>
-                  <span className={s.name}>{shortName(position.name)}</span>
-                  <span className={`quiet ${s.shares}`}>{quantity(position.quantity)} shares</span>
+                  <span className={s.name}>
+                    {cashLike ? companyName(position.ticker, data) : shortName(position.name)}
+                  </span>
+                  <span className={`quiet ${s.shares}`}>
+                    {cashLike ? "Behaves like cash" : `${quantity(position.quantity)} shares`}
+                  </span>
                 </span>
               </>
             );
@@ -89,9 +111,7 @@ export function Holdings({ data }: { data: Dashboard }) {
           <tr>
             <th scope="row">
               <span className={s.company}>
-                <span className={s.coin} aria-hidden="true">
-                  {money(0, currency, 0).replace(/[\d\s]/g, "")}
-                </span>
+                <Coin currency={currency} />
                 <span className={s.name}>Cash</span>
               </span>
             </th>
