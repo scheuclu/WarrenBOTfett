@@ -11,7 +11,10 @@ export async function Footer() {
         {broker_environment === "demo" ? "It trades practice money in a Trading 212 demo account. " : ""}
         Nothing here is investment advice.
       </p>
-      <p>Last updated {dayTime(generated_at_utc)}</p>
+      <p>
+        {/* `refresh-website.yml` looks for this exact `dateTime` to tell a new page from an old one. */}
+        Last updated <time dateTime={generated_at_utc}>{dayTime(generated_at_utc)}</time>
+      </p>
       <a href="https://github.com/scheuclu/WarrenBOTfett">Source on GitHub</a>
     </footer>
   );
