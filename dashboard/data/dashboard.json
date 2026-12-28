@@ -1,38 +1,38 @@
 {
-  "generated_at_utc": "2026-12-27T16:05:34.566106+00:00",
+  "generated_at_utc": "2026-12-28T15:02:00.533144+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 29028.39,
-    "total_unrealized_pnl_ccy": -12.48,
+    "invested_market_value_ccy": 29256.58,
+    "total_unrealized_pnl_ccy": 220.12,
     "position_count": 2
   },
   "analytics": {
     "inception_date": "2026-12-20",
-    "latest_date": "2026-12-27",
-    "days_tracked": 8,
+    "latest_date": "2026-12-28",
+    "days_tracked": 9,
     "account_ccy": "EUR",
-    "total_nav": 29985.95,
+    "total_nav": 30218.55,
     "free_cash": 961.68,
-    "cash_weight_pct": 3.21,
-    "bot_unit_nav": 99.9532,
-    "sp500_unit_nav": 101.7348,
-    "bot_cumulative_return_pct": -0.047,
-    "sp500_cumulative_return_pct": 1.735,
-    "cumulative_alpha_pct": -1.782,
+    "cash_weight_pct": 3.18,
+    "bot_unit_nav": 100.7285,
+    "sp500_unit_nav": 101.1831,
+    "bot_cumulative_return_pct": 0.728,
+    "sp500_cumulative_return_pct": 1.183,
+    "cumulative_alpha_pct": -0.455,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
-    "bot_sharpe": -13.431,
-    "sp500_sharpe": 7.533,
-    "bot_sortino": -10.341,
-    "beta_vs_sp500": -0.011,
-    "information_ratio": -8.101,
+    "bot_sharpe": 4.417,
+    "sp500_sharpe": 4.001,
+    "bot_sortino": 38.805,
+    "beta_vs_sp500": -0.279,
+    "information_ratio": -1.26,
     "bot_max_drawdown_pct": -0.08,
-    "sp500_max_drawdown_pct": -0.476,
-    "avg_cash_weight_pct": 38.64,
-    "today_bot_return_pct": 0.0
+    "sp500_max_drawdown_pct": -0.542,
+    "avg_cash_weight_pct": 34.7,
+    "today_bot_return_pct": 0.776
   },
   "equity_curve": [
     {
@@ -98,6 +98,14 @@
       "alpha_pct": -1.782,
       "total_nav": 29985.95,
       "free_cash": 961.68
+    },
+    {
+      "date": "2026-12-28",
+      "bot_unit_nav": 100.7285,
+      "sp500_unit_nav": 101.1831,
+      "alpha_pct": -0.455,
+      "total_nav": 30218.55,
+      "free_cash": 961.68
     }
   ],
   "latest_positions": [
@@ -111,12 +119,12 @@
       "category": "S&P 500 Core ETF",
       "quantity": 37.66,
       "averagePrice": 743.1622411,
-      "currentPrice": 742.7,
-      "market_value_ccy": 27970.08,
+      "currentPrice": 748.97,
+      "market_value_ccy": 28206.21,
       "cost_basis_ccy": 27987.49,
-      "ppl": -17.41,
-      "pnl_pct": -0.06,
-      "weight_pct": 93.28
+      "ppl": 218.72,
+      "pnl_pct": 0.78,
+      "weight_pct": 93.34
     },
     {
       "ticker": "MSFT_US_EQ",
@@ -128,18 +136,17 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 466.63,
-      "market_value_ccy": 1058.31,
-      "cost_basis_ccy": 1053.38,
-      "ppl": 4.93,
-      "pnl_pct": 0.47,
-      "weight_pct": 3.53
+      "currentPrice": 462.98,
+      "market_value_ccy": 1050.37,
+      "cost_basis_ccy": 1048.97,
+      "ppl": 1.4,
+      "pnl_pct": 0.13,
+      "weight_pct": 3.48
     }
   ],
   "price_history": {
     "ADBE": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -389,10 +396,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        353.8,
         353.16,
         352.51,
         349.99,
@@ -642,12 +649,12 @@
         202.61,
         205.89,
         205.06,
-        209.3
+        209.3,
+        206.62
       ]
     },
     "BKNG": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -897,10 +904,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        217.61,
         217.65,
         217.09,
         214.21,
@@ -1150,12 +1157,12 @@
         151.25,
         152.83,
         151.22,
-        153.0
+        153.0,
+        151.33
       ]
     },
     "CRM": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -1405,10 +1412,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        266.08,
         266.23,
         265.92,
         264.91,
@@ -1658,12 +1665,12 @@
         155.35,
         154.69,
         153.8,
-        156.67
+        156.67,
+        154.55
       ]
     },
     "GOOGL": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -1913,10 +1920,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        313.51,
         313.56,
         313.85,
         313.0,
@@ -2166,12 +2173,12 @@
         290.16,
         289.92,
         289.42,
-        292.91
+        292.91,
+        288.34
       ]
     },
     "MSFT": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -2421,10 +2428,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        487.71,
         487.1,
         487.48,
         483.62,
@@ -2674,12 +2681,12 @@
         458.76,
         458.91,
         460.21,
-        466.63
+        466.63,
+        462.59
       ]
     },
     "NVDA": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -2929,10 +2936,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        190.53,
         188.22,
         187.54,
         186.5,
@@ -3182,12 +3189,12 @@
         141.44,
         134.93,
         140.81,
-        141.83
+        141.83,
+        139.51
       ]
     },
     "SPGI": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -3437,10 +3444,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        500.9,
         501.51,
         499.23,
         494.41,
@@ -3690,12 +3697,12 @@
         465.43,
         466.73,
         468.76,
-        470.15
+        470.15,
+        470.77
       ]
     },
     "UBER": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -3945,10 +3952,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        81.26,
         81.5,
         82.12,
         81.71,
@@ -4198,12 +4205,12 @@
         60.42,
         60.92,
         61.22,
-        61.67
+        61.67,
+        60.57
       ]
     },
     "UNH": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -4453,10 +4460,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        331.83,
         328.94,
         332.16,
         330.11,
@@ -4706,12 +4713,12 @@
         348.73,
         344.11,
         346.31,
-        350.35
+        350.35,
+        350.21
       ]
     },
     "SXR8.DE": {
       "dates": [
-        "2025-12-23",
         "2025-12-29",
         "2025-12-30",
         "2026-01-02",
@@ -4961,10 +4968,10 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-22",
-        "2026-12-23"
+        "2026-12-23",
+        "2026-12-28"
       ],
       "closes": [
-        627.44,
         628.7,
         629.22,
         624.74,
@@ -5214,12 +5221,12 @@
         699.12,
         722.78,
         737.56,
-        742.7
+        742.7,
+        748.44
       ]
     },
     "PGR": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -5469,10 +5476,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        227.13,
         228.51,
         229.97,
         227.72,
@@ -5722,12 +5729,12 @@
         224.52,
         227.43,
         227.47,
-        230.46
+        230.46,
+        230.63
       ]
     },
     "AXP": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -5977,10 +5984,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        381.05,
         375.32,
         373.39,
         369.95,
@@ -6230,12 +6237,12 @@
         299.53,
         300.29,
         302.54,
-        306.66
+        306.66,
+        305.2
       ]
     },
     "TMUS": {
       "dates": [
-        "2025-12-26",
         "2025-12-29",
         "2025-12-30",
         "2025-12-31",
@@ -6485,10 +6492,10 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-28"
       ],
       "closes": [
-        201.0,
         203.15,
         203.8,
         203.04,
@@ -6738,7 +6745,8 @@
         168.55,
         169.05,
         169.48,
-        172.89
+        172.89,
+        173.55
       ]
     }
   },
@@ -7475,9 +7483,71 @@
       "last_checked_at": null,
       "triggered_at": null,
       "created_at": "2026-12-27T16:04:50.527536+00:00"
+    },
+    {
+      "id": 14,
+      "created_by_run_id": 32,
+      "yf_symbol": "PGR",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 212.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "PGR pulled back to rising 200-DMA support ($212, >9% GAAP earnings yield): verify combined ratio/PIF trend and run Red-Team critique for 1.5% NAV starter entry.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-04T15:01:35Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-28T15:01:35.176273+00:00"
+    },
+    {
+      "id": 15,
+      "created_by_run_id": 32,
+      "yf_symbol": "AXP",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 280.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "AXP pulled back to $280 (~13.8x fwd P/E): check net write-off/delinquency news and run Red-Team critique before considering 1.0% NAV starter entry.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-04T15:01:35Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-28T15:01:35.178711+00:00"
+    },
+    {
+      "id": 16,
+      "created_by_run_id": 32,
+      "yf_symbol": "TMUS",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 156.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "TMUS pulled back to $156 (~6.6% unlevered FCF/EV yield): run Red-Team critique and evaluate 1.2% NAV starter entry ahead of Jan 28 earnings.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-04T15:01:35Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-28T15:01:35.178843+00:00"
     }
   ],
   "recent_runs": [
+    {
+      "id": 32,
+      "run_uid": "20261228T150053Z-a149ec7e",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "baseline_market_session",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 63901,
+      "output_tokens": 4891,
+      "cost_usd": 0.189397,
+      "summary_markdown": "Patient holding cycle (`trade_intents = []`) during the Dec 28 EU/US cash-session overlap. Total Portfolio NAV rose to **30,218.55 EUR** (`100.73` Unit NAV, `-0.46%` cumulative net alpha vs. `101.18` S&P 500 Total Return) as Deutsche B\u00f6rse Xetra reopened and resolved the optical Christmas holiday stale-mark gap on `SXR8d_EQ` (`748.97 EUR`, `+218.72 EUR` uPnL, **93.34% NAV**). Our sole active single-stock carve-out, **Microsoft (`MSFT_US_EQ`, 3.48% NAV)**, holds steadily `+3.03%` above its rising 200-DMA (`$463.00` vs. `$449.39` 200-DMA, `+1.40 EUR` uPnL), supported by fresh coverage contrasting Microsoft's self-funded after-CapEx FCF and enterprise AI agent governance posture against cash-burning peers. With **96.82% of NAV deployed** (`3.18%` cash buffer) and all watchlist candidates trading above our margin-of-safety buy triggers, we execute zero trades to avoid unnecessary bid-ask and 15 bps FX friction, and armed three new zero-token conditional price alerts (`PGR <= $212`, `TMUS <= $156`, `AXP <= $280`).",
+      "started_at": "2026-12-28T15:00:53.205176+00:00",
+      "finished_at": "2026-12-28T15:02:00.474076+00:00"
+    },
     {
       "id": 31,
       "run_uid": "20261227T160031Z-ad15c006",
@@ -7936,6 +8006,17 @@
     }
   ],
   "episodic_memories": [
+    {
+      "id": 21,
+      "run_id": 32,
+      "memory_type": "DECISION",
+      "related_tickers": "MSFT,SXR8.DE",
+      "title": "MARKET_SESSION cycle: No trades (patient hold)",
+      "summary": "Patient holding cycle (`trade_intents = []`) during the Dec 28 EU/US cash-session overlap. Total Portfolio NAV rose to **30,218.55 EUR** (`100.73` Unit NAV, `-0.46%` cumulative net alpha vs. `101.18` S&P 500 Total Return) as Deutsche B\u00f6rse Xetra reopened and resolved the optical Christmas holiday stale-mark gap on `SXR8d_EQ` (`748.97 EUR`, `+218.72 EUR` uPnL, **93.34% NAV**). Our sole active single-stock carve-out, **Microsoft (`MSFT_US_EQ`, 3.48% NAV)**, holds steadily `+3.03%` above its rising 200-DMA (`$463.00` vs. `$449.39` 200-DMA, `+1.40 EUR` uPnL), supported by fresh coverage contrasting Microsoft's self-funded after-CapEx FCF and enterprise AI agent governance posture against cash-burning peers. With **96.82% of NAV deployed** (`3.18%` cash buffer) and all watchlist candidates trading above our margin-of-safety buy triggers, we execute zero trades to avoid unnecessary bid-ask and 15 bps FX friction, and armed three new zero-token conditional price alerts (`PGR <= $212`, `TMUS <= $156`, `AXP <= $280`).\nNext focus: 1) **Zero-Token Conditional Pullback Monitoring**: Expanded our Mac Mini conditional price-alert grid by arming `PGR <= $212.00` (200-DMA support, >9% GAAP earnings yield), `TMUS <= $156.00` (~6.6% unlevered FCF/EV yield), and `AXP <= $280.00` (~13.8x fwd P/E), complementing active alerts on `GOOGL <= $270`, `MSFT <= $440`, `SPGI <= $430`, `UNH <= $325`, `BKNG <= $140`, `CRM <= $140`, `NVDA <= $125`, and `UBER <= $50`.\n2) **Q1 2027 Earnings & Credit/CapEx Catalyst Calendar**: Maintain scheduled post-earnings `TACTICAL_CHECK` wakeups for **UNH** (`2027-01-15T14:45:00Z` \u2014 verify FY27 EPS/MLR guide and capital allocation following today's unsolicited Surgery Partners `SGRY` bid report), **MSFT** (`2027-01-28T14:45:00Z` \u2014 verify Azure CC growth >=28% and FCF conversion), and **GOOGL** (`2027-02-04T14:45:00Z` \u2014 verify 2027 AI CapEx moderation & FCF/buyback trajectory), alongside Research Task #8 tracking JPM/AXP consumer credit and TMUS organic FCF in mid-to-late January.",
+      "importance_score": 0.45,
+      "created_at": "2026-12-28T15:02:00.071820+00:00",
+      "score": 0.0
+    },
     {
       "id": 20,
       "run_id": 31,
