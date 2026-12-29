@@ -1,38 +1,38 @@
 {
-  "generated_at_utc": "2026-12-28T21:21:06.175024+00:00",
+  "generated_at_utc": "2026-12-29T03:56:46.778763+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 29284.22,
-    "total_unrealized_pnl_ccy": 247.57,
+    "invested_market_value_ccy": 29285.42,
+    "total_unrealized_pnl_ccy": 248.94,
     "position_count": 2
   },
   "analytics": {
     "inception_date": "2026-12-20",
-    "latest_date": "2026-12-28",
-    "days_tracked": 9,
+    "latest_date": "2026-12-29",
+    "days_tracked": 10,
     "account_ccy": "EUR",
-    "total_nav": 30246.0,
+    "total_nav": 30247.37,
     "free_cash": 961.68,
     "cash_weight_pct": 3.18,
-    "bot_unit_nav": 100.82,
-    "sp500_unit_nav": 101.6195,
-    "bot_cumulative_return_pct": 0.82,
-    "sp500_cumulative_return_pct": 1.62,
-    "cumulative_alpha_pct": -0.8,
+    "bot_unit_nav": 100.8246,
+    "sp500_unit_nav": 101.6303,
+    "bot_cumulative_return_pct": 0.825,
+    "sp500_cumulative_return_pct": 1.63,
+    "cumulative_alpha_pct": -0.806,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
-    "bot_sharpe": 4.543,
-    "sp500_sharpe": 6.322,
-    "bot_sortino": 44.555,
-    "beta_vs_sp500": -0.186,
-    "information_ratio": -2.489,
+    "bot_sharpe": 4.233,
+    "sp500_sharpe": 5.933,
+    "bot_sortino": 41.908,
+    "beta_vs_sp500": -0.172,
+    "information_ratio": -2.38,
     "bot_max_drawdown_pct": -0.08,
     "sp500_max_drawdown_pct": -0.476,
-    "avg_cash_weight_pct": 34.7,
-    "today_bot_return_pct": 0.867
+    "avg_cash_weight_pct": 31.55,
+    "today_bot_return_pct": 0.005
   },
   "equity_curve": [
     {
@@ -106,6 +106,14 @@
       "alpha_pct": -0.799,
       "total_nav": 30246.0,
       "free_cash": 961.68
+    },
+    {
+      "date": "2026-12-29",
+      "bot_unit_nav": 100.8246,
+      "sp500_unit_nav": 101.6303,
+      "alpha_pct": -0.806,
+      "total_nav": 30247.37,
+      "free_cash": 961.68
     }
   ],
   "latest_positions": [
@@ -136,11 +144,11 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 463.99,
-      "market_value_ccy": 1052.78,
-      "cost_basis_ccy": 1049.16,
-      "ppl": 3.62,
-      "pnl_pct": 0.35,
+      "currentPrice": 464.47,
+      "market_value_ccy": 1053.98,
+      "cost_basis_ccy": 1048.99,
+      "ppl": 4.99,
+      "pnl_pct": 0.48,
       "weight_pct": 3.48
     }
   ],
@@ -7536,6 +7544,20 @@
     }
   ],
   "recent_runs": [
+    {
+      "id": 34,
+      "run_uid": "20261229T035644Z-a6643a24",
+      "run_mode": "SNAPSHOT_ONLY",
+      "trigger_source": "schedule",
+      "status": "COMPLETED",
+      "model_used": "none",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "summary_markdown": "Snapshot completed: NAV=30247.37 EUR, Bot Unit NAV=100.82 vs S&P 500=101.63 (Alpha=-0.81%).",
+      "started_at": "2026-12-29T03:56:44.801376+00:00",
+      "finished_at": "2026-12-29T03:56:46.725007+00:00"
+    },
     {
       "id": 33,
       "run_uid": "20261228T212103Z-d16dd1f2",
