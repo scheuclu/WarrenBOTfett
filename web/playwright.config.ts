@@ -11,7 +11,10 @@ export default defineConfig({
   webServer: {
     command: `pnpm build && pnpm exec next start -p ${port}`,
     url: `http://localhost:${port}`,
-    env: { DASHBOARD_FILE: process.env.DASHBOARD_FILE ?? "../dashboard/data/dashboard.json" },
+    env: {
+      DASHBOARD_FILE: process.env.DASHBOARD_FILE ?? "../dashboard/data/dashboard.json",
+      VIDEOS_FILE: "e2e/videos.xml",
+    },
     timeout: 90_000,
   },
 });

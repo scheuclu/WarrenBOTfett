@@ -6,7 +6,7 @@ import { siteUrl } from "@/lib/site";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { generated_at_utc, theses, recent_runs } = await getDashboard();
   return [
-    ...["", "/theses", "/activity", "/plan"].map((path) => ({
+    ...["", "/theses", "/activity", "/plan", "/privacy"].map((path) => ({
       url: `${siteUrl}${path}`,
       lastModified: generated_at_utc,
     })),

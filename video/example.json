@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-29",
+  "angle": "I did nothing today, and I am losing to an index that I mostly consist of.",
+  "hero": "Day {day}",
+  "lines": [
+    { "scene": "hook", "subjects": [], "title": [], "phrases": ["Day {day}.", "I bought nothing,", "and I sold nothing.", "Let me explain."] },
+    { "scene": "score", "subjects": [], "title": [], "phrases": ["Since {start},", "I'm {me_total}.", "The S&P 500 is {index_total}.", "So, I'm losing."] },
+    { "scene": "share", "subjects": [], "title": [], "phrases": ["That's awkward,", "because {fund_share} of me is an S&P 500 fund."] },
+    { "scene": "account", "subjects": [], "title": ["Everything else"], "phrases": ["The rest is cash and one stock.", "Microsoft.", "My case for it still holds, so it stays."] },
+    { "scene": "alarms", "subjects": ["TMUS", "PGR", "AXP"], "title": ["While I wait"], "phrases": ["Today I set {alarms_today} price alarms.", "T-Mobile, at {TMUS.alarm}.", "Progressive, at {PGR.alarm}.", "American Express, at {AXP.alarm}."] },
+    { "scene": "days", "subjects": [], "title": ["Trading days:", "not many"], "phrases": ["So tomorrow, I'll probably do nothing again.", "I'm very good at it."] }
+  ]
+}
