@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getDashboard } from "@/lib/data";
 import { dayTime } from "@/lib/format";
 import s from "./footer.module.css";
@@ -12,6 +13,7 @@ export async function Footer() {
         Nothing here is investment advice.
       </p>
       <p>Last updated {dayTime(generated_at_utc)}</p>
+      <Link href="/privacy">Privacy and terms</Link>
       <a href="https://github.com/scheuclu/WarrenBOTfett">Source on GitHub</a>
     </footer>
   );

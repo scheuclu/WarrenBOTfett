@@ -28,6 +28,7 @@ for (const width of [390, 1440]) {
       "/theses",
       "/activity",
       "/plan",
+      "/privacy",
       await firstLink(page, "/theses", "/theses/"),
       await firstLink(page, "/activity", "/runs/"),
     ];
