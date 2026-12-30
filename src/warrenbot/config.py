@@ -153,6 +153,9 @@ class SecretsConfig(BaseModel):
     telegram_chat_id: str | None = None
     discord_webhook_url: SecretStr | None = None
     github_pat: SecretStr | None = None
+    youtube_client_id: str | None = None
+    youtube_client_secret: SecretStr | None = None
+    youtube_refresh_token: SecretStr | None = None
 
     def trading212_auth_header(self) -> str:
         """Build Trading 212 HTTP Authorization header.
@@ -393,6 +396,9 @@ def load_secrets(
         telegram_chat_id=_pick("TELEGRAM_CHAT_ID"),
         discord_webhook_url=_secret(_pick("DISCORD_WEBHOOK_URL")),
         github_pat=_secret(_pick("WARRENBOT_GH_PAT", "GH_TOKEN", "GITHUB_TOKEN")),
+        youtube_client_id=_pick("YOUTUBE_CLIENT_ID"),
+        youtube_client_secret=_secret(_pick("YOUTUBE_CLIENT_SECRET")),
+        youtube_refresh_token=_secret(_pick("YOUTUBE_REFRESH_TOKEN")),
     )
 
 
