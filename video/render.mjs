@@ -33,13 +33,17 @@ async function open(browser) {
 }
 const shoot = async (page, n) => Buffer.from(await page.evaluate((i) => window.frame(i), n), "base64");
 
+// Sound is encoded with `aac_at`, which is Apple's: the `aac` of ffmpeg 9.1 never finishes a mono voice at 192k.
 async function ffmpeg(args, feed) {
-  const run = spawn("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["pipe", "inherit", "inherit"] });
-  const closed = once(run, "close");
-  await feed?.(run.stdin);
+  const run = spawn("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["pipe", "inherit", "inherit"], timeout: 300_000, killSignal: "SIGKILL" });
+  const finished = once(run, "close").then(([code, signal]) => {
+    if (signal) throw new Error(`ffmpeg did not finish within 5 minutes (${signal})`);
+    if (code !== 0) throw new Error(`ffmpeg failed with ${code}`);
+  });
+  run.stdin.on("error", () => {}); // `finished` says what happened.
+  await Promise.race([feed?.(run.stdin), finished]); // Without ffmpeg, nobody takes the frames and the feed never ends.
   run.stdin.end();
-  const [code] = await closed;
-  if (code !== 0) throw new Error(`ffmpeg failed with ${code}`);
+  await finished;
 }
 
 // One browser each: pages of the same browser would share a process and wait for one another.
@@ -64,5 +68,5 @@ if (rest[0] === "check") {
         if (!pipe.write(await shoot(page, n))) await once(pipe, "drain");
     }))));
   await writeFile(join(out, "parts.txt"), Array.from({ length: WORKERS }, (_, w) => `file 'part-${w}.mp4'\n`).join(""));
-  await ffmpeg(["-f", "concat", "-i", join(out, "parts.txt"), "-i", join(out, "voice.wav"), "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", join(out, "video.mp4")]);
+  await ffmpeg(["-f", "concat", "-i", join(out, "parts.txt"), "-i", join(out, "voice.wav"), "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "48000", "-c:a", "aac_at", "-b:a", "192k", "-movflags", "+faststart", join(out, "video.mp4")]);
 }
