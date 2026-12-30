@@ -1,0 +1,83 @@
+name: Daily video
+
+# Follows every bot cycle. `daily.py` decides whether a video is due: after the evening
+# snapshot from Monday to Friday, and after the research session on Sunday. The late
+# snapshot in the night is a second chance if the first try failed.
+on:
+  workflow_run:
+    workflows: ["WarrenBOTfett Cycle"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Day to make, such as 2026-12-30 (empty: the one that is due)"
+        required: false
+        default: ""
+        type: string
+      publish:
+        description: "Put it on YouTube, public"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  video:
+    # The repository is public and the runner is a private Mac: only the owner's own runs may start this.
+    if: >-
+      github.actor == github.repository_owner &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 30
+    env:
+      SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: See whether a video is due
+        id: due
+        env:
+          DAY: ${{ inputs.date }}
+        run: |
+          export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          echo "VIDEO_HOME=$HOME/.warrenbotfett/videos" >> "$GITHUB_ENV"
+          uv sync --frozen
+          echo "SSL_CERT_FILE=$(uv run --no-sync python -c 'import certifi; print(certifi.where())')" >> "$GITHUB_ENV"
+          export VIDEO_HOME="$HOME/.warrenbotfett/videos"
+          # On its own line, so that an error here fails the job.
+          if [ -z "$DAY" ]; then DAY="$(uv run --no-sync python video/daily.py --due)"; fi
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+
+      - name: Install what draws the video
+        if: steps.due.outputs.day != ''
+        working-directory: web
+        run: |
+          for tool in ffmpeg node pnpm sops; do
+            command -v "$tool" >/dev/null || brew install "$tool"
+          done
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install chromium --only-shell
+
+      - name: Make and publish the video
+        if: steps.due.outputs.day != ''
+        env:
+          DAY: ${{ steps.due.outputs.day }}
+          PUBLISH: ${{ github.event_name == 'workflow_run' || inputs.publish }}
+        run: |
+          ARGS=(--date "$DAY")
+          if [ "$PUBLISH" = "true" ]; then ARGS+=(--publish); fi
+          uv run --no-sync python video/daily.py "${ARGS[@]}"
