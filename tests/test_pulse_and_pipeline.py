@@ -233,13 +233,14 @@ def test_stale_config_toml_migration_and_zero_token_failure_budget(tmp_path: Pat
     wb_home = tmp_path / "wb_home"
     wb_home.mkdir()
     (wb_home / "config.toml").write_text(
-        '[strategy]\nparking_etf_t212_ticker = "5SPYl_EQ"\n\n'
+        '[strategy]\nreserve_mode = "sp500_etf_parking"\nparking_etf_t212_ticker = "5SPYl_EQ"\n\n'
         '[llm]\nprimary_fallbacks = ["google:gemini-4-neon", "google:gemini-4-helium"]\n'
         'fast_fallbacks = ["google:gemini-3.8-flash"]\n',
         encoding="utf-8",
     )
     cfg = load_config(home_dir=wb_home, workspace_dir=tmp_path)
-    assert cfg.strategy.parking_etf_t212_ticker == "SXR8d_EQ"
+    assert cfg.strategy.reserve_mode == "money_market"
+    assert cfg.strategy.reserve_ticker == "DBXTd_EQ"
     assert cfg.llm.primary_fallbacks == [
         "google:gemini-4-neon",
         "google:gemini-4-hydrogen",

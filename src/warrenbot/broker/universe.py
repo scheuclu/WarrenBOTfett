@@ -23,6 +23,7 @@ T212_TO_YF_OVERRIDES: dict[str, str] = {
     "BRK_B_US_EQ": "BRK-B",
     "BF_B_US_EQ": "BF-B",
     "SXR8d_EQ": "SXR8.DE",
+    "DBXTd_EQ": "XEON.DE",
 }
 
 # Core S&P 500 leaders & sector metadata (11 GICS sectors) used for tagging, screening, and offline fallback
@@ -205,25 +206,29 @@ class UniverseManager:
                         now,
                     )
                 )
-            # Also seed EUR accumulating S&P 500 UCITS benchmark parking ETF
-            rows.append(
-                (
-                    "SXR8d_EQ",
-                    "IE00B5BMR087",
-                    "SXR8.DE",
-                    "",
-                    "iShares Core S&P 500 (Acc)",
-                    "SXR8",
-                    "ETF",
-                    "EUR",
-                    "Index ETF",
-                    0.001,
-                    None,
-                    None,
-                    0,
-                    now,
+            # Also seed the funds the reserve can wait in
+            for t212_tkr, isin, yf_sym, name in (
+                ("SXR8d_EQ", "IE00B5BMR087", "SXR8.DE", "iShares Core S&P 500 (Acc)"),
+                ("DBXTd_EQ", "LU0290358497", "XEON.DE", "Xtrackers II EUR Overnight Rate Swap (Acc)"),
+            ):
+                rows.append(
+                    (
+                        t212_tkr,
+                        isin,
+                        yf_sym,
+                        "",
+                        name,
+                        yf_sym.removesuffix(".DE"),
+                        "ETF",
+                        "EUR",
+                        "Index ETF",
+                        0.001,
+                        None,
+                        None,
+                        0,
+                        now,
+                    )
                 )
-            )
             with conn:
                 conn.executemany(
                     """

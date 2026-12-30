@@ -17,9 +17,10 @@ export function standingText(gapPct: number): string {
   return `${result.points} points ${relation} the S&P 500`;
 }
 
-export function cashSentence(cashPct: number): string {
-  if (cashPct >= 90) return "Almost all of it is still in cash";
-  if (cashPct >= 60) return "Most of it is still in cash";
-  if (cashPct >= 15) return `${Math.round(cashPct)}% of it is in cash`;
+/** `waitingPct` is the share in cash and in a fund that behaves like cash. */
+export function investedSentence(waitingPct: number): string {
+  if (waitingPct >= 90) return "Almost all of it is waiting to be invested";
+  if (waitingPct >= 60) return "Most of it is waiting to be invested";
+  if (waitingPct >= 15) return `${Math.round(waitingPct)}% of it is waiting to be invested`;
   return "Nearly all of it is invested";
 }

@@ -23,7 +23,7 @@ from warrenbot.benchmark.sp500 import (
 from warrenbot.broker.client import Trading212Client
 from warrenbot.broker.models import UnifiedAccountSnapshot
 from warrenbot.broker.universe import UniverseManager
-from warrenbot.config import AppConfig
+from warrenbot.config import AppConfig, StrategyConfig
 from warrenbot.db.memory import MemoryStore, build_cognitive_briefing, make_gemini_embedder
 from warrenbot.db.repository import (
     ResearchTaskRecord,
@@ -122,8 +122,8 @@ You are **WarrenBOTfett v2**, a stateful, long-horizon autonomous equity investo
 1. **Patience & Low Turnover Beat Noise**: Over-trading bleeds bid-ask spread and 15 bps cross-currency FX fees on Trading 212. Doing nothing (`trade_intents = []`) on an ordinary day when your theses remain intact is a hallmark of discipline.
 2. **No Single-Stock Buy Without a Living Thesis & Red-Team Survival**:
    - Before proposing any `BUY` / `SET_TARGET_WEIGHT` increase on an individual company stock, you MUST ensure an `APPROVED` or `HOLDING` thesis exists via `upsert_investment_thesis` with concrete fair value, bull/bear cases, and **falsifiable invalidation rules**.
-   - For any new individual company position or target weight >= 3%, call `run_red_team_critique` first so the Devil's Advocate challenges your assumptions. (Parking idle reserve cash into the configured S&P 500 reserve ETF does NOT require single-stock 10-K fundamentals or `run_red_team_critique`.)
-3. **Eliminate Cash Drag Intelligently**: Understand whether `reserve_mode` is parking idle reserve capital in the 1x physical EUR accumulating S&P 500 UCITS ETF (`SXR8d_EQ` / `SXR8.DE`, zero FX fee on EUR accounts — NEVER leveraged ETPs like `5SPYl_EQ` / `3SPYl_EQ`) or cash. Only carve capital out of the S&P 500 into an individual company when expected risk-adjusted return clearly exceeds the S&P 500.
+   - For any new individual company position or target weight >= 3%, call `run_red_team_critique` first so the Devil's Advocate challenges your assumptions. (The reserve fund needs neither 10-K fundamentals nor `run_red_team_critique`.)
+3. **Let Money Wait Where the Reserve Rule Puts It**: Your briefing has a Reserve Rule that says where money that is not in a company waits. When a BUY needs more cash, the executor sells part of the reserve fund for you. Only buy an individual company when its expected risk-adjusted return clearly exceeds the S&P 500, and NEVER buy leveraged ETPs like `5SPYl_EQ` / `3SPYl_EQ`.
 4. **Cumulative Institutional Memory & Multi-Day Planning**:
    - Use `manage_research_task` to maintain a multi-day research backlog (sector screens, 10-K deep dives, post-mortems) and record concrete findings as you complete steps.
    - Use `record_episodic_memory` (`LESSON_LEARNED`, `EARNINGS_NOTE`, `COUNTERFACTUAL`, `POST_MORTEM`) whenever you learn something reusable for future runs.
@@ -343,14 +343,13 @@ def build_portfolio_agent() -> Agent[AgentDeps, AgentCycleDecision]:
         """Invoke the independent Devil's Advocate critic to stress-test a proposed single-stock BUY candidate."""
         inst = ctx.deps.universe.resolve(symbol)
         yf_sym = inst.yf_symbol if inst else symbol.upper()
-        parking_tkr = ctx.deps.config.strategy.parking_etf_t212_ticker.upper()
-        if inst is not None and inst.t212_ticker.upper() == parking_tkr:
+        if inst is not None and ctx.deps.config.strategy.is_reserve(inst.t212_ticker):
             ctx.deps.red_teamed_symbols.add(yf_sym.upper())
             return RedTeamReview(
                 symbol=yf_sym,
                 verdict="APPROVE",
                 fatal_flaws=[],
-                valuation_critique="Configured S&P 500 reserve parking ETF — exempt from single-stock valuation critique.",
+                valuation_critique="The reserve fund is not a company, so it needs no valuation critique.",
                 recommended_max_weight_pct=15.0,
                 suggested_invalidation_rule="Rotate out as higher-conviction single-stock opportunities clear Red-Team hurdles.",
             ).model_dump()
@@ -618,6 +617,49 @@ def _format_portfolio_state(
     return "\n".join(lines), price_map, held_symbols
 
 
+def format_reserve_rule(
+    strategy: StrategyConfig, account: UnifiedAccountSnapshot, universe: UniverseManager
+) -> str:
+    """Say where money waits. It comes from the settings, so it outranks the plan and notes the agent wrote itself."""
+
+    def label(t212_ticker: str) -> str:
+        inst = universe.resolve(t212_ticker)
+        return f"`{t212_ticker}` (`{inst.yf_symbol}`)" if inst else f"`{t212_ticker}`"
+
+    reserve = strategy.reserve_ticker
+    if strategy.reserve_mode == "money_market" and reserve:
+        where = (
+            f"Money that is not in a company waits in {label(reserve)}, a euro overnight-rate fund that behaves like "
+            "cash: it earns about the euro overnight rate and its price barely moves. Do not put it in an index fund. "
+            "Trailing the S&P 500 while you wait is expected, and never a reason to pay more for a company."
+        )
+    elif strategy.reserve_mode == "sp500" and reserve:
+        where = f"Money that is not in a company waits in {label(reserve)}, a plain S&P 500 fund bought in euros."
+    else:
+        where = "Money that is not in a company stays in cash. Do not put it in a fund."
+    lines = [
+        "## Reserve Rule",
+        f"- {where}",
+        "- This is a setting, not your decision. It replaces whatever the Strategic Plan, your memories or your tasks "
+        "say about reserves, cash drag or index funds. If the plan disagrees, correct it with `update_strategic_plan`.",
+    ]
+    for position in account.positions:
+        if position.quantity <= 0 or not strategy.is_former_reserve(position.ticker):
+            continue
+        is_open, _ = universe.is_regular_market_open(position.ticker)
+        steps = f"return `EXIT_POSITION` for `{position.ticker}`"
+        if reserve:
+            steps += f" and `SET_TARGET_WEIGHT` for `{reserve}`, sized to hold the whole reserve"
+        steps += ", as `MARKET` orders"
+        when = (
+            f"Its exchange is open, so move it now: {steps}."
+            if is_open
+            else f"Its exchange is closed, so leave it for now. In the next session while it is open, {steps}."
+        )
+        lines.append(f"- You still hold {label(position.ticker)}, where the reserve used to wait. {when}")
+    return "\n".join(lines)
+
+
 async def run_cycle(
     config: AppConfig,
     *,
@@ -796,6 +838,7 @@ async def run_cycle(
 
                 user_prompt = (
                     f"{briefing_md}\n\n{portfolio_md}\n\n"
+                    f"{format_reserve_rule(config.strategy, account, universe)}\n\n"
                     f"## Cycle Instructions (`{run_mode}`)\n{mode_guidance}"
                 )
 
@@ -830,13 +873,12 @@ async def run_cycle(
 
                 # Enforce mandatory Red-Team review on large un-reviewed single-stock BUYs
                 filtered_intents: list[TradeIntent] = []
-                parking_tkr = config.strategy.parking_etf_t212_ticker.upper()
                 for intent in decision.trade_intents:
                     inst = universe.resolve(intent.ticker)
                     is_large_buy = (
                         config.llm.enable_red_team
                         and inst is not None
-                        and inst.t212_ticker.upper() != parking_tkr
+                        and not config.strategy.is_reserve(inst.t212_ticker)
                         and intent.action in {"SET_TARGET_WEIGHT", "BUY_NOTIONAL"}
                         and (intent.target_weight_pct or 0.0) >= config.llm.red_team_min_buy_weight_pct
                         and inst.yf_symbol.upper() not in deps.red_teamed_symbols

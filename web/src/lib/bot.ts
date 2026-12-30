@@ -83,8 +83,19 @@ export function shortName(name: string): string {
   return name.replace(/\s+(UCITS\b.*|ETF\b.*|\((Acc|Dist)\).*)$/i, "");
 }
 
+/** The data only names what the bot holds or has written about, and a fund it has sold is neither. */
+const FUND_NAMES: Record<string, string> = {
+  SXR8d_EQ: "iShares Core S&P 500",
+  DBXTd_EQ: "Xtrackers EUR Overnight",
+};
+
+export function isCashLike(position: Pick<Position, "category">): boolean {
+  return position.category === "Cash-Like Fund";
+}
+
 export function companyName(ticker: string, data: Pick<Dashboard, "theses" | "latest_positions">): string {
   const name =
+    FUND_NAMES[ticker] ??
     data.theses.find((thesis) => thesis.t212_ticker === ticker)?.company_name ??
     data.latest_positions.find((position) => position.ticker === ticker)?.name;
   // Trading 212 marks the exchange with a trailing lowercase letter, as in "SXR8d_EQ".

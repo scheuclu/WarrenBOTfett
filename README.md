@@ -25,7 +25,7 @@ It executes via **GitHub Actions on a self-hosted Mac Mini runner**, encrypting 
   - A lightweight macOS `launchd` pulse (`warrenbot pulse`, every 60s, 0 LLM tokens) evaluates due wakeups, conditional quotes, and daily LLM run/USD budgets, triggering `.github/workflows/warrenbot.yml` via `workflow_dispatch`.
 - **Mathematically Honest S&P 500 Total Return Benchmark**:
   - Cash-flow-matched **Shadow S&P 500 Total Return (`^SP500TR`)** ledger in account base currency with **Time-Weighted Return (TWR)** unitization (`base = 100.00`), tracking Net Alpha, Sharpe, Sortino, Information Ratio, Beta, and Max Drawdown.
-  - Optional **S&P 500 Reserve Parking** (`reserve_mode = "sp500_etf_parking"`) parks unallocated reserve capital in an accumulating S&P 500 ETF on Trading 212 to eliminate idle cash drag until high-conviction stock theses trigger.
+  - **Reserve like Berkshire's**: money that is not in a company waits in a euro overnight-rate fund (`reserve_mode = "money_market"`), which behaves like cash. The alternatives are an S&P 500 fund (`"sp500"`) and plain cash (`"cash"`).
 - **Adversarial Red-Team & Deterministic Python Risk Gatekeeper**:
   - Proposed buys above 3% NAV face an independent **Devil's Advocate (`RedTeamReview`)** critic before reaching a hard Python `RiskGatekeeper` enforcing position/sector caps, market-hours checks, sell-before-buy settlement sequencing, and order idempotency.
 - **Public Website (`web/`)**:

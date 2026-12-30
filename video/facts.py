@@ -12,6 +12,8 @@ from datetime import timedelta
 from typing import Any
 
 FUND = "FUND"  # what a script calls the S&P 500 fund
+CASH_FUND = "CASHFUND"  # and the fund where money waits for a company
+FUNDS = {FUND: "an S&P 500 fund", CASH_FUND: "a fund that behaves like cash"}
 ONES = list[str]("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 ORDINALS = {"one": "first", "two": "second", "three": "third", "five": "fifth", "eight": "eighth", "nine": "ninth", "twelve": "twelfth"}
@@ -111,9 +113,10 @@ def build(data: dict[str, Any], day: str) -> dict[str, Any]:
     done = [r for r in runs if r["status"] == "COMPLETED"]
 
     fund = {p["yf_symbol"] for p in data["latest_positions"] if p["instrument_type"] == "ETF"} | {"SXR8.DE"}
-    known = {p["ticker"]: FUND if p["yf_symbol"] in fund else p["yf_symbol"] for p in data["latest_positions"]}
-    known |= {t["t212_ticker"]: t["yf_symbol"] for t in data["theses"]} | {"SXR8d_EQ": FUND, "VUAAm_EQ": FUND}
-    held = {FUND if p["yf_symbol"] in fund else p["yf_symbol"]: p for p in data["latest_positions"]}
+    kind = lambda p: CASH_FUND if p.get("category") == "Cash-Like Fund" else FUND if p["yf_symbol"] in fund else p["yf_symbol"]  # noqa: E731
+    known = {p["ticker"]: kind(p) for p in data["latest_positions"]}
+    known |= {t["t212_ticker"]: t["yf_symbol"] for t in data["theses"]} | {"SXR8d_EQ": FUND, "VUAAm_EQ": FUND, "DBXTd_EQ": CASH_FUND}
+    held = {kind(p): p for p in data["latest_positions"]}
 
     companies: dict[str, dict[str, Any]] = {}
     for t in data["theses"]:
@@ -143,7 +146,7 @@ def build(data: dict[str, Any], day: str) -> dict[str, Any]:
             t["orders"] += 1
 
     weights = {s: p["weight_pct"] for s, p in held.items()}
-    stocks = sum(w for s, w in weights.items() if s != FUND)
+    stocks = sum(w for s, w in weights.items() if s not in FUNDS)
     cash = now["free_cash"] / now["total_nav"] * 100
     gap = (now["bot_unit_nav"] / curve[0]["bot_unit_nav"] - now["sp500_unit_nav"] / curve[0]["sp500_unit_nav"]) * 100
     lead = round(abs(gap), 1)
@@ -173,6 +176,8 @@ def build(data: dict[str, Any], day: str) -> dict[str, Any]:
     }  # fmt: skip
     if FUND in weights:
         tokens["fund_share"] = Token(f"{weights[FUND]:.0f}%", f"{spell(round(weights[FUND]))} percent", "share of me that is an S&P 500 fund")
+    if CASH_FUND in weights:
+        tokens["cash_fund_share"] = Token(f"{weights[CASH_FUND]:.0f}%", f"{spell(round(weights[CASH_FUND]))} percent", "share of me that waits in a fund that behaves like cash: it earns a little interest and hardly moves")
     if new_alarms:
         tokens["alarms_today"] = count(len(new_alarms), "companies I set a new price alarm for today")
     for s, c in companies.items():
@@ -186,12 +191,12 @@ def build(data: dict[str, Any], day: str) -> dict[str, Any]:
             tokens[f"{s}.paid"] = dollars(c["paid"], f"{name}: what I paid per share")
             tokens[f"{s}.weight"] = percent(c["weight"], f"{name}: share of me")
             tokens[f"{s}.since"] = moved((c["last"] / c["paid"] - 1) * 100, f"{name}: share price since I bought it")
+    name = lambda s: FUNDS.get(s) or companies.get(s, {}).get("name", s)  # noqa: E731
     for s, t in trades.items():
-        tokens[f"{s}.traded"] = euros(t["amount"], f"{companies.get(s, {}).get('name', 'S&P 500 fund')}: amount of today's {t['side'].lower()}")
+        tokens[f"{s}.traded"] = euros(t["amount"], f"{name(s)}: amount of today's {t['side'].lower()}")
     for s, amount in rejected.items():
-        tokens[f"{s}.rejected"] = euros(amount, f"{companies.get(s, {}).get('name', 'S&P 500 fund')}: amount of the order my broker rejected today")
+        tokens[f"{s}.rejected"] = euros(amount, f"{name(s)}: amount of the order my broker rejected today")
 
-    name = lambda s: "an S&P 500 fund" if s == FUND else companies.get(s, {}).get("name", s)  # noqa: E731
     events = [f"{t['side']} {name(s)} (symbol {s})" + (f" in {t['orders']} orders" if t["orders"] > 1 else "") for s, t in trades.items()]
     events += [f"broker REJECTED my order for {name(s)} (symbol {s})" for s in rejected]
     if len(curve) > 2 and (gap > 0) != (was > 0) and side != "level":
@@ -222,6 +227,6 @@ def build(data: dict[str, Any], day: str) -> dict[str, Any]:
             "bought": sum(t["side"] == "BUY" for t in trades.values()), "sold": sum(t["side"] == "SELL" for t in trades.values()),
             "companies": companies, "trades": {s: {**t, "show": tokens[f"{s}.traded"].show} for s, t in trades.items()},
             "rejected": {s: tokens[f"{s}.rejected"].show for s in rejected},
-            "account": {"fund": weights.get(FUND, 0), "stocks": [{"symbol": s, "name": name(s), "weight": w} for s, w in weights.items() if s != FUND], "cash": cash},
+            "account": {"fund": weights.get(FUND, 0), "cashFund": weights.get(CASH_FUND, 0), "stocks": [{"symbol": s, "name": name(s), "weight": w} for s, w in weights.items() if s not in FUNDS], "cash": cash},
         },
     }  # fmt: skip

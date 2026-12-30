@@ -1,4 +1,4 @@
-"""Order execution engine with sell-before-buy cash sequencing, S&P 500 parking trim, and idempotency."""
+"""Order execution engine with sell-before-buy cash sequencing, reserve fund sales, and idempotency."""
 
 from __future__ import annotations
 
@@ -189,7 +189,7 @@ class OrderExecutor:
         run_id: int | None,
         run_uid: str,
     ) -> ExecutionReport:
-        """Execute SELL plans first, auto-trim S&P 500 parking ETF if needed, then execute BUYs."""
+        """Execute SELL plans first, sell some of the reserve fund if needed, then execute BUYs."""
         report = ExecutionReport()
         if not approved_plans:
             return report
@@ -216,51 +216,50 @@ class OrderExecutor:
                 sell_proceeds if self.config.risk.dry_run else 0.0
             )
 
-        # 2. If reserve_mode == 'sp500_etf_parking' and active stock BUYs exceed available_cash,
-        #    automatically trim the S&P 500 parking ETF (if held and its exchange is open).
-        #    Buying more of the parking ETF is never a reason to sell it.
-        parking_tkr = self.config.strategy.parking_etf_t212_ticker
+        # 2. If stock BUYs exceed available_cash, sell some of the reserve fund (if held and its
+        #    exchange is open). Buying more of the reserve fund is never a reason to sell it.
+        strategy = self.config.strategy
         stock_buys = sum(
-            p.estimated_notional_ccy for p in buys if p.t212_ticker.upper() != parking_tkr.upper()
+            p.estimated_notional_ccy for p in buys if not strategy.is_reserve(p.t212_ticker)
         )
         min_buffer_ccy = account.total_equity * (self.config.strategy.min_cash_buffer_pct / 100.0)
         # Leave 0.5% for FX and price moves plus the cash buffer, or more if the broker's limit needs it.
         cash_needed = max(stock_buys * 1.005 + min_buffer_ccy, stock_buys / self._spendable(1.0))
         if (
-            self.config.strategy.reserve_mode == "sp500_etf_parking"
+            strategy.reserve_ticker is not None
             and stock_buys > 0
             and cash_needed > available_cash
         ):
             shortfall = cash_needed - available_cash
-            parking_pos = next(
-                (p for p in account.positions if p.ticker.upper() == parking_tkr.upper()),
+            reserve_pos = next(
+                (p for p in account.positions if strategy.is_reserve(p.ticker)),
                 None,
             )
-            is_open, _ = self.universe.is_regular_market_open(parking_tkr)
-            if parking_pos and parking_pos.quantity > 0 and is_open:
-                inst = self.universe.resolve(parking_tkr)
+            is_open, _ = self.universe.is_regular_market_open(strategy.reserve_ticker)
+            if reserve_pos and reserve_pos.quantity > 0 and is_open:
+                inst = self.universe.resolve(strategy.reserve_ticker)
                 inst_ccy = inst.currency_code if inst else account.currency
                 px_ccy = self.gatekeeper._inst_price_to_account_ccy(
-                    parking_pos.currentPrice, inst_ccy, account.currency, quotes
+                    reserve_pos.currentPrice, inst_ccy, account.currency, quotes
                 )
                 if px_ccy > 0:
                     min_qty = inst.min_trade_quantity if inst else 0.001
                     trim_qty = min(
-                        parking_pos.quantity,
+                        reserve_pos.quantity,
                         _floor_to_step((shortfall * 1.01) / px_ccy, min_qty),
                     )
                     if trim_qty >= min_qty:
                         trim_plan = ApprovedOrderPlan(
-                            t212_ticker=parking_pos.ticker,
-                            yf_symbol=inst.yf_symbol if inst else "SPY",
+                            t212_ticker=reserve_pos.ticker,
+                            yf_symbol=inst.yf_symbol if inst else reserve_pos.ticker,
                             sector="Index ETF",
                             side="SELL",
                             order_type="MARKET",
                             quantity=trim_qty,
                             estimated_notional_ccy=round(trim_qty * px_ccy, 2),
-                            reference_price_inst_ccy=parking_pos.currentPrice,
+                            reference_price_inst_ccy=reserve_pos.currentPrice,
                             instrument_ccy=inst_ccy,
-                            reasoning="Auto-trim S&P 500 reserve parking ETF to fund high-conviction stock buy.",
+                            reasoning="Sold part of the reserve fund to pay for a stock.",
                         )
                         trim_res = await self._submit_single(
                             client, trim_plan, run_id=run_id, run_uid=run_uid

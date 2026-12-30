@@ -3,6 +3,8 @@ const W = 1080, H = 1920, LEFT = 72, RIGHT = 948;
 const C = { ground: "#08171c", panel: "#0d1f26", raised: "#14292f", ink: "#e4edee", soft: "#c0cfd3", quiet: "#93a9af", line: "#1e343c", bot: "#2fa6c0", index: "#e8663a", spark: "#b9f1fb" };
 /* The only type sizes in the video. */
 const T = { hero: 216, title: 92, large: 54, medium: 44, small: 34 };
+/* What is not a company: its name, the word on its seal, its color, its token and its share of the account. */
+const FUNDS = { FUND: ["S&P 500 fund", "S&P 500", C.index, "fund_share", "fund"], CASHFUND: ["Cash-like fund", "€", C.soft, "cash_fund_share", "cashFund"] };
 const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d", { willReadFrequently: true });
 let data, tones, sparks;
 const problems = new Set();
@@ -178,7 +180,7 @@ function titles(t, l) {
 }
 /** The company a scene is about, unless its title already says so. */
 function subject(t, l, color = C.bot) {
-  const name = data.facts.companies[l.subjects[0]]?.name ?? "S&P 500 fund";
+  const name = data.facts.companies[l.subjects[0]]?.name ?? FUNDS[l.subjects[0]][0];
   if (!l.title.some((row) => row.includes(name))) text(name, LEFT, 330 + (l.title.length - 1) * 98 + 72, T.medium, { color, alpha: since(t, begin(l) + 0.25) });
 }
 const names = () => [...Object.values(data.facts.companies).map((c) => c.name)];
@@ -293,20 +295,20 @@ const scenes = {
     text("is an S&P 500 fund", x, 392, T.medium, { alpha: q, rise: (1 - q) * 20 });
   },
   trade(t, l) {
-    const s = l.subjects[0], deal = data.facts.trades[s], c = data.facts.companies[s], start = begin(l), color = c ? C.bot : C.index;
+    const s = l.subjects[0], deal = data.facts.trades[s], c = data.facts.companies[s], start = begin(l), [, short, tint, token, part] = FUNDS[s] ?? [], color = c ? C.bot : tint;
     titles(t, l);
     subject(t, l, color);
     seal(s, c?.conviction ?? 5, 510, 700, 210, ease((t - start - 0.2) / 2), t * 0.5, color);
-    text(c ? s : "S&P 500", 510, 715, T.medium, { color, align: "center", alpha: since(t, start + 0.5) });
-    const weight = c ? c.weight : data.facts.account.fund, items = [[deal.show, deal.side === "BUY" ? "Bought today" : "Sold today", when(l, `${s}.traded`, start + 1), color]];
-    if (deal.side === "BUY") items.push([`${c ? weight.toFixed(1) : Math.round(weight)}%`, "of me", when(l, c ? `${s}.weight` : "fund_share", start + 1.4)]);
+    text(c ? s : short, 510, 715, T.medium, { color, align: "center", alpha: since(t, start + 0.5) });
+    const weight = c ? c.weight : data.facts.account[part], items = [[deal.show, deal.side === "BUY" ? "Bought today" : "Sold today", when(l, `${s}.traded`, start + 1), color]];
+    if (deal.side === "BUY") items.push([`${c ? weight.toFixed(1) : Math.round(weight)}%`, "of me", when(l, c ? `${s}.weight` : token, start + 1.4)]);
     if (c?.paid && deal.side === "BUY") items.push([`$${Math.round(c.paid)}`, "per share", when(l, `${s}.paid`, start + 1.8)]);
     figures(t, 1040, items);
   },
   rejected(t, l) {
     const s = l.subjects[0], start = begin(l), at = said(l, /reject|refus|turned|declin|\bno\b/i) ?? start + 1, p = since(t, at, 0.35);
     titles(t, l);
-    subject(t, l, data.facts.companies[s] ? C.bot : C.index);
+    subject(t, l, data.facts.companies[s] ? C.bot : FUNDS[s][2]);
     ctx.save(); /* A dashed seal: the order that never happened. */
     ctx.setLineDash([14, 11]);
     ctx.strokeStyle = p > 0 ? C.quiet : C.index;
@@ -359,10 +361,10 @@ const scenes = {
     });
   },
   account(t, l) {
-    const { fund, stocks, cash } = data.facts.account, start = begin(l), total = RIGHT - LEFT;
+    const { stocks, cash, ...funds } = data.facts.account, start = begin(l), total = RIGHT - LEFT;
     titles(t, l);
-    const own = stocks.reduce((sum, s) => sum + s.weight, 0), whole = fund + own + cash;
-    const parts = [["S&P 500 fund", fund, C.index, "fund_share"], [stocks.length === 1 ? stocks[0].name : `${stocks.length} companies`, own, C.bot, "stock_share"], ["Cash", cash, C.quiet, "cash_share"]].filter((p) => p[1] > 0.05).map((p) => [p[0], p[1] / whole, p[2], p[3], p[1]]);
+    const own = stocks.reduce((sum, s) => sum + s.weight, 0), held = Object.values(FUNDS).map(([name, , color, token, part]) => [name, funds[part], color, token]), whole = held.reduce((sum, f) => sum + f[1], own + cash);
+    const parts = [...held, [stocks.length === 1 ? stocks[0].name : `${stocks.length} companies`, own, C.bot, "stock_share"], ["Cash", cash, C.quiet, "cash_share"]].filter((p) => p[1] > 0.05).map((p) => [p[0], p[1] / whole, p[2], p[3], p[1]]);
     stocks.slice(0, 3).forEach((s, i, few) => {
       const cx = 510 + (i - (few.length - 1) / 2) * 290, r = few.length > 2 ? 135 : 170;
       seal(s.symbol, data.facts.companies[s.symbol]?.conviction ?? 3, cx, 650, r, ease((t - start - 0.2 - i * 0.15) / 2.2), t * 0.5);

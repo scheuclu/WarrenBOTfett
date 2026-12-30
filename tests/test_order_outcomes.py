@@ -132,7 +132,7 @@ def _mostly_parked(free_cash: float) -> UnifiedAccountSnapshot:
         positions_market_value=28000.0,
         total_equity=28000.0 + free_cash,
         positions=[
-            Position(ticker="SXR8d_EQ", quantity=40.0, averagePrice=700.0, currentPrice=700.0, ppl=0.0)
+            Position(ticker="DBXTd_EQ", quantity=40.0, averagePrice=700.0, currentPrice=700.0, ppl=0.0)
         ],
     )
 
@@ -159,7 +159,7 @@ async def test_selling_the_fund_raises_enough_cash_for_the_whole_stock_buy(
 async def test_topping_up_the_fund_never_sells_it_first(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    plan = _buy("SXR8d_EQ", "SXR8.DE", 700.0, 1600.0)
+    plan = _buy("DBXTd_EQ", "XEON.DE", 700.0, 1600.0)
     _, sent = await _execute(_config(tmp_path), plan, _mostly_parked(1650.0), monkeypatch)
     assert len(sent) == 1
     assert sent[0]["quantity"] > 0
@@ -180,17 +180,17 @@ async def test_a_run_reports_the_order_that_failed_and_the_trade_that_was_blocke
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(UniverseManager, "is_regular_market_open", lambda *_, **__: (True, "open"))
     cfg = _config(tmp_path)
-    claim = "Moved the reserve into the S&P 500 fund. No other trades today."
+    claim = "Moved the reserve into the overnight-rate fund. No other trades today."
     decision = AgentCycleDecision(
         executive_summary=claim,
         market_and_benchmark_commentary="Level with the index.",
         trade_intents=[
             TradeIntent(
-                ticker="SXR8d_EQ",
+                ticker="DBXTd_EQ",
                 action="SET_TARGET_WEIGHT",
                 target_weight_pct=94.0,
-                limit_price=740.64,
-                reasoning="Put idle cash to work in the index while waiting for better prices.",
+                limit_price=151.2,
+                reasoning="Let the money earn the overnight rate while waiting for better prices.",
             ),
             TradeIntent(
                 ticker="MSFT_US_EQ",
@@ -210,12 +210,12 @@ async def test_a_run_reports_the_order_that_failed_and_the_trade_that_was_blocke
                 json=[
                     {**instrument, "ticker": "MSFT_US_EQ", "currencyCode": "USD", "name": "Microsoft", "shortName": "MSFT"},
                     {
-                        "ticker": "SXR8d_EQ",
+                        "ticker": "DBXTd_EQ",
                         "type": "ETF",
-                        "isin": "IE00B5BMR087",
+                        "isin": "LU0290358497",
                         "currencyCode": "EUR",
-                        "name": "iShares Core S&P 500 UCITS ETF USD (Acc)",
-                        "shortName": "SXR8",
+                        "name": "Xtrackers II EUR Overnight Rate Swap (Acc)",
+                        "shortName": "XEON",
                         "minTradeQuantity": 0.001,
                     },
                 ],
@@ -259,6 +259,6 @@ async def test_a_run_reports_the_order_that_failed_and_the_trade_that_was_blocke
     memory = dashboard["episodic_memories"][0]["summary"]
     for text in (summary, memory):
         assert text.startswith("The order to buy ")
-        assert "SXR8.DE failed (Insufficient funds)." in text
+        assert "XEON.DE failed (Insufficient funds)." in text
         assert "The risk rules blocked SET_TARGET_WEIGHT on MSFT_US_EQ (No APPROVED/HOLDING thesis" in text
         assert claim in text
