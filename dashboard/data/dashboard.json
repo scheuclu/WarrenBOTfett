@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-30T02:07:13.285748+00:00",
+  "generated_at_utc": "2026-12-30T15:01:28.832094+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "sp500_etf_parking",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 29348.21,
-    "total_unrealized_pnl_ccy": 311.81,
+    "invested_market_value_ccy": 29528.79,
+    "total_unrealized_pnl_ccy": 492.19,
     "position_count": 2
   },
   "analytics": {
@@ -14,25 +14,25 @@
     "latest_date": "2026-12-30",
     "days_tracked": 11,
     "account_ccy": "EUR",
-    "total_nav": 30310.24,
+    "total_nav": 30490.62,
     "free_cash": 961.68,
-    "cash_weight_pct": 3.17,
-    "bot_unit_nav": 101.0341,
-    "sp500_unit_nav": 101.6382,
-    "bot_cumulative_return_pct": 1.034,
-    "sp500_cumulative_return_pct": 1.638,
-    "cumulative_alpha_pct": -0.604,
+    "cash_weight_pct": 3.15,
+    "bot_unit_nav": 101.6354,
+    "sp500_unit_nav": 101.7666,
+    "bot_cumulative_return_pct": 1.635,
+    "sp500_cumulative_return_pct": 1.767,
+    "cumulative_alpha_pct": -0.131,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
-    "bot_sharpe": 5.125,
-    "sp500_sharpe": 5.592,
-    "bot_sortino": 48.48,
-    "beta_vs_sp500": -0.178,
-    "information_ratio": -1.685,
+    "bot_sharpe": 7.48,
+    "sp500_sharpe": 6.12,
+    "bot_sortino": 74.83,
+    "beta_vs_sp500": -0.211,
+    "information_ratio": -0.355,
     "bot_max_drawdown_pct": -0.08,
     "sp500_max_drawdown_pct": -0.476,
     "avg_cash_weight_pct": 28.97,
-    "today_bot_return_pct": 0.011
+    "today_bot_return_pct": 0.606
   },
   "equity_curve": [
     {
@@ -117,10 +117,10 @@
     },
     {
       "date": "2026-12-30",
-      "bot_unit_nav": 101.0341,
-      "sp500_unit_nav": 101.6382,
-      "alpha_pct": -0.604,
-      "total_nav": 30310.24,
+      "bot_unit_nav": 101.6354,
+      "sp500_unit_nav": 101.7666,
+      "alpha_pct": -0.131,
+      "total_nav": 30490.62,
       "free_cash": 961.68
     }
   ],
@@ -135,12 +135,12 @@
       "category": "S&P 500 Core ETF",
       "quantity": 37.66,
       "averagePrice": 743.1622411,
-      "currentPrice": 751.32,
-      "market_value_ccy": 28294.71,
+      "currentPrice": 755.94,
+      "market_value_ccy": 28468.7,
       "cost_basis_ccy": 27987.49,
-      "ppl": 307.22,
-      "pnl_pct": 1.1,
-      "weight_pct": 93.35
+      "ppl": 481.21,
+      "pnl_pct": 1.72,
+      "weight_pct": 93.37
     },
     {
       "ticker": "MSFT_US_EQ",
@@ -152,11 +152,11 @@
       "category": "Information Technology",
       "quantity": 2.421,
       "averagePrice": 463.56051219,
-      "currentPrice": 462.63,
-      "market_value_ccy": 1053.5,
-      "cost_basis_ccy": 1048.91,
-      "ppl": 4.59,
-      "pnl_pct": 0.44,
+      "currentPrice": 464.93,
+      "market_value_ccy": 1060.09,
+      "cost_basis_ccy": 1049.11,
+      "ppl": 10.98,
+      "pnl_pct": 1.05,
       "weight_pct": 3.48
     }
   ],
@@ -412,7 +412,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         352.51,
@@ -664,7 +666,9 @@
         205.89,
         205.06,
         209.3,
-        207.25
+        207.25,
+        205.01,
+        205.34
       ]
     },
     "BKNG": {
@@ -918,7 +922,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         217.09,
@@ -1170,7 +1176,9 @@
         152.83,
         151.22,
         153.0,
-        151.58
+        151.58,
+        149.19,
+        148.23
       ]
     },
     "CRM": {
@@ -1424,7 +1432,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         265.92,
@@ -1676,7 +1686,9 @@
         154.69,
         153.8,
         156.67,
-        156.03
+        156.03,
+        156.29,
+        158.23
       ]
     },
     "GOOGL": {
@@ -1930,7 +1942,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         313.85,
@@ -2182,7 +2196,9 @@
         289.92,
         289.42,
         292.91,
-        290.16
+        290.16,
+        285.55,
+        283.85
       ]
     },
     "MSFT": {
@@ -2436,7 +2452,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         487.48,
@@ -2688,7 +2706,9 @@
         458.91,
         460.21,
         466.63,
-        463.73
+        463.73,
+        461.84,
+        465.0
       ]
     },
     "NVDA": {
@@ -2942,7 +2962,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         187.54,
@@ -3194,7 +3216,9 @@
         134.93,
         140.81,
         141.83,
-        141.85
+        141.85,
+        140.11,
+        138.79
       ]
     },
     "SPGI": {
@@ -3448,7 +3472,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         499.23,
@@ -3700,7 +3726,9 @@
         466.73,
         468.76,
         470.15,
-        470.6
+        470.6,
+        471.05,
+        471.55
       ]
     },
     "UBER": {
@@ -3954,7 +3982,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         82.12,
@@ -4206,7 +4236,9 @@
         60.92,
         61.22,
         61.67,
-        60.86
+        60.86,
+        58.86,
+        58.74
       ]
     },
     "UNH": {
@@ -4460,7 +4492,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         332.16,
@@ -4712,12 +4746,13 @@
         344.11,
         346.31,
         350.35,
-        355.21
+        355.21,
+        353.85,
+        352.17
       ]
     },
     "SXR8.DE": {
       "dates": [
-        "2025-12-29",
         "2025-12-30",
         "2026-01-02",
         "2026-01-05",
@@ -4968,10 +5003,11 @@
         "2026-12-21",
         "2026-12-22",
         "2026-12-23",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
-        628.7,
         629.22,
         624.74,
         632.16,
@@ -5222,7 +5258,9 @@
         741.16,
         737.56,
         742.7,
-        749.64
+        749.64,
+        751.32,
+        755.94
       ]
     },
     "PGR": {
@@ -5476,7 +5514,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         229.97,
@@ -5728,7 +5768,9 @@
         227.43,
         227.47,
         230.46,
-        231.1
+        231.1,
+        232.33,
+        231.87
       ]
     },
     "AXP": {
@@ -5982,7 +6024,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         373.39,
@@ -6234,7 +6278,9 @@
         300.29,
         302.54,
         306.66,
-        306.86
+        306.86,
+        305.86,
+        304.85
       ]
     },
     "TMUS": {
@@ -6488,7 +6534,9 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
       ],
       "closes": [
         203.8,
@@ -6740,7 +6788,9 @@
         169.05,
         169.48,
         172.89,
-        171.25
+        171.25,
+        171.6,
+        171.22
       ]
     }
   },
@@ -7573,9 +7623,55 @@
       "last_checked_at": null,
       "triggered_at": null,
       "created_at": "2026-12-29T15:01:39.004385+00:00"
+    },
+    {
+      "id": 20,
+      "created_by_run_id": 38,
+      "yf_symbol": "PGR",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 212.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "PGR pulled back to <=$212 (~9.3% GAAP earnings yield, near 200-DMA $214): verify combined ratio (<94%) & PIF growth news, run Red-Team critique, and evaluate 1.5% NAV starter entry.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-06T15:01:07Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-30T15:01:07.260611+00:00"
+    },
+    {
+      "id": 21,
+      "created_by_run_id": 38,
+      "yf_symbol": "TMUS",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 156.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "TMUS pulled back to <=$156 (~6.5%+ unlevered FCF/EV yield): verify postpaid churn/telecom pricing news ahead of Jan 28 earnings, run Red-Team critique, and evaluate 1.2% NAV starter entry.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-06T15:01:07Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2026-12-30T15:01:07.260889+00:00"
     }
   ],
   "recent_runs": [
+    {
+      "id": 38,
+      "run_uid": "20261230T150023Z-99f0417e",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "baseline_market_session",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 63429,
+      "output_tokens": 4597,
+      "cost_usd": 0.18305,
+      "summary_markdown": "Maintain disciplined patient holding (`trade_intents = []`) during the penultimate trading session of 2026. Total Portfolio NAV advanced to 30,490.62 EUR (Unit NAV 101.64 vs. S&P 500 TR 101.77, -0.13% cumulative net alpha, -0.08% max drawdown vs. -0.48% benchmark drawdown). The portfolio remains cleanly positioned at 96.85% invested across our zero-FX-fee physical EUR accumulating S&P 500 UCITS core (`SXR8d_EQ` at 93.37% NAV, +481.21 EUR uPnL) and our sole active single-stock conviction holding `MSFT_US_EQ` (3.48% NAV vs. 3.5% target, +10.98 EUR uPnL), retaining a 3.15% free cash buffer (961.68 EUR). None of our watchlist entry gates triggered today, though `GOOGL` ($284.10) and `BKNG` ($148.41) drifted closer to their disciplined pullback alerts ($270.00 and $140.00, respectively). Armed two new zero-token conditional price alerts on high-yield watchlist candidates `PGR <= $212.00` and `TMUS <= $156.00` through Jan 6, 2027.",
+      "started_at": "2026-12-30T15:00:23.331228+00:00",
+      "finished_at": "2026-12-30T15:01:28.771915+00:00"
+    },
     {
       "id": 37,
       "run_uid": "20261230T020711Z-cc6bded5",
@@ -8118,6 +8214,17 @@
     }
   ],
   "episodic_memories": [
+    {
+      "id": 24,
+      "run_id": 38,
+      "memory_type": "DECISION",
+      "related_tickers": "MSFT,SXR8.DE",
+      "title": "MARKET_SESSION cycle: No trades (patient hold)",
+      "summary": "Maintain disciplined patient holding (`trade_intents = []`) during the penultimate trading session of 2026. Total Portfolio NAV advanced to 30,490.62 EUR (Unit NAV 101.64 vs. S&P 500 TR 101.77, -0.13% cumulative net alpha, -0.08% max drawdown vs. -0.48% benchmark drawdown). The portfolio remains cleanly positioned at 96.85% invested across our zero-FX-fee physical EUR accumulating S&P 500 UCITS core (`SXR8d_EQ` at 93.37% NAV, +481.21 EUR uPnL) and our sole active single-stock conviction holding `MSFT_US_EQ` (3.48% NAV vs. 3.5% target, +10.98 EUR uPnL), retaining a 3.15% free cash buffer (961.68 EUR). None of our watchlist entry gates triggered today, though `GOOGL` ($284.10) and `BKNG` ($148.41) drifted closer to their disciplined pullback alerts ($270.00 and $140.00, respectively). Armed two new zero-token conditional price alerts on high-yield watchlist candidates `PGR <= $212.00` and `TMUS <= $156.00` through Jan 6, 2027.\nNext focus: 1) Let our 10 active zero-token conditional price alerts govern opportunistic pullback entries into early January (`GOOGL <= $270` [currently $284.10, 5.0% away], `BKNG <= $140` [currently $148.41, 5.7% away], `MSFT <= $440`, `SPGI <= $430`, `PGR <= $212`, `TMUS <= $156`, `UNH <= $325`, `CRM <= $140`, `NVDA <= $125`, `UBER <= $50`), refreshing the Jan 3 batch during our early-January session. 2) Prepare Q1 2027 earnings scorecards on Task #8 (JPM Jan 14 consumer credit read-through, UNH Jan 15 Q4 earnings via Wakeup #8, MSFT Jan 27/28 via Wakeup #3, TMUS Jan 28, AXP Jan 29, and GOOGL Feb 3/4 via Wakeup #9).",
+      "importance_score": 0.45,
+      "created_at": "2026-12-30T15:01:28.225124+00:00",
+      "score": 0.0
+    },
     {
       "id": 23,
       "run_id": 35,
