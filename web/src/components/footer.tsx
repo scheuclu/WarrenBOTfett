@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { getDashboard } from "@/lib/data";
 import { dayTime } from "@/lib/format";
+import { CHANNEL_URL } from "@/lib/videos";
 import s from "./footer.module.css";
 
 export async function Footer() {
@@ -12,6 +14,8 @@ export async function Footer() {
         Nothing here is investment advice.
       </p>
       <p>Last updated {dayTime(generated_at_utc)}</p>
+      <Link href="/privacy">Privacy and terms</Link>
+      <a href={CHANNEL_URL}>Videos on YouTube</a>
       <a href="https://github.com/scheuclu/WarrenBOTfett">Source on GitHub</a>
     </footer>
   );

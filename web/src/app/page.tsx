@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Countdown } from "@/components/countdown";
+import { Episode } from "@/components/episode";
 import { Holdings } from "@/components/holdings";
 import { NextSession } from "@/components/next-session";
 import { Page } from "@/components/page";
 import { Race } from "@/components/race";
 import { SessionCard } from "@/components/session-card";
 import { Waiting } from "@/components/waiting";
-import { isCashLike, isOut, isOwned, isSession } from "@/lib/bot";
-import { getDashboard, getNextSession } from "@/lib/data";
+import { findSession, isCashLike, isOut, isOwned, isSession } from "@/lib/bot";
+import { getDashboard, getNextSession, getVideos } from "@/lib/data";
 import { day, dayTime, money } from "@/lib/format";
 import { toRace } from "@/lib/race";
 import { investedSentence, standingText } from "@/lib/standing";
@@ -24,6 +25,7 @@ export default async function Home() {
   const currency = analytics.account_ccy;
   const next = await getNextSession();
   const latest = data.recent_runs.find(isSession);
+  const [video] = await getVideos();
   const waiting = data.theses.filter((thesis) => !isOwned(thesis) && !isOut(thesis));
   const cashLikePct = data.latest_positions.filter(isCashLike).reduce((sum, fund) => sum + fund.weight_pct, 0);
 
@@ -42,6 +44,13 @@ export default async function Home() {
         <h2>{investedSentence(analytics.cash_weight_pct + cashLikePct)}</h2>
         <Holdings data={data} />
       </section>
+
+      {video ? (
+        <section className={`wrap ${s.section}`}>
+          <h2>Its latest video</h2>
+          <Episode video={video} session={findSession(data.recent_runs, String(video.session))} />
+        </section>
+      ) : null}
 
       <div className={`wrap ${s.section} ${s.pair}`}>
         {latest ? (

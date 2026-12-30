@@ -320,6 +320,9 @@ def cmd_secrets(
         ("TELEGRAM_BOT_TOKEN", sec.telegram_bot_token is not None),
         ("DISCORD_WEBHOOK_URL", sec.discord_webhook_url is not None),
         ("WARRENBOT_GH_PAT", sec.github_pat is not None),
+        ("YOUTUBE_CLIENT_ID", sec.youtube_client_id is not None),
+        ("YOUTUBE_CLIENT_SECRET", sec.youtube_client_secret is not None),
+        ("YOUTUBE_REFRESH_TOKEN", sec.youtube_refresh_token is not None),
     ]
     for name, present in fields:
         tbl.add_row(name, "[bold green]✓ decrypted[/]" if present else "[dim]— empty[/]")

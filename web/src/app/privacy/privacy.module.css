@@ -1,0 +1,8 @@
+.sections {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.sections h2 {
+  margin-bottom: 14px;
+}

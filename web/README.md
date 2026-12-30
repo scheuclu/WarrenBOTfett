@@ -17,7 +17,9 @@ After each run the bot commits `dashboard/data/dashboard.json` to `main`. The si
 
 The export also carries a year of daily closing prices for each company (`price_history`, from Yahoo). The price charts and sparklines need it. Without it, a thesis shows a simple price scale and the lists leave those columns out.
 
-Set `DASHBOARD_FILE` to read a local file instead. `.preview/` is git-ignored, so it is a good place for one. No other configuration or secret is needed.
+The videos come from the public feed of the YouTube channel, which needs no key. A video belongs to the day of the session its description links to, so videos without such a link are left out. If YouTube does not answer, the pages simply have no video until the next check. The player loads only when someone presses play.
+
+Set `VIDEOS_FILE` to read a saved feed instead, such as `e2e/videos.xml`. Set `DASHBOARD_FILE` to read a local file instead. `.preview/` is git-ignored, so it is a good place for one. No other configuration or secret is needed.
 
 ## Deploying
 

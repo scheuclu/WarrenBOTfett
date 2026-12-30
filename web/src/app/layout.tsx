@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   description: "An AI that researches, picks and trades stocks on its own, measured every day against the S&P 500.",
   openGraph: { siteName: "WarrenBOTfett", type: "website" },
   twitter: { card: "summary_large_image" },
+  // Proves to Google Search Console that this site is ours. Removing it ends the access.
+  verification: { google: "-ajhaf75wobxhGApIFugV6GfTaMbzj-YduPjfspFvzA" },
 };
 
 export const viewport: Viewport = {
