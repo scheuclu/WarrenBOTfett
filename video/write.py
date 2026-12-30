@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any, Literal
 
-from facts import ONES, Token, dollars, euros, percent, plain, spell
+from facts import FUNDS, ONES, Token, dollars, euros, percent, plain, spell
 from google import genai
 from pydantic import BaseModel, Field
 
@@ -26,12 +26,12 @@ WORDS = range(65, 136)  # about 30 to 60 seconds
 SCENES = {
     "hook": "Always first, only once. The big portrait, with `hero` in huge type above it. Say 'bought nothing' or 'sold nothing' and a counter shows it.",
     "score": "My line racing the S&P 500's line. Say {me_total} and {index_total}, then who leads, best with {gap}. The title is drawn for you: leave it empty.",
-    "share": "The big portrait fills up with the S&P 500's color to {fund_share}. No title.",
+    "share": "The big portrait fills up with the S&P 500's color to {fund_share}. Only while there is a {fund_share} token. No title.",
     "trade": "Something I bought or sold today. One subject. Its seal, with amount, share of me and price.",
     "rejected": "An order my broker rejected today. One subject. Its seal stays dashed and is crossed out.",
     "company": "One company's share price, with what I paid or with my price alarm. One subject.",
     "alarms": "Two or three companies with price alarms, listed. Two or three subjects, each with an .alarm token. Name each company in its own phrase. A second alarms line with the same subjects may say how far they must fall, with a .to_go token.",
-    "account": "Everything I own as one bar: fund, companies, cash.",
+    "account": "Everything I own as one bar: funds, companies, cash.",
     "sieve": "Many dots, of which only a few stay lit. For research that looked at `count` things and kept `kept` of them. Both must be keys of `notes`.",
     "statement": "One thought in very large type: the title, two to four rows. For a lesson or a turn in the story.",
     "days": "A calendar of the days I traded. Good before the end.",
@@ -47,7 +47,7 @@ class Note(BaseModel):
 
 class Line(BaseModel):
     scene: Scene
-    subjects: list[str] = Field(description="symbols the scene shows, such as MSFT or FUND, or empty")
+    subjects: list[str] = Field(description="symbols the scene shows, such as MSFT, FUND or CASHFUND, or empty")
     title: list[str] = Field(description="one or two rows of at most 17 characters. statement: two to four rows")
     phrases: list[str] = Field(description="one to four captions, spoken in order. Each ends with , . ? or !")
     count: str = Field(description="sieve only: a note key, otherwise empty")
@@ -194,7 +194,7 @@ def rules(draft: Draft, facts: dict[str, Any], earlier: list[dict]) -> list[str]
         bad.append("the same price alarms were listed in an earlier episode: tell something else")
     for line in draft.lines:
         name, s = line.scene, line.subjects
-        if any(q not in companies and q != "FUND" for q in s):
+        if any(q not in companies and q not in FUNDS for q in s):
             bad.append(f"{name}: unknown subject in {s}")
             continue
         if name == "trade" and (len(s) != 1 or s[0] not in facts["trades"]) or name == "rejected" and (len(s) != 1 or s[0] not in facts["rejected"]):
@@ -204,7 +204,7 @@ def rules(draft: Draft, facts: dict[str, Any], earlier: list[dict]) -> list[str]
         if name == "alarms" and (not 2 <= len(s) <= 3 or any(not companies.get(q, {}).get("alarm") for q in s)):
             bad.append(f"alarms: two or three subjects that have an alarm are needed, not {s}")
         if name == "share" and "fund_share" not in tokens:
-            bad.append("share: I own no fund yet")
+            bad.append("share: I own no S&P 500 fund")
         if name == "sieve":
             keys = [k.removeprefix("note.").strip("{}").removeprefix("note.") for k in (line.count, line.kept)]
             size = {n.key: amount(n.number) for n in draft.notes}

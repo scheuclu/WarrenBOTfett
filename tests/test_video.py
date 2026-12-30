@@ -25,9 +25,9 @@ import write  # noqa: E402
 
 
 @pytest.fixture
-def known() -> dict:
+def exported() -> dict:
     day = "2026-12-23"
-    data = {
+    return {
         "equity_curve": [
             {"date": "2026-12-22", "bot_unit_nav": 100.0, "sp500_unit_nav": 100.0, "free_cash": 3000.0, "total_nav": 30000.0},
             {"date": day, "bot_unit_nav": 99.5, "sp500_unit_nav": 101.0, "free_cash": 1000.0, "total_nav": 29850.0},
@@ -44,7 +44,11 @@ def known() -> dict:
         "episodic_memories": [],
         "research_tasks": [],
     }
-    return facts.build(data, day)
+
+
+@pytest.fixture
+def known(exported) -> dict:
+    return facts.build(exported, "2026-12-23")
 
 
 def draft(**changes) -> write.Draft:
@@ -110,6 +114,25 @@ def test_a_trade_cannot_be_left_out(known):
     d = draft()
     d.lines[1].scene, d.lines[1].subjects = "company", ["MSFT"]
     assert any("needs its own trade scene" in p for p in write.rules(d, known, []))
+
+
+def test_the_cash_like_fund_is_never_called_an_sp500_fund(exported):
+    order = lambda ticker, side: {"t212_ticker": ticker, "side": side, "status": "NEW", "requested_notional_ccy": 27000.0, "reasoning": "", "created_at": "2026-12-23"}  # noqa: E731
+    exported["recent_orders"] = [order("SXR8d_EQ", "SELL"), order("DBXTd_EQ", "BUY")]
+    exported["latest_positions"].append({"ticker": "DBXTd_EQ", "yf_symbol": "XEON.DE", "instrument_type": "ETF", "category": "Cash-Like Fund", "averagePrice": 151.2, "weight_pct": 91.2})
+    moved = facts.build(exported, "2026-12-23")
+    assert moved["events"][:2] == ["SELL an S&P 500 fund (symbol FUND)", "BUY a fund that behaves like cash (symbol CASHFUND)"]
+    assert "fund_share" not in moved["tokens"] and moved["tokens"]["cash_fund_share"].show == "91%"
+    account = moved["stage"]["account"]
+    assert (account["fund"], account["cashFund"], [s["symbol"] for s in account["stocks"]]) == (0, 91.2, ["MSFT"])
+
+    d = draft(headline="I left the S&P 500", summary="I sold my S&P 500 fund.")
+    sale, purchase = d.lines[1], d.lines[1].model_copy()
+    sale.subjects, sale.phrases = ["FUND"], ["I sold my whole S&P 500 fund,", "all {FUND.traded} of it."]
+    purchase.subjects, purchase.phrases = ["CASHFUND"], ["Now {cash_fund_share} of me waits in a new fund,", "one that behaves like cash."]
+    assert "today's trade in CASHFUND needs its own trade scene" in write.rules(d, moved, [])
+    d.lines.insert(2, purchase)
+    assert write.rules(d, moved, []) == []
 
 
 def test_a_draft_without_lines_is_refused_not_a_crash(known):
