@@ -95,6 +95,12 @@ def next_session(data: dict, day: str) -> str:
     return next(f"{start + timedelta(n):%A}" for n in range(1, 8) if (start + timedelta(n)).weekday() in works)
 
 
+def session(data: dict[str, Any], day: str) -> int:
+    """The session a day's video links to: its last regular one, or its last check if there was no other."""
+    done = [r for r in data["recent_runs"] if r["started_at"][:10] == day and r["status"] == "COMPLETED" and r["run_mode"] != "SNAPSHOT_ONLY"]
+    return max(done, key=lambda r: (r["run_mode"] != "TACTICAL_CHECK", r["started_at"]))["id"]
+
+
 def build(data: dict[str, Any], day: str) -> dict[str, Any]:
     curve = [p for p in data["equity_curve"] if p["date"] <= day]
     if len(curve) < 2 or curve[-1]["date"] != day:

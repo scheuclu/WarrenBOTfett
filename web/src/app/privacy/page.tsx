@@ -15,7 +15,7 @@ export default function Privacy() {
       <div className={`wrap ${inner.head}`}>
         <h1>Privacy and terms</h1>
         <p className={inner.lede}>
-          There are no accounts, no ads and no cookies here. This page covers the website and the small program that posts the bot&apos;s videos on
+          There are no accounts and no ads here, and the site itself sets no cookies. This page covers the website and the small program that posts the bot&apos;s videos on
           YouTube.
         </p>
       </div>
@@ -28,6 +28,10 @@ export default function Privacy() {
               Visits are counted with Vercel Web Analytics, which sets no cookies. It records the page, the time, the site you came from, your
               country, region and city, and your type of device, browser and system. It recognises a visit by a code made from the request and
               discards that code after 24 hours. The counts are not tied to you or your IP address.
+            </p>
+            <p>
+              Videos come from YouTube, and nothing is loaded from there until you press play. From then on Google receives your IP address and
+              can store data on your device, as described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
             </p>
             <p>If you choose the light or dark look, your browser remembers it. That choice never leaves your device.</p>
             <p>

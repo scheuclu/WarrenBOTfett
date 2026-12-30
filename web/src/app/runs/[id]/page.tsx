@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Dated } from "@/components/dated";
+import { Episode } from "@/components/episode";
 import { Figures } from "@/components/figures";
 import { Glyph, kindOf } from "@/components/glyph";
 import { Marked } from "@/components/marked";
@@ -11,11 +12,12 @@ import { Seal } from "@/components/seal";
 import { Status } from "@/components/status";
 import { Trade } from "@/components/trade";
 import { companiesIn, findSession, hasFailed, isOut, isOwned, isSession, modeLabel, ordersInRun, runTitle, slug } from "@/lib/bot";
-import { getDashboard, getDashboardWith } from "@/lib/data";
+import { getDashboard, getDashboardWith, getVideos } from "@/lib/data";
 import { compact, day, duration, money, time } from "@/lib/format";
 import { quoteOf } from "@/lib/levels";
 import type { Alert, Dashboard } from "@/lib/schema";
 import { humanize, opening, paragraphs, plainText } from "@/lib/text";
+import { videoAbout } from "@/lib/videos";
 import inner from "../../inner.module.css";
 import s from "./run.module.css";
 
@@ -58,6 +60,7 @@ export default async function RunPage({ params }: Props) {
   const alerts = data.armed_alerts.filter((alert) => alert.created_by_run_id === run.id);
   const wakeups = data.upcoming_wakeups.filter((wakeup) => wakeup.created_by_run_id === run.id);
   const companies = companiesIn(run, data.theses);
+  const video = videoAbout(run, await getVideos(), data.recent_runs);
   const took = duration(run.started_at, run.finished_at);
   const model = run.model_used?.split(":").pop();
   const summary = (run.summary_markdown ?? "").trim();
@@ -137,6 +140,13 @@ export default async function RunPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      {video ? (
+        <section className={`wrap ${inner.section}`}>
+          <h2>The video about this day</h2>
+          <Episode video={video} />
+        </section>
+      ) : null}
 
       {orders.length > 0 ? (
         <section className={`wrap ${inner.section}`}>

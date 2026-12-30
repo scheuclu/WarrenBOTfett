@@ -136,7 +136,7 @@ def main() -> None:
         folder = make(data, day)
         print(folder / "video.mp4")
         if chosen.publish:
-            publish.publish(folder)
+            publish.publish(folder, facts.session(data, day))
 
 
 if __name__ == "__main__":

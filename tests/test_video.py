@@ -167,12 +167,13 @@ def test_publishing_sends_the_whole_video_even_if_the_connection_breaks(episode)
     opened = respx.post(publish.UPLOAD).respond(headers={"location": "https://upload.test/1"})
     done = httpx.Response(201, json={"id": "abc", "status": {"privacyStatus": "public"}})
     sent = respx.put("https://upload.test/1").mock(side_effect=[httpx.WriteError("broken"), httpx.Response(308, headers={"range": "bytes=0-3"}), done])
-    publish.publish(episode)
+    publish.publish(episode, 35)
     assert sent.calls.last.request.content == b"456789"
     assert sent.calls.last.request.headers["content-range"] == "bytes 4-9/10"
     details = json.loads(opened.calls.last.request.content)
     assert details["status"] == {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
     assert "demo" not in json.dumps(details).lower()
+    assert "https://warrenbotfett.vercel.app/runs/35\n" in details["snippet"]["description"]
     assert json.loads(publish.note(episode).read_text())["id"] == "abc" and publish.known(episode)
 
 
@@ -180,7 +181,7 @@ def test_publishing_sends_the_whole_video_even_if_the_connection_breaks(episode)
 def test_a_refused_sign_in_uploads_nothing_and_can_be_tried_again(episode):
     respx.post(publish.TOKEN).respond(400, json={"error": "invalid_grant"})
     with pytest.raises(SystemExit, match="signin.py"):
-        publish.publish(episode)
+        publish.publish(episode, 35)
     assert not publish.known(episode)
 
 
@@ -190,7 +191,7 @@ def test_an_unclear_upload_is_never_repeated(episode):
     respx.post(publish.UPLOAD).respond(headers={"location": "https://upload.test/1"})
     respx.put("https://upload.test/1").respond(503)
     with pytest.raises(SystemExit, match="YouTube Studio"):
-        publish.publish(episode)
+        publish.publish(episode, 35)
     assert publish.known(episode)
 
 
@@ -200,7 +201,7 @@ def test_a_video_that_youtube_keeps_private_is_reported(episode):
     respx.post(publish.UPLOAD).respond(headers={"location": "https://upload.test/1"})
     respx.put("https://upload.test/1").respond(json={"id": "abc", "status": {"privacyStatus": "private"}})
     with pytest.raises(SystemExit, match="made it private"):
-        publish.publish(episode)
+        publish.publish(episode, 35)
     assert publish.known(episode)
 
 
@@ -266,7 +267,7 @@ def test_nothing_is_uploaded_to_another_channel(episode, answer):
     respx.post(publish.TOKEN).respond(json={"access_token": "a"})
     respx.get(publish.CHANNELS).respond(json=answer)
     with pytest.raises(SystemExit, match="not for the WarrenBOTfett channel") as stopped:
-        publish.publish(episode)
+        publish.publish(episode, 35)
     assert "Some Person" not in str(stopped.value)  # the job's log is public
     assert not publish.known(episode)
 
@@ -276,7 +277,7 @@ def test_nothing_is_uploaded_if_the_channel_is_unknown(episode):
     respx.post(publish.TOKEN).respond(json={"access_token": "a"})
     respx.get(publish.CHANNELS).respond(403, json={"error": {"code": 403}})
     with pytest.raises(SystemExit, match="allow both permissions"):
-        publish.publish(episode)
+        publish.publish(episode, 35)
     assert not publish.known(episode)
 
 
@@ -333,3 +334,13 @@ def test_the_daily_voice_limit_stops_with_a_clear_message(monkeypatch, tmp_path)
     monkeypatch.setattr(voice, "speak", refuse)
     with pytest.raises(SystemExit, match="allows more in 19.1 hours"):
         voice.record(None, tmp_path, [{"phrases": [{"show": "Hi", "say": "Hi"}]}])  # type: ignore[arg-type]
+
+
+def test_a_video_links_to_the_main_session_of_its_day():
+    run = lambda n, mode, at, status="COMPLETED": {"id": n, "run_mode": mode, "status": status, "started_at": f"2026-12-{at}:00+00:00"}  # noqa: E731
+    runs = [
+        run(24, "SNAPSHOT_ONLY", "23T21:20"), run(22, "TACTICAL_CHECK", "23T16:06"), run(20, "MARKET_SESSION", "23T15:01"),
+        run(19, "MARKET_SESSION", "23T14:45"), run(18, "TACTICAL_CHECK", "22T16:00"), run(16, "MARKET_SESSION", "22T15:00", "FAILED"),
+    ]  # fmt: skip
+    assert facts.session({"recent_runs": runs}, "2026-12-23") == 20
+    assert facts.session({"recent_runs": runs}, "2026-12-22") == 18
