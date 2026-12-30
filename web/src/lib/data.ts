@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { cache } from "react";
 import { nextSession, type Planned } from "./next";
 import { type Dashboard, dashboardSchema } from "./schema";
+import { FEED_URL, readFeed, type Video } from "./videos";
 
 const DASHBOARD_URL =
   "https://raw.githubusercontent.com/scheuclu/WarrenBOTfett/main/dashboard/data/dashboard.json";
@@ -31,6 +32,25 @@ export async function getDashboard(): Promise<Dashboard> {
   // Below 300, `stale` would also keep pages out of the prefetched shell.
   cacheLife({ stale: 300, revalidate: 300, expire: 60 * 60 * 24 * 30 });
   return dashboardSchema.parse(await load());
+}
+
+/** YouTube's feed fails now and then, so a page never depends on it: without an answer it has no video for a while. */
+export async function getVideos(): Promise<Video[]> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 300, expire: 60 * 60 * 24 * 30 });
+  const file = process.env.VIDEOS_FILE;
+  if (file) return readFeed(await readFile(/* turbopackIgnore: true */ file, "utf8"));
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(FEED_URL, { signal: AbortSignal.timeout(4000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return readFeed(await response.text());
+    } catch (error) {
+      if (attempt < 3) continue;
+      console.error("Could not load the list of videos", error);
+      return [];
+    }
+  }
 }
 
 /** Depends on the time as well as the data, so it is worked out afresh as often. */

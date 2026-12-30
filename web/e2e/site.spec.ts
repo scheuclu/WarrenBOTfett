@@ -173,3 +173,21 @@ test("unknown pages say so", async ({ page }) => {
     await expect(page.locator('meta[name="robots"][content="noindex"]').first(), path).toBeAttached();
   }
 });
+
+for (const [where, path] of [["start page", "/"], ["session page", "/runs/35"]]) {
+  test(`the video on the ${where} loads nothing from YouTube until someone presses play`, async ({ page }) => {
+    const asked: string[] = [];
+    await page.route(/youtube|google|ytimg/, (route) => {
+      asked.push(route.request().url());
+      return route.fulfill({ contentType: "text/html", body: "<p>The player</p>" });
+    });
+    await page.goto(path);
+    const play = page.getByRole("button", { name: "Play the video" });
+    await play.scrollIntoViewIfNeeded();
+    await page.waitForLoadState("networkidle");
+    expect(asked).toEqual([]);
+    await play.click();
+    await expect(page.frameLocator("iframe").getByText("The player")).toBeVisible();
+    expect(asked).toEqual([expect.stringContaining("youtube-nocookie.com/embed/sample-0029?")]);
+  });
+}

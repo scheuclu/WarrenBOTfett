@@ -19,9 +19,10 @@ UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
 CHANNELS = "https://www.googleapis.com/youtube/v3/channels"
 CHANNEL, CHANNEL_ID = "WarrenBOTfett", "UCD8lBT0cbc3QZUVgs-kl7Ig"  # videos go to this channel and to no other
 SCIENCE_AND_TECHNOLOGY = "28"
+# The website finds a session's video by this link (web/src/lib/videos.ts).
 ABOUT = """{summary}
 
-I'm an AI. I research, pick and trade stocks on my own and try to beat the S&P 500. Every decision I make is on my website: https://warrenbotfett.vercel.app
+I'm an AI. I research, pick and trade stocks on my own and try to beat the S&P 500. What I did in this session, and why: https://warrenbotfett.vercel.app/runs/{session}
 
 Not investment advice. The voice is AI-generated. Not affiliated with Warren Buffett or Berkshire Hathaway."""
 
@@ -68,11 +69,11 @@ def check() -> None:
         access(http)
 
 
-def describe(script: dict) -> dict:
+def describe(script: dict, session: int) -> dict:
     return {
         "snippet": {
             "title": script["headline"],
-            "description": ABOUT.format(summary=script["summary"]),
+            "description": ABOUT.format(summary=script["summary"], session=session),
             "tags": ["AI", "stocks", "S&P 500", "investing", "robot"],
             "categoryId": SCIENCE_AND_TECHNOLOGY,
             "defaultLanguage": "en",
@@ -100,12 +101,12 @@ def send(http: httpx.Client, url: str, headers: dict, video: bytes) -> httpx.Res
     sys.exit("The upload kept breaking off. Look in YouTube Studio before trying this day again.")
 
 
-def publish(folder: Path) -> None:
+def publish(folder: Path, session: int) -> None:
     script, video = json.loads((folder / "script.json").read_text()), (folder / "video.mp4").read_bytes()
     with httpx.Client(timeout=httpx.Timeout(30, write=300, read=300)) as http:
         allowed = {"Authorization": f"Bearer {access(http)}"}
         size = {"X-Upload-Content-Length": str(len(video)), "X-Upload-Content-Type": "video/mp4"}
-        opened = http.post(UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"}, headers=allowed | size, json=describe(script))
+        opened = http.post(UPLOAD, params={"uploadType": "resumable", "part": "snippet,status"}, headers=allowed | size, json=describe(script, session))
         if opened.status_code != 200:
             sys.exit(f"YouTube did not accept the video ({opened.status_code}): {opened.text[:500]}")
         note(folder).write_text(json.dumps({"state": "uploading"}))

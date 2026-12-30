@@ -1,0 +1,102 @@
+.episode {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 24px;
+  padding: 14px;
+}
+.words {
+  max-width: 40rem;
+  padding-right: clamp(10px, 3vw, 40px);
+}
+.words h3 {
+  font-size: var(--text-xl);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+.summary {
+  margin-top: 16px;
+  color: var(--ink-soft);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 24px;
+}
+
+/* The video is always dark, so its cover is too, in either theme. */
+.screen {
+  --ground: #08171c;
+  --ink: #e4edee;
+  --ink-2: #93a9af;
+  --bot: #2fa6c0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ground);
+  color: var(--ink);
+  text-align: left;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 20px 0;
+  font-size: var(--text-s);
+}
+.top b {
+  font-weight: 600;
+}
+.top span {
+  color: var(--ink-2);
+}
+.face {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding-inline: 12px;
+  transition: scale 700ms var(--ease);
+}
+.play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 20px 20px;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--ground);
+  font-weight: 600;
+  transition: background 200ms;
+}
+.play svg {
+  width: 20px;
+  fill: currentColor;
+}
+.screen:hover .play {
+  background: var(--bot);
+}
+.screen:hover .face {
+  scale: 1.03;
+}
+
+@media (max-width: 720px) {
+  .episode {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 14px 24px;
+  }
+  .screen {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+  .words {
+    padding-inline: 8px;
+  }
+}
