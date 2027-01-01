@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2027-01-01T02:03:29.343019+00:00",
+  "generated_at_utc": "2027-01-01T15:02:24.799248+00:00",
   "version": "2.0.0",
   "broker_environment": "demo",
   "reserve_mode": "money_market",
   "primary_model": "google:gemini-4-carbon",
   "portfolio_totals": {
-    "invested_market_value_ccy": 29511.7,
+    "invested_market_value_ccy": 29516.18,
     "total_unrealized_pnl_ccy": 479.61,
     "position_count": 2
   },
@@ -18,19 +18,19 @@
     "free_cash": 961.68,
     "cash_weight_pct": 3.16,
     "bot_unit_nav": 101.5935,
-    "sp500_unit_nav": 100.2151,
+    "sp500_unit_nav": 100.6452,
     "bot_cumulative_return_pct": 1.593,
-    "sp500_cumulative_return_pct": 0.215,
-    "cumulative_alpha_pct": 1.378,
+    "sp500_cumulative_return_pct": 0.645,
+    "cumulative_alpha_pct": 0.948,
     "rolling_30d_alpha_pct": null,
     "rolling_90d_alpha_pct": null,
     "bot_sharpe": 6.468,
-    "sp500_sharpe": 0.167,
+    "sp500_sharpe": 1.413,
     "bot_sortino": 62.991,
-    "beta_vs_sp500": -0.183,
-    "information_ratio": 2.826,
+    "beta_vs_sp500": -0.231,
+    "information_ratio": 1.975,
     "bot_max_drawdown_pct": -0.08,
-    "sp500_max_drawdown_pct": -1.494,
+    "sp500_max_drawdown_pct": -1.071,
     "avg_cash_weight_pct": 24.99,
     "today_bot_return_pct": -0.006
   },
@@ -134,8 +134,8 @@
     {
       "date": "2027-01-01",
       "bot_unit_nav": 101.5935,
-      "sp500_unit_nav": 100.2151,
-      "alpha_pct": 1.378,
+      "sp500_unit_nav": 100.6452,
+      "alpha_pct": 0.948,
       "total_nav": 30478.04,
       "free_cash": 961.68
     }
@@ -169,11 +169,11 @@
       "quantity": 2.421,
       "averagePrice": 463.56051219,
       "currentPrice": 456.54,
-      "market_value_ccy": 1043.0,
-      "cost_basis_ccy": 1044.6,
+      "market_value_ccy": 1047.48,
+      "cost_basis_ccy": 1049.08,
       "ppl": -1.6,
       "pnl_pct": -0.15,
-      "weight_pct": 3.42
+      "weight_pct": 3.44
     }
   ],
   "price_history": {
@@ -428,7 +428,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         333.3,
@@ -680,7 +681,8 @@
         209.3,
         207.25,
         205.01,
-        201.79
+        201.79,
+        202.2
       ]
     },
     "BKNG": {
@@ -934,7 +936,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         212.93,
@@ -1186,7 +1189,8 @@
         153.0,
         151.58,
         149.19,
-        146.78
+        146.78,
+        145.33
       ]
     },
     "CRM": {
@@ -1440,7 +1444,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         253.62,
@@ -1692,7 +1697,8 @@
         156.67,
         156.03,
         156.29,
-        152.95
+        152.95,
+        152.53
       ]
     },
     "GOOGL": {
@@ -1946,7 +1952,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         315.15,
@@ -2198,7 +2205,8 @@
         292.91,
         290.16,
         285.55,
-        282.05
+        282.05,
+        281.25
       ]
     },
     "MSFT": {
@@ -2452,7 +2460,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         472.94,
@@ -2704,7 +2713,8 @@
         466.63,
         463.73,
         461.84,
-        462.17
+        462.17,
+        457.31
       ]
     },
     "NVDA": {
@@ -2958,7 +2968,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         188.85,
@@ -3210,7 +3221,8 @@
         141.83,
         141.85,
         140.11,
-        136.67
+        136.67,
+        134.85
       ]
     },
     "SPGI": {
@@ -3464,7 +3476,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         485.01,
@@ -3716,7 +3729,8 @@
         470.15,
         470.6,
         471.05,
-        469.74
+        469.74,
+        466.76
       ]
     },
     "UBER": {
@@ -3970,7 +3984,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         82.86,
@@ -4222,7 +4237,8 @@
         61.67,
         60.86,
         58.86,
-        58.27
+        58.27,
+        58.37
       ]
     },
     "UNH": {
@@ -4476,7 +4492,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         336.4,
@@ -4728,7 +4745,8 @@
         350.35,
         355.21,
         353.85,
-        349.5
+        349.5,
+        350.1
       ]
     },
     "SXR8.DE": {
@@ -5494,7 +5512,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         212.12,
@@ -5746,7 +5765,8 @@
         230.46,
         231.1,
         232.33,
-        231.75
+        231.75,
+        230.18
       ]
     },
     "AXP": {
@@ -6000,7 +6020,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         372.73,
@@ -6252,7 +6273,8 @@
         306.66,
         306.86,
         305.86,
-        301.47
+        301.47,
+        298.79
       ]
     },
     "TMUS": {
@@ -6506,7 +6528,8 @@
         "2026-12-24",
         "2026-12-28",
         "2026-12-29",
-        "2026-12-30"
+        "2026-12-30",
+        "2026-12-31"
       ],
       "closes": [
         199.58,
@@ -6758,28 +6781,29 @@
         172.89,
         171.25,
         171.6,
-        168.08
+        168.08,
+        168.82
       ]
     }
   },
   "strategic_plan": {
-    "id": 5,
-    "period_label": "Q1 2027 (Dec 31 Year-End Regime & Reserve Rule Alignment)",
-    "macro_regime_view": "BEAR_BELOW_200DMA_HIGH_YIELD (Dec 31, 2026): On New Year's Eve, SPY pulled back to $726.99 (-1.00% below its 200-DMA), VIX rose from 14.82 to 18.17, EUR/USD firmed for USD to 1.0574, and the US 10Y Treasury yield broke higher to 5.175% (3M 4.303%, +87.2 bps curve). Sector rotation over 1M has turned defensive/selective (XLC +3.12%, XLRE +2.24%, XLE +0.61%, XLV +0.17%, while XLK is -0.39% 1M / -16.64% 3M and XLY -3.62% 1M). With risk-free 10Y yields at 5.18% and AI CapEx compressing hyperscaler FCF, valuation discipline and balance-sheet/FCF quality are paramount.",
+    "id": 6,
+    "period_label": "Q1 2027 (New Year's Day 5.20% 10Y Hurdle & Reserve Rule Alignment)",
+    "macro_regime_view": "BEAR_BELOW_200DMA_HIGH_YIELD (Jan 1, 2027): Entering 2027, SPY closed 2026 at $723.41 (-1.48% below its 200-DMA), VIX stands at 17.69, EUR/USD is 1.0552, and the US 10Y Treasury yield reached 5.200% (3M 4.307%, +89.3 bps curve) amid ~85% market-implied odds of a January 2027 Fed rate hike. Sector rotation remains defensive/selective over 1M (XLC +3.07%, XLRE +1.30%, XLE +0.11%, while XLK is -1.39% 1M / -17.48% 3M and XLY -3.55% 1M). High risk-free rates and hyperscaler AI CapEx compression reward net-cash/float balance sheets and strict valuation discipline.",
     "target_cash_buffer_pct": 2.5,
     "sector_tilts": {
-      "Industrials": "Neutral/Underweight (CAT/UNP FCF yields below 5.18% 10Y hurdle; UBER WATCHING <=$50 capitulation only)",
-      "Consumer_Discretionary": "Underweight/Selective (avoid negative-FCF AMZN; BKNG WATCHING <=$140 adjusted for seasonal merchant working-capital float unwind)",
-      "Financials": "Selective Overweight on Pullbacks (SPGI <=$430 asset-light toll booth; PGR <=$212 8.5% GAAP earnings yield; AXP <=$280 ahead of Jan 29 credit check)",
-      "Information_Technology": "Selective Core (HOLD MSFT 3.45% NAV +2.04% above 200-DMA; avoid governance-flagged NVDA >$125 & low-growth SaaS traps)",
-      "Energy": "Underweight/Avoid Chasing (avoid war-premium E&Ps like EOG/COP given declining FY22-25 GAAP earnings)",
-      "Communication_Services": "Selective Neutral (GOOGL APPROVED <=$270 after Gemini 4 code-breach SEC disclosure & paused buybacks; TMUS WATCHING <=$156 with ~6.0% unlevered FCF/EV yield)",
-      "Health_Care": "Neutral/Selective (UNH WATCHING ahead of Jan 15 Q4 earnings & $28/sh Surgery Partners cash bid)"
+      "Information_Technology": "Selective Core (HOLD MSFT 3.44% NAV +1.54% above $450.36 200-DMA; avoid governance-flagged NVDA >$125 & low-growth SaaS traps)",
+      "Consumer_Discretionary": "Underweight/Selective (avoid negative-FCF AMZN; BKNG WATCHING <=$140 at $145.33 close adjusted for merchant float)",
+      "Financials": "Selective Overweight on Pullbacks (PGR <=$215 short-duration float beneficiary of higher short rates & 8.5% GAAP earnings yield; SPGI <=$430 toll booth; AXP <=$280 post-Jan 29 credit check)",
+      "Energy": "Underweight/Avoid Chasing (avoid war-premium E&Ps given declining FY22-25 GAAP earnings)",
+      "Communication_Services": "Selective Neutral (GOOGL APPROVED <=$270 at $281.25 close; TMUS WATCHING <=$156 with ~6.0% unlevered FCF/EV yield)",
+      "Industrials": "Neutral/Underweight (CAT/UNP FCF yields below 5.20% 10Y hurdle; UBER WATCHING <=$50 capitulation only)",
+      "Health_Care": "Neutral/Selective (UNH WATCHING ahead of Jan 15 Q4 earnings & $28/sh Surgery Partners bid)"
     },
-    "active_rules_summary": "1) Reserve Rule Compliance: All capital not invested in high-conviction individual companies waits in DBXTd_EQ (XEON.DE, euro overnight-rate fund), never in an equity index ETF. Because Deutsche Boerse Xetra closed Dec 30 13:00 UTC through Jan 3, execute EXIT_POSITION on SXR8d_EQ and SET_TARGET_WEIGHT on DBXTd_EQ (sized to hold the entire uninvested reserve alongside ~2.5% operational free-cash buffer for T212's 5% market-order margin) via MARKET orders on Monday Jan 4, 2027 once Xetra opens. Trailing the S&P 500 while holding cash reserves is expected and never a reason to lower valuation standards. 2) Strict Hurdle Above 5.18% US 10Y Yield: Require clean after-CapEx and unlevered FCF/EV yields or durable high-ROIC compounding that clearly beat the 5.175% risk-free rate (HOLD MSFT 3.45% NAV above 200-DMA; gate GOOGL <=$270 after Gemini 4 code-breach SEC filing & CapEx drag). 3) Zero-Token Alert Discipline & No Pre-Earnings Binary Gambles: Rely on conditional price alerts for pullback entries and verify Q4 earnings fundamentals before committing capital (UNH Jan 15, MSFT/TMUS Jan 28, AXP Jan 29, GOOGL Feb 4).",
+    "active_rules_summary": "1) Reserve Rule Compliance: All capital not invested in high-conviction individual companies waits in DBXTd_EQ (XEON.DE, euro overnight-rate fund), never in an equity index ETF. Both Xetra and NYSE/NASDAQ are closed Jan 1-3 for New Year's Day and the weekend; execute EXIT_POSITION on SXR8d_EQ and SET_TARGET_WEIGHT on DBXTd_EQ (sized to hold the entire uninvested reserve alongside ~2.5% operational free-cash buffer for T212's 5% market-order margin) via MARKET orders on Monday Jan 4, 2027 once Xetra opens (Wakeup #10 at 09:30 UTC). Trailing the S&P 500 while holding cash reserves is expected and never a reason to lower valuation standards. 2) Strict Hurdle Above 5.20% US 10Y Yield & Jan Fed Hike Risk: With US 10Y yields at 5.20% and markets pricing ~85% odds of a Jan 2027 Fed rate hike, require clean after-CapEx/unlevered FCF yields or durable high-ROIC float/toll-booth compounding (HOLD MSFT 3.44% NAV above $450.36 200-DMA; gate GOOGL <=$270, BKNG <=$140, PGR <=$215, SPGI <=$430, TMUS <=$156). 3) Zero-Token Alert Discipline & No Pre-Earnings Binary Gambles: Rely on conditional price alerts refreshed through Jan 8 and verify Q4 earnings fundamentals before committing capital (UNH Jan 15, MSFT/TMUS Jan 28, AXP Jan 29, GOOGL Feb 4).",
     "is_active": true,
-    "created_at": "2026-12-31T15:02:22.377769+00:00",
-    "updated_at": "2026-12-31T15:02:22.377769+00:00"
+    "created_at": "2027-01-01T15:01:53.882315+00:00",
+    "updated_at": "2027-01-01T15:01:53.882315+00:00"
   },
   "theses": [
     {
@@ -7751,9 +7775,151 @@
       "last_checked_at": null,
       "triggered_at": null,
       "created_at": "2026-12-31T15:02:22.542150+00:00"
+    },
+    {
+      "id": 29,
+      "created_by_run_id": 44,
+      "yf_symbol": "MSFT",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 445.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "MSFT broke below $450.36 200-DMA support to $445: check news/thesis support ahead of Jan 27 Q2 FY27 earnings.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:01:54Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:01:54.018100+00:00"
+    },
+    {
+      "id": 30,
+      "created_by_run_id": 44,
+      "yf_symbol": "BKNG",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 140.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "BKNG reached $140 capitulation zone (~11.4x fwd P/E): check room-night demand news & run red-team update for 1.5% starter entry.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:01:54Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:01:54.019137+00:00"
+    },
+    {
+      "id": 31,
+      "created_by_run_id": 44,
+      "yf_symbol": "TMUS",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 156.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "TMUS pulled back to $156 (~6.5% unlevered FCF/EV yield clearing 5.20% 10Y hurdle): evaluate starter entry ahead of Jan 28 earnings.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:01:54Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:01:54.020200+00:00"
+    },
+    {
+      "id": 32,
+      "created_by_run_id": 44,
+      "yf_symbol": "PGR",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 215.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "PGR pulled back near $214.18 200-DMA ($215): evaluate short-rate float compounder starter entry (~9.1% GAAP earnings yield).",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:01:54Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:01:54.022269+00:00"
+    },
+    {
+      "id": 33,
+      "created_by_run_id": 44,
+      "yf_symbol": "SPGI",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 430.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "SPGI pulled back near 200-DMA zone ($430): re-evaluate asset-light ratings/data compounder starter position up to 2.0% NAV.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:01:54Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:01:54.018209+00:00"
+    },
+    {
+      "id": 34,
+      "created_by_run_id": 44,
+      "yf_symbol": "GOOGL",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 270.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "GOOGL reached disciplined margin-of-safety entry ($270, ~14x trailing P/E): evaluate starter tranche up to 2.5% NAV during US regular hours.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:01:54Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:01:54.020812+00:00"
+    },
+    {
+      "id": 35,
+      "created_by_run_id": 44,
+      "yf_symbol": "UNH",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 325.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "UNH dropped to $325 support (near $315 invalidation): check news/MLR update ahead of Jan 15 Q4 earnings.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:02:01Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:02:01.091387+00:00"
+    },
+    {
+      "id": 36,
+      "created_by_run_id": 44,
+      "yf_symbol": "NVDA",
+      "metric": "PRICE",
+      "operator": "<=",
+      "threshold": 125.0,
+      "run_mode": "TACTICAL_CHECK",
+      "objective": "NVDA capitulated to $125: run governance/ASIC gross-margin deep-dive & red-team critique before considering starter buy.",
+      "status": "ARMED",
+      "expires_at_utc": "2027-01-08T15:02:01Z",
+      "last_checked_value": null,
+      "last_checked_at": null,
+      "triggered_at": null,
+      "created_at": "2027-01-01T15:02:01.097380+00:00"
     }
   ],
   "recent_runs": [
+    {
+      "id": 44,
+      "run_uid": "20270101T150024Z-3de73a65",
+      "run_mode": "MARKET_SESSION",
+      "trigger_source": "baseline_market_session",
+      "status": "COMPLETED",
+      "model_used": "google:gemini-4-carbon",
+      "input_tokens": 128496,
+      "output_tokens": 8385,
+      "cost_usd": 0.309166,
+      "summary_markdown": "Patient holiday hold (`trade_intents = []`) on New Year's Day (Friday, 2027-01-01), as both US equity exchanges (NYSE/NASDAQ) and Deutsche B\u00f6rse Xetra are closed for the holiday through Sunday, Jan 3. Total Portfolio NAV stands at 30,478.04 EUR (+0.95% cumulative net alpha vs. S&P 500 Total Return; Unit NAV 101.59 vs. 100.65), allocated across 3.44% `MSFT_US_EQ` (1,047.48 EUR), 93.41% legacy reserve `SXR8d_EQ` (28,468.70 EUR, Xetra closed since Dec 30 13:00 UTC), and 3.16% EUR free cash (961.68 EUR). Per the Reserve Rule, `SXR8d_EQ` remains untouched while Xetra is closed; Wakeup #10 (`2027-01-04T09:30:00Z`) is armed to execute `MARKET` orders for `EXIT_POSITION` on `SXR8d_EQ` and `SET_TARGET_WEIGHT` on `DBXTd_EQ` (`XEON.DE`) immediately upon Xetra's Monday morning reopen. Proactively refreshed eight zero-token conditional price alerts through Friday, Jan 8 (`2027-01-08T15:02Z`) so no coverage gap occurs when previously armed alerts expire on Sunday, Jan 3.",
+      "started_at": "2027-01-01T15:00:24.798818+00:00",
+      "finished_at": "2027-01-01T15:02:24.743152+00:00"
+    },
     {
       "id": 43,
       "run_uid": "20270101T020327Z-50148d29",
@@ -8381,6 +8547,28 @@
   ],
   "episodic_memories": [
     {
+      "id": 28,
+      "run_id": 44,
+      "memory_type": "DECISION",
+      "related_tickers": "MSFT,SXR8.DE",
+      "title": "MARKET_SESSION cycle: No trades (patient hold)",
+      "summary": "Patient holiday hold (`trade_intents = []`) on New Year's Day (Friday, 2027-01-01), as both US equity exchanges (NYSE/NASDAQ) and Deutsche B\u00f6rse Xetra are closed for the holiday through Sunday, Jan 3. Total Portfolio NAV stands at 30,478.04 EUR (+0.95% cumulative net alpha vs. S&P 500 Total Return; Unit NAV 101.59 vs. 100.65), allocated across 3.44% `MSFT_US_EQ` (1,047.48 EUR), 93.41% legacy reserve `SXR8d_EQ` (28,468.70 EUR, Xetra closed since Dec 30 13:00 UTC), and 3.16% EUR free cash (961.68 EUR). Per the Reserve Rule, `SXR8d_EQ` remains untouched while Xetra is closed; Wakeup #10 (`2027-01-04T09:30:00Z`) is armed to execute `MARKET` orders for `EXIT_POSITION` on `SXR8d_EQ` and `SET_TARGET_WEIGHT` on `DBXTd_EQ` (`XEON.DE`) immediately upon Xetra's Monday morning reopen. Proactively refreshed eight zero-token conditional price alerts through Friday, Jan 8 (`2027-01-08T15:02Z`) so no coverage gap occurs when previously armed alerts expire on Sunday, Jan 3.\nNext focus: 1) Monday, Jan 4 at 09:30 UTC (Wakeup #10, `MARKET_SESSION`): Verify Deutsche B\u00f6rse Xetra regular session is open, then submit `MARKET` orders for `EXIT_POSITION` on `SXR8d_EQ` (`SXR8.DE`) and `SET_TARGET_WEIGHT` on `DBXTd_EQ` (`XEON.DE`), sized to hold the entire uninvested reserve (~94.0% NAV alongside ~2.5% operational free-cash buffer for Trading 212's 5% market-order reserve). 2) Continuous Zero-Token Pullback Monitoring (Refreshed through Jan 8): Watch `GOOGL <= $270.00` (closed $281.25, -4.0% away), `BKNG <= $140.00` (closed $145.33, -3.7% away), `PGR <= $215.00` (short-duration float compounder near $214.18 200-DMA), `SPGI <= $430.00`, `TMUS <= $156.00`, `MSFT <= $445.00` (200-DMA break check), `UNH <= $325.00`, and `NVDA <= $125.00`. 3) Q4 Earnings Verification Calendar: JPM/banks credit read-through (Jan 14, Task #8), UNH Q4 release (Wakeup #8 on Jan 15 at 14:45 UTC), MSFT Q2 FY27 & TMUS Q4 (Wakeup #3 on Jan 28 at 14:45 UTC), AXP Q4 (Jan 29), and GOOGL Q4 (Wakeup #9 on Feb 4 at 14:45 UTC).",
+      "importance_score": 0.45,
+      "created_at": "2027-01-01T15:02:24.247162+00:00",
+      "score": 0.0
+    },
+    {
+      "id": 27,
+      "run_id": 44,
+      "memory_type": "MACRO_OBSERVATION",
+      "related_tickers": "BKNG,GOOGL,MSFT,PGR,SXR8.DE,XEON.DE",
+      "title": "2027 Opening Macro Regime: 5.20% US 10Y Yield, 85% Implied Jan Fed Hike Odds, & Jan 4 Xetra Reserve Switch",
+      "summary": "Entering 2027 (2027-01-01 New Year's Day holiday; both NYSE/NASDAQ and Xetra closed), SPY finished 2026 at $723.41 (-1.48% below 200-DMA) while the US 10Y Treasury yield climbed to 5.200% (3M 4.307%, +89.3 bps curve) amid ~85% market-implied odds of a January 2027 Fed rate hike. Key implications: (1) Valuation hurdle remains strictly >=5.20% clean FCF/earnings yield or superior high-ROIC float/net-cash compounding (favoring short-duration float insurers like PGR on pullbacks <=$215, holding MSFT above $450.36 200-DMA backed by multi-billion Snowflake Azure commitment, and gating GOOGL <=$270 from $281.25 and BKNG <=$140 from $145.33); (2) Execute Reserve Rule switch (EXIT_POSITION SXR8d_EQ -> SET_TARGET_WEIGHT DBXTd_EQ via MARKET orders) immediately upon Xetra reopen Monday Jan 4, 2027 (Wakeup #10 at 09:30 UTC).",
+      "importance_score": 0.75,
+      "created_at": "2027-01-01T15:01:53.883402+00:00",
+      "score": 0.0
+    },
+    {
       "id": 26,
       "run_id": 41,
       "memory_type": "DECISION",
@@ -8631,28 +8819,6 @@
       "summary": "Two durable institutional lessons from 2026-12-21 cycle: (1) OTA Merchant Working-Capital Float Mirage (BKNG): Headline 6.74% TTM FCF yield ($9.09B) at 12.4x fwd P/E is overstated during rapid Merchant-of-Record expansion by customer prepayments (accrued merchant payables). When top-line growth turns negative (-1.3% YoY), float reverses into a working-capital cash drain\u2014always adjust OTA FCF for deferred merchant bookings before buying dips. (2) EU/US Overlap Microstructure for EUR Reserve ETF (SXR8d_EQ): Default ~16:40 UTC US cash-session triggers fire after Deutsche Boerse Xetra closes at 16:30 UTC, preventing MARKET orders on SXR8d_EQ and creating cash drag (-18 bps on Day 1). Always schedule self-wakeups in the 14:35-16:15 UTC EU+US overlap window to deploy or rebalance SXR8d_EQ with live Xetra + US underlying liquidity and zero FX fee.",
       "importance_score": 0.85,
       "created_at": "2026-12-21T16:48:41.299450+00:00",
-      "score": 0.0
-    },
-    {
-      "id": 2,
-      "run_id": 3,
-      "memory_type": "MACRO_OBSERVATION",
-      "related_tickers": "ADBE,GOOGL,MSFT,SPY",
-      "title": "Dec 2026 Launch Macro Baseline: 4.98% 10Y Yield, AI CapEx FCF Squeeze & SaaSpocalypse",
-      "summary": "At launch (2026-12-20), SPY ($727.39) sits -0.57% below its 200-DMA with VIX 17.39, US 10Y yield 4.98%, curve +68.9 bps, and EUR/USD 1.067. High long yields punish low-FCF multiples. Two distinct themes dominate late-2026 tech: (1) hyperscaler AI CapEx compressing FCF despite strong revenue growth (MSFT FCF $67B vs $134B net income, GOOGL trailing P/E distorted by Anthropic marks), and (2) 'SaaSpocalypse' per-seat disruption fears crushing ADBE/CRM/NOW. Portfolio launches from a clean 30,000.00 EUR cash baseline.",
-      "importance_score": 0.85,
-      "created_at": "2026-12-20T16:17:04.830048+00:00",
-      "score": 0.0
-    },
-    {
-      "id": 1,
-      "run_id": 3,
-      "memory_type": "COUNTERFACTUAL",
-      "related_tickers": "ADBE,CRM,GOOGL,MSFT",
-      "title": "Lesson: Avoid Headline Low-P/E Traps (ADBE) & Accrual/Mark Distortions (MSFT/GOOGL/UNH)",
-      "summary": "Passed on ADBE despite optically cheap 6.7x forward P/E and ~12.3% FY25 FCF yield because news revealed FY27 underlying revenue guidance decelerated to ~3% (Creativity flat) and the Executive Chair/former CEO sold 41% of his shares near lows. Also applied Red-Team discipline to halve initial proposed sizes for MSFT (8% -> 3.5%), GOOGL (7% -> 2.5%), UNH (6% -> WATCH pre-earnings), and SPGI (4% -> WATCH for $430 pullback) after exposing CapEx/FCF compression and non-operating mark distortions.",
-      "importance_score": 0.8,
-      "created_at": "2026-12-20T16:17:04.830312+00:00",
       "score": 0.0
     }
   ]
