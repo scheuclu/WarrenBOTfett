@@ -27,7 +27,7 @@ Set `VIDEOS_FILE` to read a saved feed instead, such as `e2e/videos.xml`. Set `D
 
 ## Deploying
 
-The Vercel project's root directory is `web`. `vercel.json` skips the build when nothing in this folder changed since the last deployment, so the bot's own commits do not trigger one. If it cannot tell, it builds.
+The Vercel project's root directory is `web`. `vercel.json` skips the build when nothing in this folder changed since the last deployment, so the bot's own commits do not trigger one. Redeploying the version that is already live always builds, and so does anything it cannot compare.
 
 ## The look
 
